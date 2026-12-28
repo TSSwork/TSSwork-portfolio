@@ -5,6 +5,9 @@
     "": {
       "name": "tsswork-portfolio",
       "dependencies": {
+        "@fontsource/ibm-plex-mono": "^6.0.1",
+        "@fontsource/plus-jakarta-sans": "^6.0.1",
+        "@fontsource/shippori-mincho": "^6.0.0",
         "astro": "^7.5.2",
       },
     },
@@ -87,6 +90,12 @@
     "@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@2.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw=="],
+
+    "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@6.0.1", "", {}, "sha512-toZqdB27XPNgxVFgI9Tb+plJW+bYpppIKFObbFZCG31Vf5RC3e5xvRK1n7vxTTVGf3Z7qfHvFmTZ/GaawWpY5w=="],
+
+    "@fontsource/plus-jakarta-sans": ["@fontsource/plus-jakarta-sans@6.0.1", "", {}, "sha512-5WpvXffgxOGpCABCNPmfnyklT2OKEL2B96RSKI1KolorXLmHeWwh8xHvciPBLwvNY8LEjdHf1jq8sbGam3zCpQ=="],
+
+    "@fontsource/shippori-mincho": ["@fontsource/shippori-mincho@6.0.0", "", {}, "sha512-WnhdDNzIG83lh6IEYbU9XKwOAXj+6ZrVqM1vHQrFIUE+2pgxTxX2l1NBVkLo/ak7GfQWDmjp4tFH/ric8XT22Q=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

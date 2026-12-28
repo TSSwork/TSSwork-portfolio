@@ -1,5 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+// Pure static output — ready for Cloudflare Pages (build: `bun run build`, output: `dist`)
+export default defineConfig({
+  output: 'static',
+  compressHTML: true,
+});
