@@ -1,0 +1,18 @@
+---
+title: "Neural networks and language"
+field: "AI & data"
+role: "PH 3022 coursework · University of Colombo"
+stack: "Python · Jupyter · NLP · RNNs"
+summary: "A series of notebooks tracing the path from supervised learning to models that process sequences."
+flow: ["Prepare features", "Train a network", "Inspect predictions"]
+---
+
+## What changes when order matters?
+
+In an ordinary supervised task, I could follow the relationship between input features and a target. Language introduced a second question. What information from an earlier step needs to remain available at the next one?
+
+## Keeping the steps visible
+
+I built supervised pipelines and multilayer networks in Python, then worked through natural language processing and recurrent neural networks in Jupyter. Keeping the intermediate representations visible helped me reason about where a change in the input affected the network.
+
+The notebooks are the result of the coursework. The habit I carried forward was checking what actually reaches a model before adjusting its architecture.

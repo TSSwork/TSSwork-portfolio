@@ -1,0 +1,18 @@
+---
+title: "TinyML keyword spotting"
+field: "AI & data"
+role: "Embedded machine learning lab · University of Colombo"
+stack: "Edge Impulse · C++ · Python · Seeed XIAO"
+summary: "A small neural network that recognizes “on” and “off” directly on a microcontroller."
+flow: ["Train on two commands", "Quantize the network", "Run on XIAO"]
+---
+
+## A deliberately small vocabulary
+
+Two commands gave me a focused way to study the difference between training a classifier and running it on a device. The small board had to carry the model as well as the audio processing code.
+
+## Fitting the model
+
+I trained an audio classifier with Edge Impulse, quantized the network and deployed it to a Seeed Studio XIAO. Quantization trades numerical precision for a smaller representation, so the deployed model was the one I needed to examine.
+
+I documented the experiment in Typst. Getting inference onto the board changed how I approach model selection. I now start with the device that will run the model and work back to the training setup.

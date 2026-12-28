@@ -1,0 +1,21 @@
+---
+title: "Mini-spectrometer"
+field: "Electronics"
+role: "Instrument design and software · University of Colombo"
+stack: "Python · Arduino · Parametric CAD · AS5600"
+summary: "A modular physics instrument with a printable body, an angle sensor and a browser viewer that lets you take the assembly apart."
+---
+
+## The angle behind a reading
+
+In a prism experiment, turning the table changes where the outgoing light lands. I wanted students to see how that rotation relates to the reading on a computer. The design had to make sense both on a lab bench and on a printer bed.
+
+## Designing in parts
+
+I used parametric CAD so the mounts, arm and table could share dimensions. The interactive viewer lets someone separate the components and inspect how the arm and prism table fit together. A printed part can look right on its own and still obstruct the next component.
+
+I wrote Arduino firmware for the laser, photocells and AS5600 magnetic angle encoder, then built a Python interface for the instrument. Those two views answer different questions. The CAD model explains where the sensor belongs, while the interface shows what the electronics read.
+
+## Sharing the build
+
+I released the design as an open-source project with printable files and a bill of materials. I would keep the exploded view in any future revision. It makes the order of assembly much easier to explain than a list of filenames.
