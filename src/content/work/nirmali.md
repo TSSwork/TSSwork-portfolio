@@ -1,10 +1,21 @@
 ---
-title: "Nirmali Invoicy"
-field: "Web platforms"
-role: "Sole full-stack developer · Think Tank Technologies"
-stack: "Laravel · React · PM2"
-summary: "An invoicing system that can still generate a past invoice when a related record has been archived."
-flow: ["Open a past invoice", "Look up archived records", "Regenerate the document"]
+title: Nirmali Invoicy
+field: Web platforms
+role: Sole full-stack developer · Think Tank Technologies
+ownership: Sole Full-Stack Developer
+year: 2024–2025
+scale: 80 commits · Archived-Record PDF Engine
+stack: Laravel · React · PM2
+summary: An invoicing system that can still generate a past invoice when a related record has been archived.
+mockup: browser
+address: nirmali-invoicy · billing & pdf engine
+cover: /prints/schematic-energy.svg
+flow:
+- Open a past invoice
+- Look up archived records
+- Regenerate the document
+highlights:
+- Fixed historical invoice regeneration by resolving soft-deleted customer/product lookups without cluttering active billing forms.
 ---
 
 ## The awkward case in billing

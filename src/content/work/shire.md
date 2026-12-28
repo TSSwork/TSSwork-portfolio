@@ -1,10 +1,27 @@
 ---
-title: "SPACE-V2 / SHIRE"
-field: "Web platforms"
-role: "Primary engineer · Think Tank Technologies"
-stack: "NestJS · TypeScript · WebRTC · React"
-summary: "A virtual office where walking an avatar toward a colleague brings them into a conversation."
-media: [{"file":"shire","alt":"The SHIRE sign-in screen running locally."}]
+title: SPACE-V2 / SHIRE
+field: Web platforms
+role: Primary engineer · Think Tank Technologies
+ownership: Backend Architect · Think Tank Technologies
+year: '2025'
+scale: 129 commits · Fastify → NestJS Migration
+stack: NestJS · TypeScript · WebRTC · React
+summary: A virtual office where walking an avatar toward a colleague brings them into a conversation.
+mockup: browser
+address: shire · 2d multiplayer virtual office
+cover: /media/shire.webp
+flow:
+- Google SSO entry
+- 2D spatial room
+- Proximity voice & video
+- Shared whiteboard
+highlights:
+- Architected proximity voice/video, chat, and shared whiteboard rooms across 129 commits.
+- Migrated the real-time backend from Fastify to modular NestJS with production Docker and PM2 process configs.
+media:
+- file: shire
+  label: Sign-In Gate
+  alt: SHIRE / SPACE-V2 virtual office entry screen — 'A shared room for your team, always open'.
 ---
 
 ## Making distance meaningful

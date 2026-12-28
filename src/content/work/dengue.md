@@ -1,10 +1,28 @@
 ---
-title: "Dengue in Sri Lanka"
-field: "AI & data"
-role: "Statistical modelling project · University of Colombo"
-stack: "Python · Streamlit · Typst"
-summary: "An interactive statistical storyboard for exploring regional patterns in dengue reports."
-flow: ["Regional reports", "Explore in Streamlit", "Document in Typst"]
+title: Dengue in Sri Lanka
+field: AI & data
+role: Statistical modelling project · University of Colombo
+ownership: Statistical Modelling & Data Viz
+year: 2025–2026
+scale: 72 commits · Streamlit + Typst
+stack: Python · Streamlit · Typst
+summary: An interactive statistical storyboard for exploring regional patterns in dengue reports.
+mockup: browser
+address: statistical-storyboards · python + streamlit
+cover: /media/stat-rain-1.webp
+flow:
+- Regional reports
+- Explore in Streamlit
+- Document in Typst
+highlights:
+- Paired interactive Streamlit regional exploration with reproducible Typst statistical reports across Sri Lankan epidemiological and agricultural datasets.
+media:
+- file: stat-rain-1
+  label: Regional Storyboard
+  alt: Interactive Sri Lankan rainfall and wholesale price storyboard dashboard with choropleth map and time-series overlay.
+- file: stat-rain-2
+  label: Lag Correlation
+  alt: Lagged rainfall vs price swing scatter plot and correlation bar chart across seven Sri Lankan crops.
 ---
 
 ## From a national picture to a region

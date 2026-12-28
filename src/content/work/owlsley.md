@@ -1,10 +1,19 @@
 ---
-title: "Owlsley"
-field: "Desktop & mobile"
-role: "Web and mobile developer"
-stack: "React Native · Expo · Laravel · Inertia"
-summary: "A mobile companion and web administration interface for client operations."
-flow: ["Laravel service", "Mobile query", "Expo screen"]
+title: Owlsley
+field: Desktop & mobile
+role: Web and mobile developer
+ownership: Full-Stack & Mobile Developer
+year: 2025–2026
+scale: Laravel + Mobile Companion App
+stack: React Native · Expo · Laravel · Inertia
+summary: A mobile companion and web administration interface for client operations.
+mockup: mat
+address: owlsley · web + mobile
+cover: /prints/schematic-mobile.svg
+flow:
+- Laravel service
+- Mobile query
+- Expo screen
 ---
 
 ## One service, two working environments

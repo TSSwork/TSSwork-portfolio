@@ -1,10 +1,27 @@
 ---
-title: "SuwaLink"
-field: "Web platforms"
-role: "Team lead, architect and developer · University of Colombo"
-stack: "Spring Boot · MySQL · React · Docker"
-summary: "A professor’s difficulty finding a prescription became our course’s Best Project. We built a way to ask nearby pharmacies what they could supply before making the trip."
-media: [{"file":"suwa","alt":"The local SuwaLink search page offers a choice of medicine name or location."}]
+title: SuwaLink
+field: Web platforms
+role: Team lead, architect and developer · University of Colombo
+ownership: Team Lead, Architect & PM
+year: '2025'
+scale: Best Project · 146/227 commits · 120+ tests
+stack: Spring Boot · MySQL · React · Docker
+summary: A professor’s difficulty finding a prescription became our course’s Best Project. We built a way to ask nearby pharmacies what they could supply before making the trip.
+mockup: browser
+address: suwalink.lk · spring boot + react + caddy
+cover: /media/suwa.webp
+flow:
+- Search or upload prescription
+- Nearby pharmacies quote stock
+- Reserve pickup code
+highlights:
+- Won Best Project in the course after solving a professor's real prescription-search bottleneck; commercialization now planned.
+- Authored the full database schema, flowcharts, and event diagrams in Excalidraw to keep the entire engineering team aligned.
+- Delivered 146 of 227 commits with 120+ automated tests across Spring Boot, Liquibase, MySQL, React/TypeScript, and Docker + Caddy HTTPS.
+media:
+- file: suwa
+  label: Patient Search
+  alt: SuwaLink Sri Lankan medicine search and prescription upload platform.
 ---
 
 ## Start with the reply

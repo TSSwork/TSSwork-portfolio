@@ -1,10 +1,25 @@
 ---
-title: "AppImage Manager"
-field: "Desktop & mobile"
-role: "Independent Linux utility"
-stack: "Bash · Fedora · Linux"
-summary: "A small command-line tool for installing, updating and removing AppImages in a user account."
-flow: ["Choose an AppImage", "Record its location", "Create a launcher entry"]
+title: AppImage Manager
+field: Desktop & mobile
+role: Independent Linux utility
+ownership: Independent Linux Utility
+year: '2025'
+scale: Rootless Linux Package Utility
+stack: Bash · Fedora · Linux
+summary: A small command-line tool for installing, updating and removing AppImages in a user account.
+mockup: terminal
+address: appimage-manager · bash · fedora/linux
+cover: /media/appimage.webp
+flow:
+- Choose an AppImage
+- Record its location
+- Create a launcher entry
+highlights:
+- Manages rootless ~/Applications/ bundles, ~/.local/share/icons/, .desktop entries, and clean updates/removals on Wayland Linux.
+media:
+- file: appimage
+  label: CLI Output
+  alt: AppImage Manager terminal interface showing commands and cleanly registered desktop apps (Bruno, FreeCAD, Joplin).
 ---
 
 ## What happens after download?

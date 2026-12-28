@@ -1,10 +1,19 @@
 ---
-title: "TinyML keyword spotting"
-field: "AI & data"
-role: "Embedded machine learning lab · University of Colombo"
-stack: "Edge Impulse · C++ · Python · Seeed XIAO"
-summary: "A small neural network that recognizes “on” and “off” directly on a microcontroller."
-flow: ["Train on two commands", "Quantize the network", "Run on XIAO"]
+title: TinyML keyword spotting
+field: AI & data
+role: Embedded machine learning lab · University of Colombo
+ownership: Embedded ML Lab · Univ. of Colombo
+year: '2026'
+scale: Edge Impulse · Quantized Audio NN · XIAO
+stack: Edge Impulse · C++ · Python · Seeed XIAO
+summary: A small neural network that recognizes “on” and “off” directly on a microcontroller.
+mockup: mat
+address: tinyml · seeed studio xiao
+cover: /prints/rf-observer.svg
+flow:
+- Train on two commands
+- Quantize the network
+- Run on XIAO
 ---
 
 ## A deliberately small vocabulary

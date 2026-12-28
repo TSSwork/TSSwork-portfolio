@@ -1,9 +1,34 @@
 ---
-title: "Mini-spectrometer"
-field: "Electronics"
-role: "Instrument design and software · University of Colombo"
-stack: "Python · Arduino · Parametric CAD · AS5600"
-summary: "A modular physics instrument with a printable body, an angle sensor and a browser viewer that lets you take the assembly apart."
+title: Mini-spectrometer
+field: Electronics
+role: Instrument design and software · University of Colombo
+ownership: Hardware, CAD & Software Lead
+year: '2026'
+scale: 50 commits · 11 Printable STLs · SIMP TopOpt
+stack: Python · Arduino · Parametric CAD · AS5600
+summary: A modular physics instrument with a printable body, an angle sensor and a browser viewer that lets you take the assembly apart.
+mockup: hardware
+address: Mini-Spectrometer · FreeCAD + Arduino + Python
+cover: /media/spectro.webp
+video:
+  src: /media/assembly.mp4
+  poster: /media/spectro.webp
+  caption: Interactive WebGL exploded assembly separating the 11 topology-optimized 3D-printed components around the Z = 34 mm optical axis.
+flow:
+- SIMP TopOpt CAD
+- Zero-glue 3D print
+- AS5600 + Arduino DAQ
+- Python spectrum plot
+highlights:
+- Designed 11 watertight 3D-printable parts (zero supports, zero glue) powered off a single Arduino USB cable.
+- Applied SIMP topology optimization (-24.1% baseplate weight) while locking optical alignment strictly to Z = 34.0 mm.
+media:
+- file: spectro-bench
+  label: Bench Build
+  alt: Physical 3D-printed mini-spectrometer baseplate, white geared prism table, glass prism, laser diode, breadboard, and Arduino Uno.
+- file: spectro
+  label: CAD Viewer
+  alt: Interactive WebGL LEGO Mini-Spectrometer CAD inspector with live prism incidence and detector arm angle controls.
 ---
 
 ## The angle behind a reading

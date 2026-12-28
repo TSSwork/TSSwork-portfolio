@@ -1,10 +1,21 @@
 ---
-title: "MoMo Marketplace"
-field: "Web platforms"
-role: "Sole full-stack developer · Think Tank Technologies"
-stack: "Laravel · React · TypeScript · MySQL"
-summary: "A multi-store marketplace with separate tools for shoppers and branch staff."
-flow: ["Staff list a product", "Shopper filters by price", "Save or add to cart"]
+title: MoMo Marketplace
+field: Web platforms
+role: Sole full-stack developer · Think Tank Technologies
+ownership: Sole Full-Stack Developer
+year: 2024–2025
+scale: 126 commits · 25 migrations · 30 controllers
+stack: Laravel · React · TypeScript · MySQL
+summary: A multi-store marketplace with separate tools for shoppers and branch staff.
+mockup: browser
+address: momo.lk · multi-store marketplace
+cover: /prints/greenhouse.svg
+flow:
+- Staff list a product
+- Shopper filters by price
+- Save or add to cart
+highlights:
+- Owned storefront search/sorting/price filtering, wishlists, and cart checkout alongside multi-branch staff invitations and attendance.
 ---
 
 ## A product seen from both sides

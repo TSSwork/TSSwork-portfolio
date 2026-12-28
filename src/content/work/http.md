@@ -1,10 +1,19 @@
 ---
-title: "An HTTP server in Rust"
-field: "Systems"
-role: "CodeCrafters learning exercise"
-stack: "Rust · TCP · HTTP/1.1"
-summary: "A minimal local server that writes an HTTP response to an incoming TCP connection."
-flow: ["Accept a connection", "Write the status line", "Terminate the headers"]
+title: An HTTP server in Rust
+field: Systems
+role: CodeCrafters learning exercise
+ownership: Systems Engineering
+year: '2025'
+scale: HTTP/1.1 + Gzip from Raw TCP in Rust
+stack: Rust · TCP · HTTP/1.1
+summary: A minimal local server that writes an HTTP response to an incoming TCP connection.
+mockup: terminal
+address: rust-http-server · std::net::TcpListener
+cover: /prints/schematic-http.svg
+flow:
+- Accept a connection
+- Write the status line
+- Terminate the headers
 ---
 
 ## Starting below a framework

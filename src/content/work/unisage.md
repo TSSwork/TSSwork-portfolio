@@ -1,10 +1,19 @@
 ---
-title: "UNISAGE"
-field: "AI & data"
-role: "Programme data and web development"
-stack: "Python · Scrapy · Laravel · React"
-summary: "A university programme directory backed by a pipeline that turns course pages into structured records."
-flow: ["Programme pages", "Scrapy extraction", "Searchable records"]
+title: UNISAGE
+field: AI & data
+role: Programme data and web development
+ownership: Data Pipeline & Full-Stack
+year: '2025'
+scale: Python Scrapy Pipeline · Laravel · React
+stack: Python · Scrapy · Laravel · React
+summary: A university programme directory backed by a pipeline that turns course pages into structured records.
+mockup: mat
+address: unisage · scrapy + laravel directory
+cover: /prints/suwalink.svg
+flow:
+- Programme pages
+- Scrapy extraction
+- Searchable records
 ---
 
 ## Making a programme searchable

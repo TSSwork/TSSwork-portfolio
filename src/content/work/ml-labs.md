@@ -1,10 +1,19 @@
 ---
-title: "Neural networks and language"
-field: "AI & data"
-role: "PH 3022 coursework · University of Colombo"
-stack: "Python · Jupyter · NLP · RNNs"
-summary: "A series of notebooks tracing the path from supervised learning to models that process sequences."
-flow: ["Prepare features", "Train a network", "Inspect predictions"]
+title: Neural networks and language
+field: AI & data
+role: PH 3022 coursework · University of Colombo
+ownership: Honours ML Coursework · UOC
+year: 2025–2026
+scale: Python · Jupyter · Neural Nets, NLP & RNNs
+stack: Python · Jupyter · NLP · RNNs
+summary: A series of notebooks tracing the path from supervised learning to models that process sequences.
+mockup: mat
+address: ml-labs · neural networks & nlp
+cover: /prints/casette.svg
+flow:
+- Prepare features
+- Train a network
+- Inspect predictions
 ---
 
 ## What changes when order matters?

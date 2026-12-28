@@ -1,10 +1,34 @@
 ---
-title: "RF Observer"
-field: "Electronics"
-role: "Independent university project"
-stack: "Embedded C · KiCad · Rust · C# · Avalonia"
-summary: "I designed a receiver board and two desktop applications to see a 433 MHz signal change in real time."
-media: [{"file":"board","alt":"The receiver board layout, with the ATmega328P footprint on the right."},{"file":"pcb","alt":"The assembled receiver in its enclosure."},{"file":"rf","alt":"The desktop receiver view plots the live 433 MHz signal."}]
+title: RF Observer
+field: Electronics
+role: Independent university project
+ownership: Independent Hardware & Systems Build
+year: 2025–2026
+scale: Custom PCB · Firmware · Rust + .NET 10 Apps
+stack: Embedded C · KiCad · Rust · C# · Avalonia
+summary: I designed a receiver board and two desktop applications to see a 433 MHz signal change in real time.
+mockup: hardware
+address: RF Observer · /dev/ttyUSB0 · 433 MHz
+cover: /media/rf.webp
+flow:
+- 433 MHz + IMU PCB
+- ATmega328P clock/I/O timing
+- USB-serial stream
+- Rust egui / .NET 10 Avalonia
+highlights:
+- Designed the custom ATmega328P schematic and PCB layout in KiCad and soldered the working 433 MHz + IMU hardware board.
+- Implemented low-memory I/O port and hardware clock handling in Embedded C for deterministic burst edge capture.
+- Built two native USB-serial telemetry desktop apps—in Rust (egui) and C# (.NET 10 Avalonia)—with live waveform overlay and CSV export.
+media:
+- file: rf
+  label: 433 MHz Telemetry
+  alt: RF Observer desktop app plotting live 433 MHz pulse durations in microseconds alongside an IMU polar compass.
+- file: pcb
+  label: Assembled PCB
+  alt: Hand-assembled ATmega328P RF receiver board inside its 3D-printed enclosure with 433 MHz antenna and USB-TTL bridge.
+- file: board
+  label: KiCad 3D Layout
+  alt: KiCad 3D render of the custom single-sided ATmega328P receiver board.
 ---
 
 ## From a radio module to a trace

@@ -1,10 +1,25 @@
 ---
-title: "Flood Map"
-field: "Web platforms"
-role: "Geospatial prototypes"
-stack: "Next.js · Prisma · Laravel · React"
-summary: "Two implementations of a map for exploring flood information."
-flow: ["Stored observations", "Location query", "Map display"]
+title: Flood Map
+field: Web platforms
+role: Geospatial prototypes
+ownership: Full-Stack Contributor
+year: '2025'
+scale: Live Geospatial Emergency Map
+stack: Next.js · Prisma · Laravel · React
+summary: Two implementations of a map for exploring flood information.
+mockup: browser
+address: flood-relief · next.js emergency map
+cover: /media/flood-map.webp
+flow:
+- Citizen SOS report
+- Location verification
+- Clustered severity map
+highlights:
+- Mapped verified Sri Lankan flood emergency SOS reports with critical/high/medium/low filtering and live status tallies.
+media:
+- file: flood-map
+  label: Incident Map
+  alt: Sri Lanka Flood Relief live emergency map displaying verified SOS locations, missing counts, and severity filters.
 ---
 
 ## One question, two application stacks

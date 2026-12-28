@@ -1,10 +1,19 @@
 ---
-title: "Home Energy Tracker"
-field: "Systems"
-role: "Backend architecture experiment"
-stack: "Java · Spring Boot · SQL · Docker Compose"
-summary: "A Spring Boot exercise in separating household devices from the accounts that own them."
-flow: ["User service", "Account relationship", "Device service"]
+title: Home Energy Tracker
+field: Systems
+role: Backend architecture experiment
+ownership: Full-Stack Developer
+year: '2025'
+scale: ASP.NET Core · EF Core · React
+stack: Java · Spring Boot · SQL · Docker Compose
+summary: A Spring Boot exercise in separating household devices from the accounts that own them.
+mockup: mat
+address: home-energy-tracker · asp.net core
+cover: /prints/schematic-energy.svg
+flow:
+- User service
+- Account relationship
+- Device service
 ---
 
 ## Drawing a boundary

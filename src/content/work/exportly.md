@@ -1,10 +1,21 @@
 ---
-title: "Exportly"
-field: "Web platforms"
-role: "Sole full-stack developer · Think Tank Technologies"
-stack: "Laravel · React · DomPDF"
-summary: "A business-to-business export marketplace connecting product certificates, seller conversations and orders."
-flow: ["Ask a seller", "Compare quantity prices", "Order and generate PDF"]
+title: Exportly
+field: Web platforms
+role: Sole full-stack developer · Think Tank Technologies
+ownership: Sole Full-Stack Developer
+year: 2024–2025
+scale: 70 commits · 49 migrations · 42 controllers
+stack: Laravel · React · DomPDF
+summary: A business-to-business export marketplace connecting product certificates, seller conversations and orders.
+mockup: browser
+address: exportly · b2b export marketplace
+cover: /prints/schematic-eventflow.svg
+flow:
+- Ask a seller
+- Compare quantity prices
+- Order and generate PDF
+highlights:
+- Engineered pre-order seller enquiry threads, export certificate records, tiered quantity pricing, support tickets, and DomPDF invoices.
 ---
 
 ## Before there’s an invoice

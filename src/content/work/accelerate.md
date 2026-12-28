@@ -1,10 +1,21 @@
 ---
-title: "Accelerate"
-field: "Web platforms"
-role: "Sole full-stack developer · Think Tank Technologies"
-stack: "Laravel · React · Google OAuth"
-summary: "A directory for students comparing university programmes across countries and currencies."
-flow: ["Choose a destination", "Filter by subject", "Compare converted fees"]
+title: Accelerate
+field: Web platforms
+role: Sole full-stack developer · Think Tank Technologies
+ownership: Sole Full-Stack Developer
+year: '2025'
+scale: 82 commits · Google OAuth + Live FX
+stack: Laravel · React · Google OAuth
+summary: A directory for students comparing university programmes across countries and currencies.
+mockup: browser
+address: accelerate · university programme directory
+cover: /prints/suwalink.svg
+flow:
+- Choose a destination
+- Filter by subject
+- Compare converted fees
+highlights:
+- Connected destination browsing and subject-first search to one unified Laravel API with Google OAuth and live currency conversion.
 ---
 
 ## Different starting points
