@@ -4,8 +4,8 @@ import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 
 const priority = [
-  'greenhouse',
   'casette',
+  'greenhouse',
   'suwalink',
   'rf-observer',
   'zenpos',
@@ -37,7 +37,7 @@ const fieldCounts = entries.reduce<Record<string, number>>((acc, item) => {
 
 const fields = Object.keys(fieldCounts).sort();
 
-function getThumb(entry: (typeof entries)[number]): { src: string; contain: boolean; badge?: string } {
+function getThumb(entry: (typeof entries)[number]): { src: string; contain: boolean } {
   if (entry.data.cover) {
     return {
       src: entry.data.cover,
@@ -45,11 +45,10 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
         entry.data.mockup === 'hardware' ||
         entry.data.mockup === 'terminal' ||
         entry.data.cover.endsWith('.svg'),
-      badge: entry.data.video ? 'Video' : undefined,
     };
   }
   if (entry.data.video?.poster) {
-    return { src: entry.data.video.poster, contain: true, badge: 'Video' };
+    return { src: entry.data.video.poster, contain: true };
   }
   if (entry.data.media.length > 0) {
     return {
@@ -57,7 +56,6 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
       contain: entry.data.mockup === 'hardware' || entry.data.mockup === 'terminal',
     };
   }
-  // Clean domain schematic fallbacks so zero cards ever appear empty
   const field = entry.data.field;
   if (field === 'Systems') return { src: '/prints/schematic-eventflow.svg', contain: true };
   if (field === 'Desktop & mobile') return { src: '/prints/schematic-mobile.svg', contain: true };
@@ -69,37 +67,37 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
 ---
 
 <Site
-  title="Project Archive"
+  title="Archive"
   description="Browse all 33 software, applied AI, DevOps, electronics, and robotics projects by Teshan Sachintha."
 >
   <section class="wrap archive-head">
     <h1>Project archive</h1>
     <p>
-      Every commercial platform, solo client product, AI pipeline, desktop tool, electronics board,
-      and robotics build—curated with real screenshots, hardware captures, and technical write-ups.
+      All 33 commercial products, solo builds, applied AI pipelines, systems tools, electronics
+      boards, and robots.
     </p>
   </section>
 
   <section class="wrap">
     <div class="archive-controls">
-      <div class="pill-filters" role="group" aria-label="Filter by discipline">
-        <button type="button" class="pill-btn is-active" data-field="">
+      <div class="filter-tabs" role="group" aria-label="Filter by discipline">
+        <button type="button" class="filter-btn is-active" data-field="">
           All <span>{entries.length}</span>
         </button>
         {fields.map((field) => (
-          <button type="button" class="pill-btn" data-field={field}>
+          <button type="button" class="filter-btn" data-field={field}>
             {field} <span>{fieldCounts[field]}</span>
           </button>
         ))}
       </div>
 
       <label class="search-field">
-        <Icon name="search" size={16} />
+        <Icon name="search" />
         <input
           id="archive-search"
           type="search"
-          aria-label="Search projects by title, summary, or technology"
-          placeholder="Search Laravel, Rust, KiCad, RAG…"
+          aria-label="Search projects"
+          placeholder="Search projects"
           autocomplete="off"
         />
       </label>
@@ -122,17 +120,13 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
           >
             <div class:list={['work-card__thumb', thumb.contain && 'work-card__thumb--contain']}>
               <img src={thumb.src} alt="" loading="lazy" decoding="async" width="640" height="400" />
-              {thumb.badge && <span class="work-card__badge">{thumb.badge}</span>}
             </div>
             <div class="work-card__body">
               <div class="work-card__meta">
                 <span>{data.field}</span>
                 <span>{data.scale || data.ownership || data.year || ''}</span>
               </div>
-              <h2>
-                {data.title}
-                <Icon name="out" size={16} />
-              </h2>
+              <h2>{data.title}</h2>
               <p>{data.summary}</p>
               <div class="work-card__stack">{data.stack}</div>
             </div>
@@ -142,9 +136,9 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
     </div>
 
     <div class="empty-state" id="archive-empty" hidden>
-      <img src="/prints/adrift.svg" alt="" width="240" height="192" />
-      <h3>No matching builds found</h3>
-      <p>Try a broader technology term (like Laravel, Rust, React, or PCB) or reset the active filter.</p>
+      <img src="/prints/adrift.svg" alt="" width="220" height="176" />
+      <h3>No matching projects</h3>
+      <p>Try another technology name or reset the active filter.</p>
       <button type="button" class="btn btn--primary" id="archive-reset">
         Reset filters
       </button>
@@ -152,7 +146,7 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
   </section>
 
   <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.pill-btn');
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
     const search = document.querySelector<HTMLInputElement>('#archive-search')!;
     const cards = document.querySelectorAll<HTMLElement>('.work-card');
     const status = document.querySelector<HTMLElement>('#archive-status')!;
@@ -186,7 +180,7 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
       empty.hidden = visible > 0;
       status.textContent = visible
         ? `Showing ${visible} of ${cards.length} ${visible === 1 ? 'project' : 'projects'}${activeField ? ` in ${activeField}` : ''}`
-        : `0 matches for "${search.value.trim() || activeField}"`;
+        : `No matches for "${search.value.trim() || activeField}"`;
 
       const next = new URLSearchParams();
       if (activeField) next.set('field', activeField);

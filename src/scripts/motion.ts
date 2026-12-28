@@ -3,10 +3,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export function initSiteMotion() {
-  // 1. Interactive Mockup View Switcher (works regardless of reduced-motion)
-  document.querySelectorAll<HTMLElement>('[data-mockup]').forEach((mockup) => {
-    const tabs = mockup.querySelectorAll<HTMLButtonElement>('[data-tab]');
-    const panels = mockup.querySelectorAll<HTMLElement>('[data-panel]');
+  // Interactive frame view switchers (always available, zero motion-sickness)
+  document.querySelectorAll<HTMLElement>('[data-mockup]').forEach((frame) => {
+    const tabs = frame.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const panels = frame.querySelectorAll<HTMLElement>('[data-panel]');
     if (tabs.length < 2) return;
 
     tabs.forEach((tab) => {
@@ -31,138 +31,56 @@ export function initSiteMotion() {
     });
   });
 
-  // 2. Scroll progress vermilion hairline
-  const progressBar = document.querySelector<HTMLElement>('.scroll-progress');
-  const updateProgress = () => {
-    if (!progressBar) return;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    progressBar.style.transform = `scaleX(${pct})`;
-  };
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
-  // 3. Respect reduced-motion strictly for Lenis & GSAP movement
+  // Respect prefers-reduced-motion strictly
   const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
   if (!motionQuery.matches) return;
 
   gsap.registerPlugin(ScrollTrigger);
 
   const lenis = new Lenis({
-    duration: 1.15,
+    duration: 1.0,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     anchors: true,
     smoothWheel: true,
   });
 
-  lenis.on('scroll', () => {
-    ScrollTrigger.update();
-    updateProgress();
-  });
-
-  const onTick = (time: number) => {
-    lenis.raf(time * 1000);
-  };
+  lenis.on('scroll', ScrollTrigger.update);
+  const onTick = (time: number) => lenis.raf(time * 1000);
   gsap.ticker.add(onTick);
   gsap.ticker.lagSmoothing(0);
 
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // Hero 4-layer Ukiyo-e coastal woodblock parallax
-    const hero = document.querySelector<HTMLElement>('.hero');
-    if (hero) {
-      const heroST = {
-        trigger: hero,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 0.6,
-      };
-      gsap.to('.scene__dawn', { yPercent: 18, ease: 'none', scrollTrigger: heroST });
-      gsap.to('.scene__coast', { yPercent: 9, ease: 'none', scrollTrigger: heroST });
-      gsap.to('.scene__bough', { yPercent: -6, xPercent: 2, ease: 'none', scrollTrigger: heroST });
-      gsap.to('.scene__fisher', { yPercent: -11, xPercent: -2, ease: 'none', scrollTrigger: heroST });
-
-      // Subtle damped spring-like pointer drift on desktop fine pointers only
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        const qDawnX = gsap.quickTo('.scene__dawn', 'x', { duration: 0.9, ease: 'power3.out' });
-        const qCoastX = gsap.quickTo('.scene__coast', 'x', { duration: 0.8, ease: 'power3.out' });
-        const qBoughX = gsap.quickTo('.scene__bough', 'x', { duration: 0.65, ease: 'power3.out' });
-        const qFisherX = gsap.quickTo('.scene__fisher', 'x', { duration: 0.55, ease: 'power3.out' });
-        const qFisherY = gsap.quickTo('.scene__fisher', 'y', { duration: 0.55, ease: 'power3.out' });
-
-        hero.addEventListener('pointermove', (e) => {
-          const rect = hero.getBoundingClientRect();
-          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-          qDawnX(nx * -8);
-          qCoastX(nx * -14);
-          qBoughX(nx * 10);
-          qFisherX(nx * 16);
-          qFisherY(ny * 8);
-        });
-        hero.addEventListener('pointerleave', () => {
-          qDawnX(0);
-          qCoastX(0);
-          qBoughX(0);
-          qFisherX(0);
-          qFisherY(0);
-        });
-      }
+    // One subtle, restrained entrance on load for the hero text block
+    const heroCopy = document.querySelector<HTMLElement>('.hero__copy');
+    if (heroCopy) {
+      gsap.from(heroCopy.children, {
+        y: 10,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.05,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
     }
 
-    // Editorial ink-curtain & gentle rise reveals
+    // Quiet, restrained 10px rise for key sections (no floating parallax or sideways fly-ins)
     gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-      const mode = el.dataset.reveal;
-      if (mode === 'curtain') {
-        gsap.fromTo(
-          el,
-          { clipPath: 'inset(0 0 10% 0)', y: 24, opacity: 0.01 },
-          {
-            clipPath: 'inset(0 0 0% 0)',
-            y: 0,
-            opacity: 1,
-            duration: 0.95,
-            ease: 'power3.out',
-            clearProps: 'clipPath,transform',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-          },
-        );
-      } else {
-        gsap.fromTo(
-          el,
-          { y: 22, opacity: 0.01 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          },
-        );
-      }
-    });
-
-    // Staggered rows in ledgers / grids
-    gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
-      const items = group.querySelectorAll<HTMLElement>('[data-stagger-item]');
-      if (!items.length) return;
       gsap.fromTo(
-        items,
-        { y: 18, opacity: 0.01 },
+        el,
+        { y: 10, opacity: 0.01 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.065,
-          ease: 'power3.out',
+          duration: 0.45,
+          ease: 'power2.out',
           clearProps: 'transform',
-          scrollTrigger: { trigger: group, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
         },
       );
     });
 
-    // Scroll-drawn career timeline ink path (Plane-Window inspired)
+    // Subtle ink line progress along the career timeline
     const inkPath = document.querySelector<SVGPathElement>('#timeline-ink-path');
     if (inkPath) {
       const len = inkPath.getTotalLength();
@@ -172,9 +90,9 @@ export function initSiteMotion() {
         ease: 'none',
         scrollTrigger: {
           trigger: '.timeline',
-          start: 'top 76%',
-          end: 'bottom 68%',
-          scrub: 0.5,
+          start: 'top 78%',
+          end: 'bottom 70%',
+          scrub: 0.4,
         },
       });
     }

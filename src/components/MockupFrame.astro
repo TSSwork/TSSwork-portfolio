@@ -5,7 +5,6 @@ export interface Slide {
   alt: string;
   type?: 'image' | 'video';
   poster?: string;
-  caption?: string;
 }
 
 export interface Props {
@@ -19,50 +18,20 @@ export interface Props {
 
 const {
   kind = 'browser',
-  address = '',
   dark = false,
   slides,
   aspect = '16 / 10',
   id = `frame-${Math.random().toString(36).slice(2, 8)}`,
 } = Astro.props;
+
+const contain = kind === 'hardware' || kind === 'terminal';
 ---
 
-<div
-  class:list={[
-    'mockup',
-    `mockup--${kind}`,
-    dark && 'mockup--dark',
-  ]}
-  data-mockup={id}
->
-  {kind !== 'mat' && (
-    <div class="mockup__bar">
-      <div class="mockup__dots" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
-      {address && <span class="mockup__addr">{address}</span>}
-      {slides.length > 1 && (
-        <div class="mockup__tabs" role="tablist" aria-label="Preview views">
-          {slides.map((s, idx) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              data-tab={idx}
-              class:list={['mockup__tab', idx === 0 && 'is-active']}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  )}
-
-  <div class="mockup__stage" style={`aspect-ratio: ${aspect};`}>
+<div class:list={['frame', dark && 'frame--dark', contain && 'frame--contain']} data-mockup={id}>
+  <div class="frame__stage" style={`aspect-ratio: ${aspect};`}>
     {slides.map((slide, idx) => (
       <div
-        class:list={['mockup__panel', idx === 0 && 'is-active']}
+        class:list={['frame__panel', idx === 0 && 'is-active']}
         data-panel={idx}
         aria-hidden={idx === 0 ? 'false' : 'true'}
       >
@@ -78,26 +47,21 @@ const {
             aria-label={slide.alt}
           />
         ) : (
-          <img
-            src={slide.src}
-            alt={slide.alt}
-            loading={idx === 0 ? 'lazy' : 'lazy'}
-            decoding="async"
-          />
+          <img src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
         )}
       </div>
     ))}
   </div>
 
-  {kind === 'mat' && slides.length > 1 && (
-    <div class="mockup__mat-tabs" role="tablist" aria-label="Preview views">
+  {slides.length > 1 && (
+    <div class="frame__bar" role="tablist" aria-label="Switch view">
       {slides.map((s, idx) => (
         <button
           type="button"
           role="tab"
           aria-selected={idx === 0 ? 'true' : 'false'}
           data-tab={idx}
-          class:list={['mockup__tab', idx === 0 && 'is-active']}
+          class:list={['frame__tab', idx === 0 && 'is-active']}
         >
           {s.label}
         </button>

@@ -1,11 +1,9 @@
 ---
-import '@fontsource/shippori-mincho/latin-500.css';
-import '@fontsource/shippori-mincho/latin-600.css';
-import '@fontsource/plus-jakarta-sans/latin-400.css';
-import '@fontsource/plus-jakarta-sans/latin-500.css';
-import '@fontsource/plus-jakarta-sans/latin-600.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/newsreader/latin-400.css';
+import '@fontsource/newsreader/latin-500.css';
+import '@fontsource/instrument-sans/latin-400.css';
+import '@fontsource/instrument-sans/latin-500.css';
+import '@fontsource/instrument-sans/latin-600.css';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
@@ -19,7 +17,7 @@ export interface Props {
 const {
   title,
   card = '/share.png',
-  description = 'M.W. Teshan Sachintha Sampath — Full-Stack, Forward-Deployed & Applied AI Engineer shipping commercial SaaS, manual RAG/MCP systems, bare-SSH Linux infrastructure, and embedded hardware from Mount Lavinia, Sri Lanka.',
+  description = 'M.W. Teshan Sachintha Sampath — Full-stack, forward-deployed, and applied AI engineer in Mount Lavinia, Sri Lanka.',
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -49,7 +47,7 @@ const isWork = url.pathname.startsWith('/work/');
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Teshan Sachintha — Project stories"
+      title="Teshan Sachintha — Project notes"
       href="/rss.xml"
     />
 
@@ -77,38 +75,30 @@ const isWork = url.pathname.startsWith('/work/');
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="scroll-progress" aria-hidden="true"></div>
       <div class="wrap site-header__inner">
         <a class="brand" href="/" aria-label="Teshan Sachintha home">
-          <img src="/favicon.svg" alt="" width="40" height="40" />
-          <span class="brand__text">
-            <strong>Teshan Sachintha</strong>
-            <small>TSSwork</small>
-          </span>
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span>Teshan Sachintha</span>
         </a>
 
         <button
           id="menu-toggle"
           class="menu-toggle"
           type="button"
-          aria-label="Toggle navigation menu"
+          aria-label="Toggle navigation"
           aria-expanded="false"
           aria-controls="site-nav"
         >
-          <span class="menu-toggle__open"><Icon name="menu" size={20} /></span>
-          <span class="menu-toggle__close"><Icon name="close" size={20} /></span>
+          <span class="menu-toggle__open"><Icon name="menu" /></span>
+          <span class="menu-toggle__close"><Icon name="close" /></span>
         </button>
 
         <nav id="site-nav" class="site-nav" aria-label="Primary">
-          <a href="/#work">Selected work</a>
-          <a href="/#hardware">Hardware &amp; Edge</a>
-          <a href="/archive/" aria-current={isArchive ? 'page' : undefined}>
-            Archive <span class="nav-count">33</span>
-          </a>
-          <a href="/#journey">Journey &amp; CVs</a>
-          <a class="nav-cta" href="#contact">
-            Contact <Icon name="out" size={15} />
-          </a>
+          <a href="/#work">Work</a>
+          <a href="/#hardware">Hardware</a>
+          <a href="/archive/" aria-current={isArchive ? 'page' : undefined}>Archive</a>
+          <a href="/#journey">About</a>
+          <a class="nav-btn" href="#contact">Get in touch</a>
         </nav>
       </div>
     </header>
@@ -120,14 +110,14 @@ const isWork = url.pathname.startsWith('/work/');
     <footer id="contact" class="site-footer">
       <div class="wrap site-footer__grid">
         <div class="site-footer__lead">
-          <div class="site-footer__seal">
-            <img src="/favicon.svg" alt="" width="48" height="48" />
-            <span>Mount Lavinia, Sri Lanka · UTC+5:30</span>
+          <div class="site-footer__brand">
+            <img src="/favicon.svg" alt="" width="36" height="36" />
+            <span>Mount Lavinia, Sri Lanka</span>
           </div>
-          <h2>Let’s build something that survives production.</h2>
+          <h2>Get in touch</h2>
           <p class="site-footer__note">
-            Open to international remote roles and hybrid engineering work in Sri Lanka — across
-            Full-Stack, Forward-Deployed, and Applied AI teams.
+            Available for remote roles internationally and hybrid work in Sri Lanka across
+            full-stack, forward-deployed, and applied AI teams.
           </p>
 
           <div class="contact-mail">
@@ -140,7 +130,7 @@ const isWork = url.pathname.startsWith('/work/');
               aria-label="Copy email address"
             >
               <span class="copy-btn__content">
-                <Icon name="copy" size={16} />
+                <Icon name="copy" />
                 <span class="copy-btn__label">Copy</span>
               </span>
             </button>
@@ -148,48 +138,40 @@ const isWork = url.pathname.startsWith('/work/');
           <p class="copy-status" role="status" aria-live="polite" id="copy-feedback"></p>
         </div>
 
-        <div class="site-footer__meta">
+        <div class="site-footer__cols">
           <div class="footer-col">
-            <h3>Direct</h3>
+            <h3>Links</h3>
             <ul>
-              <li>
-                <a href="https://github.com/TSSwork" target="_blank" rel="noreferrer">
-                  <Icon name="github" size={16} /> github.com/TSSwork
-                </a>
-              </li>
+              <li><a href="https://github.com/TSSwork" target="_blank" rel="noreferrer">GitHub</a></li>
               <li>
                 <a
                   href="https://www.linkedin.com/in/teshan-sachintha-tsswork"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Icon name="linkedin" size={16} /> LinkedIn Profile
+                  LinkedIn
                 </a>
               </li>
-              <li>
-                <a href="tel:+94773701884">
-                  <Icon name="mail" size={16} /> +94 77 370 1884
-                </a>
-              </li>
+              <li><a href="tel:+94773701884">+94 77 370 1884</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h3>Role CVs (PDF)</h3>
+            <h3>CVs</h3>
             <ul>
               <li>
                 <a href="/cv/01-Full-Stack-Engineer.pdf" target="_blank" rel="noreferrer">
-                  <Icon name="file" size={15} /> Full-Stack Engineer
+                  Full-Stack Engineer
                 </a>
               </li>
               <li>
                 <a href="/cv/02-Forward-Deployed-Engineer.pdf" target="_blank" rel="noreferrer">
-                  <Icon name="file" size={15} /> Forward-Deployed Engineer
+                  Forward-Deployed Engineer
                 </a>
               </li>
               <li>
                 <a href="/cv/03-Applied-AI-Engineer.pdf" target="_blank" rel="noreferrer">
-                  <Icon name="file" size={15} /> Applied AI Engineer
+                  Applied AI Engineer
                 </a>
               </li>
             </ul>
@@ -198,11 +180,11 @@ const isWork = url.pathname.startsWith('/work/');
       </div>
 
       <div class="wrap site-footer__bottom">
-        <span>M.W. Teshan Sachintha Sampath · BSc (Hons) Electronics &amp; IT, Univ. of Colombo</span>
+        <span>M.W. Teshan Sachintha Sampath · University of Colombo</span>
         <div class="site-footer__util">
-          <a href="/archive/">All 33 projects</a>
+          <a href="/archive/">Archive</a>
           <a href="/rss.xml">RSS</a>
-          <a href="#main">Back to top <Icon name="up" size={14} /></a>
+          <a href="#main">Top</a>
         </div>
       </div>
     </footer>
@@ -210,13 +192,11 @@ const isWork = url.pathname.startsWith('/work/');
     <script>
       import { initSiteMotion } from '../scripts/motion';
 
-      // Mobile nav drawer
       const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
       const nav = document.querySelector<HTMLElement>('#site-nav');
       const setOpen = (open: boolean) => {
         if (!toggle) return;
         toggle.setAttribute('aria-expanded', String(open));
-        document.body.classList.toggle('nav-open', open);
       };
       toggle?.addEventListener('click', () => {
         setOpen(toggle.getAttribute('aria-expanded') !== 'true');
@@ -236,36 +216,24 @@ const isWork = url.pathname.startsWith('/work/');
         }
       });
 
-      // Tactile copy-email with blur-crossfade feedback
       const copyBtn = document.querySelector<HTMLButtonElement>('#copy-email');
       const copyFeedback = document.querySelector<HTMLElement>('#copy-feedback');
       let copyTimer: number | undefined;
       copyBtn?.addEventListener('click', async () => {
         const email = copyBtn.dataset.email || '';
-        const content = copyBtn.querySelector<HTMLElement>('.copy-btn__content');
         const label = copyBtn.querySelector<HTMLElement>('.copy-btn__label');
         try {
           await navigator.clipboard.writeText(email);
-          content?.classList.add('is-swapping');
-          window.setTimeout(() => {
-            if (label) label.textContent = 'Copied';
-            copyBtn.classList.add('is-copied');
-            content?.classList.remove('is-swapping');
-          }, 110);
-          if (copyFeedback) copyFeedback.textContent = 'Copied teshanss200@gmail.com to clipboard.';
+          if (label) label.textContent = 'Copied';
+          copyBtn.classList.add('is-copied');
+          if (copyFeedback) copyFeedback.textContent = 'Email copied to clipboard';
           window.clearTimeout(copyTimer);
           copyTimer = window.setTimeout(() => {
-            content?.classList.add('is-swapping');
-            window.setTimeout(() => {
-              if (label) label.textContent = 'Copy';
-              copyBtn.classList.remove('is-copied');
-              content?.classList.remove('is-swapping');
-            }, 110);
-          }, 2600);
+            if (label) label.textContent = 'Copy';
+            copyBtn.classList.remove('is-copied');
+          }, 2200);
         } catch {
-          if (copyFeedback) {
-            copyFeedback.textContent = 'Clipboard blocked — select the address above to copy.';
-          }
+          if (copyFeedback) copyFeedback.textContent = 'Select the address above to copy';
         }
       });
 
