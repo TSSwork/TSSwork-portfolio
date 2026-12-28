@@ -1,0 +1,50 @@
+---
+export interface Props {
+  direction?: 'to-dark' | 'to-light';
+}
+const { direction = 'to-dark' } = Astro.props;
+---
+
+<div class={`woodblock-wave woodblock-wave--${direction}`} aria-hidden="true">
+  <svg viewBox="0 0 1440 88" preserveAspectRatio="none" width="1440" height="88">
+    {direction === 'to-dark' ? (
+      <>
+        <path
+          d="M0 56 C180 18 340 70 540 42 C740 14 910 66 1120 34 C1260 12 1365 30 1440 46 L1440 88 L0 88 Z"
+          fill="#204154"
+          opacity="0.34"
+        />
+        <path
+          d="M0 64 C210 30 390 74 620 48 C830 24 1030 70 1245 40 C1340 28 1400 36 1440 48 L1440 88 L0 88 Z"
+          fill="#0f202c"
+        />
+        <path
+          d="M0 64 C210 30 390 74 620 48 C830 24 1030 70 1245 40 C1340 28 1400 36 1440 48"
+          fill="none"
+          stroke="#d6c5a3"
+          stroke-width="1.2"
+          opacity="0.4"
+        />
+      </>
+    ) : (
+      <>
+        <path
+          d="M0 32 C190 66 370 18 600 44 C820 68 1020 20 1250 48 C1345 58 1400 50 1440 38 L1440 0 L0 0 Z"
+          fill="#204154"
+          opacity="0.28"
+        />
+        <path
+          d="M0 24 C220 58 410 14 640 38 C860 62 1060 16 1275 44 C1355 54 1405 46 1440 34 L1440 0 L0 0 Z"
+          fill="#0f202c"
+        />
+        <path
+          d="M0 24 C220 58 410 14 640 38 C860 62 1060 16 1275 44 C1355 54 1405 46 1440 34"
+          fill="none"
+          stroke="#c8943e"
+          stroke-width="1.2"
+          opacity="0.35"
+        />
+      </>
+    )}
+  </svg>
+</div>

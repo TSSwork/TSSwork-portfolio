@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="CashPal mobile expense parsing workflow">
+  <rect width="800" height="500" fill="#f3ead4"/>
+  <rect x="20" y="20" width="760" height="460" fill="none" stroke="#122f40" stroke-opacity="0.2" stroke-width="1.2"/>
+  <g font-family="monospace" font-size="11" fill="#4b6472" letter-spacing="1.2">
+    <text x="48" y="54">CASHPAL · MOBILE EXPENSE PARSER</text>
+    <text x="580" y="54" fill="#b83520">REACT NATIVE · EXPO</text>
+  </g>
+  <line x1="48" y1="68" x2="752" y2="68" stroke="#122f40" stroke-opacity="0.16"/>
+  <!-- Left templates -->
+  <g transform="translate(52 118)">
+    <rect width="234" height="274" rx="8" fill="#122f40"/>
+    <text x="18" y="30" font-family="monospace" font-size="11" fill="#e9b574">SMS / ALERT TEMPLATES</text>
+    <rect x="18" y="48" width="198" height="58" rx="5" fill="#1b3f54"/>
+    <text x="28" y="70" font-family="monospace" font-size="11" fill="#f6eedb">bank_templates.json</text>
+    <text x="28" y="90" font-family="monospace" font-size="10" fill="#9bc0cc">LKR debit · merchant regex</text>
+    <rect x="18" y="118" width="198" height="58" rx="5" fill="#1b3f54"/>
+    <text x="28" y="140" font-family="monospace" font-size="11" fill="#f6eedb">food_templates.json</text>
+    <text x="28" y="160" font-family="monospace" font-size="10" fill="#9bc0cc">delivery receipt matchers</text>
+    <rect x="18" y="188" width="198" height="58" rx="5" fill="#1b3f54"/>
+    <text x="28" y="210" font-family="monospace" font-size="11" fill="#f6eedb">shopping_templates.json</text>
+    <text x="28" y="230" font-family="monospace" font-size="10" fill="#9bc0cc">auto-category tagging</text>
+  </g>
+  <!-- Phone frame -->
+  <g transform="translate(364 96)">
+    <rect width="380" height="320" rx="18" fill="#fcf7eb" stroke="#122f40" stroke-width="2"/>
+    <rect x="148" y="12" width="84" height="6" rx="3" fill="#122f40" opacity="0.22"/>
+    <text x="24" y="48" font-family="sans-serif" font-size="16" font-weight="700" fill="#122f40">Monthly Ledger · LKR</text>
+    <text x="24" y="68" font-family="monospace" font-size="11" fill="#4b6472">Local SQLite · Zero cloud lock-in</text>
+    <g transform="translate(24 90)">
+      <rect width="332" height="52" rx="8" fill="#efe4cc"/>
+      <text x="14" y="24" font-family="sans-serif" font-size="13" font-weight="600" fill="#122f40">Keells Super · Groceries</text>
+      <text x="14" y="42" font-family="monospace" font-size="10.5" fill="#2a576a">Matched via bank_templates.json</text>
+      <text x="318" y="32" font-family="monospace" font-size="13" font-weight="600" fill="#b83520" text-anchor="end">-4,850</text>
+    </g>
+    <g transform="translate(24 154)">
+      <rect width="332" height="52" rx="8" fill="#efe4cc"/>
+      <text x="14" y="24" font-family="sans-serif" font-size="13" font-weight="600" fill="#122f40">PickMe Food · Dinner</text>
+      <text x="14" y="42" font-family="monospace" font-size="10.5" fill="#2a576a">Matched via food_templates.json</text>
+      <text x="318" y="32" font-family="monospace" font-size="13" font-weight="600" fill="#b83520" text-anchor="end">-1,920</text>
+    </g>
+    <g transform="translate(24 218)">
+      <rect width="332" height="52" rx="8" fill="#efe4cc"/>
+      <text x="14" y="24" font-family="sans-serif" font-size="13" font-weight="600" fill="#122f40">Dialog Fiber · Utilities</text>
+      <text x="14" y="42" font-family="monospace" font-size="10.5" fill="#2a576a">Recurring bill rule</text>
+      <text x="318" y="32" font-family="monospace" font-size="13" font-weight="600" fill="#b83520" text-anchor="end">-6,400</text>
+    </g>
+  </g>
+  <path d="M286 255 H358 M350 249 l8 6 -8 6" fill="none" stroke="#b83520" stroke-width="2" stroke-linecap="round"/>
+  <text x="48" y="452" font-family="monospace" font-size="11" fill="#4b6472">Offline-first Sri Lankan expense tracking · Signed Android APK release build</text>
+</svg>
