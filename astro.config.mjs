@@ -1,8 +1,7 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 
-// Pure static output — ready for Cloudflare Pages (build: `bun run build`, output: `dist`)
 export default defineConfig({
+  site: 'https://teshanss.pages.dev',
   output: 'static',
   compressHTML: true,
 });

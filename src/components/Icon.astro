@@ -1,31 +1,20 @@
 ---
-import arrowUpRight from '../assets/icons/arrow-up-right.svg?raw';
-import check from '../assets/icons/check.svg?raw';
-import copy from '../assets/icons/copy.svg?raw';
-import github from '../assets/icons/github.svg?raw';
-import linkedin from '../assets/icons/linkedin.svg?raw';
-import mail from '../assets/icons/mail.svg?raw';
-
-interface Props {
-  name: 'arrow-up-right' | 'check' | 'copy' | 'github' | 'linkedin' | 'mail';
-  size?: number;
-  class?: string;
-}
-
-const ICONS: Record<Props['name'], string> = {
-  'arrow-up-right': arrowUpRight,
-  check,
-  copy,
-  github,
-  linkedin,
-  mail,
+const strokes = {
+  arrow: 'M1 13 2 11 19 11 13 4 23 12 13 20 18 13Z',
+  out: 'M3 19 17 5 8 5 21 3 20 17 18 7 5 21Z',
+  down: 'M11 1 13 2 13 18 20 12 12 23 3 12 11 18Z',
+  file: 'M5 2 15 2 20 7 20 22 4 22ZM7 4 6 20 18 20 18 9 13 9 13 4ZM7 12 16 12 16 13 7 14ZM7 16 14 16 14 17 7 18Z',
+  pin: 'M12 23C-13 -4 36 -5 12 23ZM12 20C30 -3 -6 -1 12 20ZM9 9a3 3 0 1 1 6 0a3 3 0 1 1 -6 0',
+  copy: 'M2 2 16 2 16 5 4 4 4 16 2 16ZM7 7 22 7 22 22 7 22ZM9 9 9 20 20 20 20 9Z',
+  menu: 'M1 5 23 6 22 8 2 8ZM2 12 23 11 23 14 1 14ZM1 18 22 17 23 20 2 20Z',
 };
-
-const { name, size = 18, class: className = '' } = Astro.props;
-const rawSvg = ICONS[name].replace(
-  '<svg ',
-  `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false" class="icon ${className}" `
-);
+const { name = 'arrow' } = Astro.props;
 ---
 
-<Fragment set:html={rawSvg} />
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+  <path
+    fill="currentColor"
+    fill-rule="evenodd"
+    d={strokes[name as keyof typeof strokes]}
+  />
+</svg>

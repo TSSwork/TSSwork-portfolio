@@ -1,0 +1,111 @@
+---
+import Icon from '../../components/Icon.astro';
+import Site from '../../layouts/Site.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const projects = (await getCollection('work')).sort((a, b) =>
+    a.data.title.localeCompare(b.data.title),
+  );
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, role, stack, field, media, flow } = project.data;
+const print = ['greenhouse', 'casette', 'rf-observer', 'suwalink'].includes(
+  project.id,
+);
+---
+
+<Site
+  card={print ? '/prints/' + project.id + '.png' : undefined}
+  title={title}
+  description={summary}
+>
+  <article class="wrap section">
+    <a class="label" href="/archive/">
+      Project archive
+    </a>{' '}
+    / {field}
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+    <p>
+      <strong>{role}</strong>
+      <br />
+      {stack}
+    </p>
+    {print && (
+      <img
+        src={'/prints/' + project.id + '.svg'}
+        width="760"
+        height="440"
+        alt=""
+      />
+    )}
+    {project.id === 'spectrometer' && (
+      <figure>
+        <video
+          controls
+          playsinline
+          muted
+          preload="none"
+          poster="/media/spectro.webp"
+          width="1280"
+          height="800"
+          aria-label="Exploded assembly of the spectrometer"
+          src="/media/assembly.mp4"
+        ></video>
+        <figcaption>
+          The CAD viewer separates the printed components around the optical arm
+          and brings them back into alignment. Silent screen recording.
+        </figcaption>
+      </figure>
+    )}
+    {project.id === 'avatar' && (
+      <figure>
+        <video
+          controls
+          playsinline
+          muted
+          preload="none"
+          poster="/media/avatar.webp"
+          width="960"
+          height="540"
+          aria-label="Robot face animation mirrored on an Arduino display"
+          src="/media/avatar.mp4"
+        ></video>
+        <figcaption>
+          The Arduino display mirrors the changing face on the computer. Silent
+          excerpt from the original bench demonstration.
+        </figcaption>
+      </figure>
+    )}
+    {flow && (
+      <ol class="flow" aria-label="Project workflow">
+        {flow.map((step, i) => (
+          <li>
+            {i > 0 && <Icon />}
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+    )}
+    <div class="story">
+      <Content />
+    </div>
+    {media.map(({ file, alt }) => (
+      <figure>
+        <a href={'/media/' + file + '.webp'}>
+          <img loading="lazy" src={'/media/' + file + '.webp'} alt={alt} />
+        </a>
+        <figcaption>{alt}</figcaption>
+      </figure>
+    ))}
+    <div class="next">
+      <a href="/archive/">All projects</a>
+      <a href={'/work/' + next.id + '/'}>Next · {next.data.title} →</a>
+    </div>
+  </article>
+</Site>

@@ -1,0 +1,146 @@
+---
+import '@fontsource/bodoni-moda/latin-500.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-600.css';
+import 'lenis/dist/lenis.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+const {
+  title,
+  card = '/share.png',
+  description = 'Software engineer in Mount Lavinia, Sri Lanka. Selected projects in full-stack software, applied AI and electronics.',
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const email = 'teshanss200@gmail.com';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} — Teshan Sachintha</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title + ' — Teshan Sachintha'} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:type"
+      content={url.pathname.startsWith('/work/') ? 'article' : 'website'}
+    />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(card, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Project stories"
+      href="/rss.xml"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="wrap">
+      <a class="brand" href="/" aria-label="Teshan Sachintha home">
+        <img src="/favicon.svg" alt="" width="48" height="48" />
+        Teshan S.
+      </a>
+      <button
+        id="toggle"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        <Icon name="menu" />
+      </button>
+      <nav id="navigation">
+        <a href="/#work">Selected work</a>
+        <a
+          href="/archive/"
+          aria-current={url.pathname === '/archive/' ? 'page' : undefined}
+        >
+          Archive
+        </a>
+        <a href="/#about">About</a>
+        <a class="contact" href="#contact">
+          Get in touch <Icon name="out" />
+        </a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p>Open to remote work worldwide and hybrid roles in Sri Lanka.</p>
+        <div class="mail">
+          <a href={'mailto:' + email}>{email}</a>
+          <button id="copy" aria-label="Copy email address">
+            <Icon name="copy" />
+          </button>
+        </div>
+        <span role="status" id="feedback"></span>
+        <div class="links">
+          <a href="https://github.com/TSSwork">
+            GitHub <Icon name="out" />
+          </a>
+          <a href="https://www.linkedin.com/in/teshan-sachintha-tsswork">
+            LinkedIn <Icon name="out" />
+          </a>
+          <a href="/rss.xml">RSS</a>
+          <a href="#main">Back to top</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
+      const menu = (open: boolean) =>
+        toggle.setAttribute('aria-expanded', String(open));
+      toggle.onclick = () =>
+        menu(toggle.getAttribute('aria-expanded') !== 'true');
+      document.querySelector('nav')!.onclick = () => menu(false);
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Element && !event.target.closest('header'))
+          menu(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.key === 'Escape' &&
+          toggle.getAttribute('aria-expanded') === 'true'
+        ) {
+          menu(false);
+          toggle.focus();
+        }
+      });
+      const feedback = document.querySelector('#feedback')!;
+      document.querySelector<HTMLButtonElement>('#copy')!.onclick =
+        async () => {
+          try {
+            await navigator.clipboard.writeText(
+              document.querySelector('.mail a')!.textContent!,
+            );
+            feedback.textContent = 'Email address copied.';
+          } catch {
+            feedback.textContent =
+              'Select the address above to copy it manually.';
+          }
+        };
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      if (motion.matches) {
+        const { default: Lenis } = await import('lenis');
+        if (motion.matches) {
+          const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.14 });
+          motion.addEventListener('change', () => lenis.destroy(), {
+            once: true,
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

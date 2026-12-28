@@ -1,0 +1,88 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('work')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+const fields = [...new Set(entries.map((p) => p.data.field))].sort();
+---
+
+<Site
+  title="Project archive"
+  description="Browse Teshan Sachintha’s software, electronics, robotics, and applied AI projects."
+>
+  <section class="wrap section">
+    <h1>Project archive</h1>
+    <div class="filters" hidden>
+      <input
+        aria-label="Search projects"
+        type="search"
+        placeholder="Search by project or technology…"
+        autocomplete="off"
+      />
+      <select aria-label="Field">
+        <option value="">All fields</option>
+        {fields.map((field) => (
+          <option>{field}</option>
+        ))}
+      </select>
+      <button>Clear filters</button>
+    </div>
+    <p id="count" role="status">
+      {entries.length} projects
+    </p>
+    {entries.map(({ data, id }) => (
+      <a class="row" data-field={data.field} href={'/work/' + id + '/'}>
+        <span>
+          <strong>{data.title}</strong>
+          <small class="label">{data.field}</small>
+        </span>
+        <span>
+          {data.summary}
+          <small>{data.stack}</small>
+        </span>
+        <Icon name="out" />
+      </a>
+    ))}
+  </section>
+  <script>
+    const filters = document.querySelector<HTMLElement>('.filters')!;
+    filters.hidden = false;
+    const search = filters.querySelector('input')!;
+    const field = filters.querySelector('select')!;
+    const rows = document.querySelectorAll<HTMLElement>('.row');
+    const query = new URLSearchParams(location.search);
+    search.value = query.get('q') || '';
+    field.value = query.get('field') || '';
+    function update() {
+      let count = 0;
+      const term = search.value.trim().toLowerCase();
+      for (const row of rows) {
+        row.hidden =
+          Boolean(field.value && field.value !== row.dataset.field) ||
+          !row.textContent!.toLowerCase().includes(term);
+        if (!row.hidden) count++;
+      }
+      document.querySelector('#count')!.textContent = count
+        ? count + (count === 1 ? ' project' : ' projects')
+        : 'No matching projects. Try a different term or clear the filters.';
+      const params = new URLSearchParams();
+      if (term) params.set('q', search.value);
+      if (field.value) params.set('field', field.value);
+      history.replaceState(
+        null,
+        '',
+        location.pathname + (params.size ? '?' + params : ''),
+      );
+    }
+    filters.addEventListener('input', update);
+    filters.querySelector('button')!.onclick = () => {
+      search.value = '';
+      field.value = '';
+      update();
+      search.focus();
+    };
+    update();
+  </script>
+</Site>

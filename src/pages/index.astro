@@ -1,266 +1,144 @@
 ---
-import '@fontsource/shippori-mincho/500.css';
-import '@fontsource/shippori-mincho/600.css';
-import '@fontsource/shippori-mincho/700.css';
-import '@fontsource/plus-jakarta-sans/400.css';
-import '@fontsource/plus-jakarta-sans/500.css';
-import '@fontsource/plus-jakarta-sans/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '../styles/global.css';
-
-import HankoSeal from '../components/HankoSeal.astro';
+import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
-
-const pageTitle = 'Teshan Sachintha — Portfolio in preparation';
-const pageDescription =
-  'Associate Software Engineer & BSc (Hons) Electronics and IT undergraduate building full-stack SaaS, cloud infrastructure, embedded hardware, and customer-side AI systems.';
+import { getCollection } from 'astro:content';
+const projects = await getCollection('work');
+const picks = ['greenhouse', 'casette', 'rf-observer', 'suwalink'].map((id) =>
+  projects.find((p) => p.id === id)!,
+);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={pageDescription} />
-    <meta name="theme-color" content="#f4ecd8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
-    <meta property="og:image" content="/art/ukiyoe-wave-print.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-  </head>
-  <body>
-    <div class="sheet">
-      <header class="topbar">
-        <a href="/" class="brand" aria-label="Teshan Sachintha home">
-          <HankoSeal size={34} />
-          <span class="brand-text">
-            <span class="brand-name">Teshan Sachintha</span>
-            <span class="brand-handle">TSSwork</span>
-          </span>
-        </a>
-
-        <div class="topbar-right">
-          <span class="status-note">
-            <span class="status-dot" aria-hidden="true"></span>
-            Colombo, LK · Portfolio coming soon
-          </span>
-
-          <nav class="nav-links" aria-label="Primary profiles">
-            <a
-              href="https://github.com/TSSwork"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nav-link"
-            >
-              <Icon name="github" size={17} />
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/teshan-sachintha"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nav-link"
-            >
-              <Icon name="linkedin" size={17} />
-              <span>LinkedIn</span>
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main class="hero">
-        <section class="editorial" aria-labelledby="hero-heading">
-          <h1 id="hero-heading" class="headline reveal">
-            Production systems, carved with craft
-          </h1>
-
-          <p class="lead reveal reveal-2">
-            Associate Software Engineer at Think Tank Technologies and BSc (Hons)
-            Electronics &amp; IT undergraduate at the University of Colombo. The full
-            portfolio is currently on the carving block, bringing together multi-tenant
-            SaaS, cloud &amp; DevOps, embedded hardware, and customer-side AI.
-          </p>
-
-          <ul class="ledger reveal reveal-3" aria-label="Engineering disciplines">
-            <li class="ledger-row">
-              <span class="ledger-term">Full-stack apps</span>
-              <span class="ledger-detail">
-                Laravel, React, TypeScript, .NET 8/10 Avalonia, Spring Boot, React Native
-              </span>
-            </li>
-            <li class="ledger-row">
-              <span class="ledger-term">Cloud &amp; DevOps</span>
-              <span class="ledger-detail">
-                Azure, Cloudflare, Docker, Podman, CI/CD, PostgreSQL &amp; pgvector
-              </span>
-            </li>
-            <li class="ledger-row">
-              <span class="ledger-term">Edge &amp; hardware</span>
-              <span class="ledger-detail">
-                Rust, Go, Embedded C, AVR, STM32, Raspberry Pi, parametric CAD &amp; robotics
-              </span>
-            </li>
-            <li class="ledger-row">
-              <span class="ledger-term">AI &amp; agentic systems</span>
-              <span class="ledger-detail">
-                On-site RAG deployments, custom MCP integrations, ML &amp; neural networks
-              </span>
-            </li>
-          </ul>
-
-          <div class="actions reveal reveal-4">
-            <a
-              href="https://github.com/TSSwork"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              <span>Explore GitHub</span>
-              <Icon name="arrow-up-right" size={17} />
-            </a>
-
-            <button
-              type="button"
-              id="copy-email-btn"
-              class="btn btn-secondary"
-              data-email="teshanss200@gmail.com"
-              data-copied="false"
-            >
-              <span class="btn-copy-label" id="copy-email-content">
-                <Icon name="copy" size={16} />
-                <span id="copy-email-text">Copy email</span>
-              </span>
-            </button>
-
-            <a href="mailto:teshanss200@gmail.com" class="direct-mail">
-              teshanss200@gmail.com
-            </a>
-          </div>
-          <span class="sr-only" id="copy-live-region" aria-live="polite"></span>
-        </section>
-
-        <figure class="print-stage" aria-label="Procedural Ukiyo-e woodblock print artwork">
-          <div class="print-frame">
-            <div class="print-window reveal-print">
-              <picture>
-                <source srcset="/art/ukiyoe-wave-print.webp" type="image/webp" />
-                <img
-                  src="/art/ukiyoe-wave-print.png"
-                  alt="Original Japanese Ukiyo-e woodblock style print depicting snow-capped Mount Fuji and soaring birds before a vermilion sun, a coastal torii gate, sailboats over Prussian-indigo ocean swells, and a foreground plum blossom branch"
-                  width="1080"
-                  height="1350"
-                  loading="eager"
-                  decoding="sync"
-                  fetchpriority="high"
-                  class="print-img"
-                />
-              </picture>
-            </div>
-          </div>
-          <figcaption class="print-caption">
-            <span class="print-caption-title">Plate I · Fuji, Torii &amp; Swells</span>
-            <span class="print-caption-meta">Procedural woodblock · 2026</span>
-          </figcaption>
-        </figure>
-      </main>
-
-      <footer class="colophon">
-        <p class="colophon-note">
-          Teshan Sachintha · Full archive publishing soon
+<Site title="Software engineer">
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <p class="place">
+          <Icon name="pin" /> Mount Lavinia, Sri Lanka
         </p>
-        <div class="colophon-links">
-          <a
-            href="https://github.com/TSSwork"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="colophon-link"
-          >
-            <Icon name="github" size={16} />
-            <span>github.com/TSSwork</span>
+        <h1>
+          Teshan
+          <br />
+          Sachintha<span>.</span>
+        </h1>
+        <p class="bio">
+          I’m a software engineer building full-stack applications, applied AI
+          systems and embedded hardware.
+        </p>
+        <div class="actions">
+          <a class="ink" href="#work">
+            Explore work <Icon name="down" />
           </a>
-          <a
-            href="https://www.linkedin.com/in/teshan-sachintha"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="colophon-link"
-          >
-            <Icon name="linkedin" size={16} />
-            <span>LinkedIn</span>
-          </a>
-          <a href="mailto:teshanss200@gmail.com" class="colophon-link">
-            <Icon name="mail" size={16} />
-            <span>Email</span>
+          <a class="line" href="#cv">
+            View CVs <Icon name="file" />
           </a>
         </div>
-      </footer>
+      </div>
     </div>
-
-    <style>
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-    </style>
-
-    <script>
-      const btn = document.getElementById('copy-email-btn');
-      const content = document.getElementById('copy-email-content');
-      const live = document.getElementById('copy-live-region');
-
-      if (btn && content) {
-        const defaultMarkup = content.innerHTML;
-        const copiedMarkup =
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon"><path d="M5 12.5 9.5 17 19 7.5"/></svg><span>Email copied</span>';
-        let resetTimer: number | undefined;
-
-        const swapContent = (html: string, copied: boolean) => {
-          content.classList.add('is-swapping');
-          window.setTimeout(() => {
-            content.innerHTML = html;
-            btn.setAttribute('data-copied', copied ? 'true' : 'false');
-            content.classList.remove('is-swapping');
-          }, 90);
+    <div
+      class="scene"
+      role="img"
+      aria-label="A kingfisher watches two sails from a flowering branch above the coast."
+    >
+      {['dawn', 'coast', 'bough', 'fisher'].map((layer) => (
+        <img
+          src={'/prints/' + layer + '.svg'}
+          class={layer}
+          alt=""
+          fetchpriority="high"
+          width="900"
+          height="720"
+        />
+      ))}
+    </div>
+  </section>
+  <section class="wrap section" id="work">
+    <div class="heading">
+      <h2>Selected work</h2>
+      <a class="line" href="/archive/">
+        All projects <Icon />
+      </a>
+    </div>
+    {picks.map(({ id, data }) => (
+      <a class="feature" href={'/work/' + id + '/'}>
+        <div class="cover">
+          <img
+            src={'/prints/' + id + '.svg'}
+            width="760"
+            height="440"
+            loading="lazy"
+            alt=""
+          />
+        </div>
+        <div>
+          <p class="label">{data.field}</p>
+          <h3>
+            {data.title} <Icon name="out" />
+          </h3>
+          <p>{data.summary}</p>
+          <small>{data.stack}</small>
+        </div>
+      </a>
+    ))}
+    <a href="/archive/" class="ink">
+      Explore the archive <Icon />
+    </a>
+  </section>
+  <section id="about" class="wrap section split">
+    <h2>About me</h2>
+    <div>
+      <p>
+        I’m M.W. Teshan Sachintha Sampath. I work at Think Tank Technologies and
+        study Electronics and Information Technology at the University of
+        Colombo.
+      </p>
+      <p>
+        I joined Think Tank as an intern in July 2023 and became an Associate
+        Software Engineer in January 2024. These days I help clients work out
+        what they need, design databases, build React interfaces and run the
+        Linux servers behind them.
+      </p>
+      <p>
+        I also mentor interns in server-side Node.js, review their pull requests
+        and manage their GitHub repositories. At university, my Honours work
+        takes me from software into electronics, from a radio receiver I
+        designed to a shelf-climbing robot I’m building with classmates.
+      </p>
+      <h3 id="cv">Curriculum vitae</h3>
+      {['Full-Stack', 'Forward-Deployed', 'Applied-AI'].map((role, i) => (
+        <a class="cv" href={'/cv/0' + (i + 1) + '-' + role + '-Engineer.pdf'}>
+          {role.replaceAll('-', ' ')} Engineer{' '}
+          <small>
+            PDF <Icon name="out" />
+          </small>
+        </a>
+      ))}
+    </div>
+  </section>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const scrollTrigger = {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
         };
-
-        btn.addEventListener('click', async () => {
-          const email = btn.getAttribute('data-email') || 'teshanss200@gmail.com';
-          try {
-            await navigator.clipboard.writeText(email);
-          } catch {
-            // Fallback for older browsers / restricted clipboard contexts
-            const ta = document.createElement('textarea');
-            ta.value = email;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-
-          window.clearTimeout(resetTimer);
-          swapContent(copiedMarkup, true);
-          if (live) live.textContent = 'Email address copied to clipboard';
-
-          resetTimer = window.setTimeout(() => {
-            swapContent(defaultMarkup, false);
-            if (live) live.textContent = '';
-          }, 2200);
+        gsap.to('.dawn', { yPercent: 12, ease: 'none', scrollTrigger });
+        gsap.to('.coast', { yPercent: 5, ease: 'none', scrollTrigger });
+        gsap.utils.toArray<HTMLElement>('.cover img').forEach((img) => {
+          gsap.from(img, {
+            scale: 1.06,
+            duration: 1.4,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: img, once: true, start: 'top 95%' },
+          });
         });
-      }
-    </script>
-  </body>
-</html>
+      });
+    }
+  </script>
+</Site>
