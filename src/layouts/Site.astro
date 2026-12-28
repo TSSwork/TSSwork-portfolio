@@ -1,17 +1,31 @@
 ---
-import '@fontsource/bodoni-moda/latin-500.css';
-import '@fontsource/dm-sans/latin-400.css';
-import '@fontsource/dm-sans/latin-600.css';
+import '@fontsource/shippori-mincho/latin-500.css';
+import '@fontsource/shippori-mincho/latin-600.css';
+import '@fontsource/plus-jakarta-sans/latin-400.css';
+import '@fontsource/plus-jakarta-sans/latin-500.css';
+import '@fontsource/plus-jakarta-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+
+export interface Props {
+  title: string;
+  card?: string;
+  description?: string;
+}
+
 const {
   title,
   card = '/share.png',
-  description = 'Software engineer in Mount Lavinia, Sri Lanka. Selected projects in full-stack software, applied AI and electronics.',
+  description = 'M.W. Teshan Sachintha Sampath — Full-Stack, Forward-Deployed & Applied AI Engineer shipping commercial SaaS, manual RAG/MCP systems, bare-SSH Linux infrastructure, and embedded hardware from Mount Lavinia, Sri Lanka.',
 } = Astro.props;
+
 const url = new URL(Astro.url.pathname, Astro.site);
 const email = 'teshanss200@gmail.com';
+const isArchive = url.pathname.startsWith('/archive');
+const isWork = url.pathname.startsWith('/work/');
 ---
 
 <!doctype html>
@@ -22,22 +36,20 @@ const email = 'teshanss200@gmail.com';
     <title>{title} — Teshan Sachintha</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    <meta property="og:title" content={title + ' — Teshan Sachintha'} />
+    <meta property="og:title" content={`${title} — Teshan Sachintha`} />
     <meta property="og:description" content={description} />
-    <meta
-      property="og:type"
-      content={url.pathname.startsWith('/work/') ? 'article' : 'website'}
-    />
+    <meta property="og:type" content={isWork ? 'article' : 'website'} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL(card, Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Project stories"
+      title="Teshan Sachintha — Project stories"
       href="/rss.xml"
     />
 
@@ -61,105 +73,203 @@ const email = 'teshanss200@gmail.com';
         style="display:none;visibility:hidden"
       ></iframe>
     </noscript>
-    <a class="skip" href="#main">
-      Skip to content
-    </a>
-    <header class="wrap">
-      <a class="brand" href="/" aria-label="Teshan Sachintha home">
-        <img src="/favicon.svg" alt="" width="48" height="48" />
-        Teshan S.
-      </a>
-      <button
-        id="toggle"
-        aria-label="Menu"
-        aria-expanded="false"
-        aria-controls="navigation"
-      >
-        <Icon name="menu" />
-      </button>
-      <nav id="navigation">
-        <a href="/#work">Selected work</a>
-        <a
-          href="/archive/"
-          aria-current={url.pathname === '/archive/' ? 'page' : undefined}
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="scroll-progress" aria-hidden="true"></div>
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/" aria-label="Teshan Sachintha home">
+          <img src="/favicon.svg" alt="" width="40" height="40" />
+          <span class="brand__text">
+            <strong>Teshan Sachintha</strong>
+            <small>TSSwork</small>
+          </span>
+        </a>
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
         >
-          Archive
-        </a>
-        <a href="/#about">About</a>
-        <a class="contact" href="#contact">
-          Get in touch <Icon name="out" />
-        </a>
-      </nav>
+          <span class="menu-toggle__open"><Icon name="menu" size={20} /></span>
+          <span class="menu-toggle__close"><Icon name="close" size={20} /></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="/#work">Selected work</a>
+          <a href="/#hardware">Hardware &amp; Edge</a>
+          <a href="/archive/" aria-current={isArchive ? 'page' : undefined}>
+            Archive <span class="nav-count">33</span>
+          </a>
+          <a href="/#journey">Journey &amp; CVs</a>
+          <a class="nav-cta" href="#contact">
+            Contact <Icon name="out" size={15} />
+          </a>
+        </nav>
+      </div>
     </header>
+
     <main id="main">
       <slot />
     </main>
-    <footer id="contact">
-      <div class="wrap">
-        <h2>Get in touch</h2>
-        <p>Open to remote work worldwide and hybrid roles in Sri Lanka.</p>
-        <div class="mail">
-          <a href={'mailto:' + email}>{email}</a>
-          <button id="copy" aria-label="Copy email address">
-            <Icon name="copy" />
-          </button>
+
+    <footer id="contact" class="site-footer">
+      <div class="wrap site-footer__grid">
+        <div class="site-footer__lead">
+          <div class="site-footer__seal">
+            <img src="/favicon.svg" alt="" width="48" height="48" />
+            <span>Mount Lavinia, Sri Lanka · UTC+5:30</span>
+          </div>
+          <h2>Let’s build something that survives production.</h2>
+          <p class="site-footer__note">
+            Open to international remote roles and hybrid engineering work in Sri Lanka — across
+            Full-Stack, Forward-Deployed, and Applied AI teams.
+          </p>
+
+          <div class="contact-mail">
+            <a href={`mailto:${email}`} class="contact-mail__link">{email}</a>
+            <button
+              id="copy-email"
+              class="copy-btn"
+              type="button"
+              data-email={email}
+              aria-label="Copy email address"
+            >
+              <span class="copy-btn__content">
+                <Icon name="copy" size={16} />
+                <span class="copy-btn__label">Copy</span>
+              </span>
+            </button>
+          </div>
+          <p class="copy-status" role="status" aria-live="polite" id="copy-feedback"></p>
         </div>
-        <span role="status" id="feedback"></span>
-        <div class="links">
-          <a href="https://github.com/TSSwork">
-            GitHub <Icon name="out" />
-          </a>
-          <a href="https://www.linkedin.com/in/teshan-sachintha-tsswork">
-            LinkedIn <Icon name="out" />
-          </a>
+
+        <div class="site-footer__meta">
+          <div class="footer-col">
+            <h3>Direct</h3>
+            <ul>
+              <li>
+                <a href="https://github.com/TSSwork" target="_blank" rel="noreferrer">
+                  <Icon name="github" size={16} /> github.com/TSSwork
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/teshan-sachintha-tsswork"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="linkedin" size={16} /> LinkedIn Profile
+                </a>
+              </li>
+              <li>
+                <a href="tel:+94773701884">
+                  <Icon name="mail" size={16} /> +94 77 370 1884
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Role CVs (PDF)</h3>
+            <ul>
+              <li>
+                <a href="/cv/01-Full-Stack-Engineer.pdf" target="_blank" rel="noreferrer">
+                  <Icon name="file" size={15} /> Full-Stack Engineer
+                </a>
+              </li>
+              <li>
+                <a href="/cv/02-Forward-Deployed-Engineer.pdf" target="_blank" rel="noreferrer">
+                  <Icon name="file" size={15} /> Forward-Deployed Engineer
+                </a>
+              </li>
+              <li>
+                <a href="/cv/03-Applied-AI-Engineer.pdf" target="_blank" rel="noreferrer">
+                  <Icon name="file" size={15} /> Applied AI Engineer
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap site-footer__bottom">
+        <span>M.W. Teshan Sachintha Sampath · BSc (Hons) Electronics &amp; IT, Univ. of Colombo</span>
+        <div class="site-footer__util">
+          <a href="/archive/">All 33 projects</a>
           <a href="/rss.xml">RSS</a>
-          <a href="#main">Back to top</a>
+          <a href="#main">Back to top <Icon name="up" size={14} /></a>
         </div>
       </div>
     </footer>
+
     <script>
-      const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
-      const menu = (open: boolean) =>
+      import { initSiteMotion } from '../scripts/motion';
+
+      // Mobile nav drawer
+      const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#site-nav');
+      const setOpen = (open: boolean) => {
+        if (!toggle) return;
         toggle.setAttribute('aria-expanded', String(open));
-      toggle.onclick = () =>
-        menu(toggle.getAttribute('aria-expanded') !== 'true');
-      document.querySelector('nav')!.onclick = () => menu(false);
-      document.addEventListener('click', (event) => {
-        if (event.target instanceof Element && !event.target.closest('header'))
-          menu(false);
+        document.body.classList.toggle('nav-open', open);
+      };
+      toggle?.addEventListener('click', () => {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
       });
-      document.addEventListener('keydown', (event) => {
-        if (
-          event.key === 'Escape' &&
-          toggle.getAttribute('aria-expanded') === 'true'
-        ) {
-          menu(false);
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+      document.addEventListener('click', (e) => {
+        if (e.target instanceof Element && !e.target.closest('.site-header')) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
           toggle.focus();
         }
       });
-      const feedback = document.querySelector('#feedback')!;
-      document.querySelector<HTMLButtonElement>('#copy')!.onclick =
-        async () => {
-          try {
-            await navigator.clipboard.writeText(
-              document.querySelector('.mail a')!.textContent!,
-            );
-            feedback.textContent = 'Email address copied.';
-          } catch {
-            feedback.textContent =
-              'Select the address above to copy it manually.';
+
+      // Tactile copy-email with blur-crossfade feedback
+      const copyBtn = document.querySelector<HTMLButtonElement>('#copy-email');
+      const copyFeedback = document.querySelector<HTMLElement>('#copy-feedback');
+      let copyTimer: number | undefined;
+      copyBtn?.addEventListener('click', async () => {
+        const email = copyBtn.dataset.email || '';
+        const content = copyBtn.querySelector<HTMLElement>('.copy-btn__content');
+        const label = copyBtn.querySelector<HTMLElement>('.copy-btn__label');
+        try {
+          await navigator.clipboard.writeText(email);
+          content?.classList.add('is-swapping');
+          window.setTimeout(() => {
+            if (label) label.textContent = 'Copied';
+            copyBtn.classList.add('is-copied');
+            content?.classList.remove('is-swapping');
+          }, 110);
+          if (copyFeedback) copyFeedback.textContent = 'Copied teshanss200@gmail.com to clipboard.';
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            content?.classList.add('is-swapping');
+            window.setTimeout(() => {
+              if (label) label.textContent = 'Copy';
+              copyBtn.classList.remove('is-copied');
+              content?.classList.remove('is-swapping');
+            }, 110);
+          }, 2600);
+        } catch {
+          if (copyFeedback) {
+            copyFeedback.textContent = 'Clipboard blocked — select the address above to copy.';
           }
-        };
-      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-      if (motion.matches) {
-        const { default: Lenis } = await import('lenis');
-        if (motion.matches) {
-          const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.14 });
-          motion.addEventListener('change', () => lenis.destroy(), {
-            once: true,
-          });
         }
-      }
+      });
+
+      initSiteMotion();
     </script>
   </body>
 </html>

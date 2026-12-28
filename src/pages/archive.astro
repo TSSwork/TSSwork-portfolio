@@ -2,87 +2,216 @@
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
-const entries = (await getCollection('work')).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title),
-);
-const fields = [...new Set(entries.map((p) => p.data.field))].sort();
+
+const priority = [
+  'greenhouse',
+  'casette',
+  'suwalink',
+  'rf-observer',
+  'zenpos',
+  'location-stocker',
+  'supermarkets',
+  'spectrometer',
+  'kati',
+  'racklift',
+  'rodentcam',
+  'shire',
+  'momo',
+  'flood-map',
+  'dengue',
+];
+
+const entries = (await getCollection('work')).sort((a, b) => {
+  const ai = priority.indexOf(a.id);
+  const bi = priority.indexOf(b.id);
+  if (ai !== -1 && bi !== -1) return ai - bi;
+  if (ai !== -1) return -1;
+  if (bi !== -1) return 1;
+  return a.data.title.localeCompare(b.data.title);
+});
+
+const fieldCounts = entries.reduce<Record<string, number>>((acc, item) => {
+  acc[item.data.field] = (acc[item.data.field] || 0) + 1;
+  return acc;
+}, {});
+
+const fields = Object.keys(fieldCounts).sort();
+
+function getThumb(entry: (typeof entries)[number]): { src: string; contain: boolean; badge?: string } {
+  if (entry.data.cover) {
+    return {
+      src: entry.data.cover,
+      contain:
+        entry.data.mockup === 'hardware' ||
+        entry.data.mockup === 'terminal' ||
+        entry.data.cover.endsWith('.svg'),
+      badge: entry.data.video ? 'Video' : undefined,
+    };
+  }
+  if (entry.data.video?.poster) {
+    return { src: entry.data.video.poster, contain: true, badge: 'Video' };
+  }
+  if (entry.data.media.length > 0) {
+    return {
+      src: `/media/${entry.data.media[0].file}.webp`,
+      contain: entry.data.mockup === 'hardware' || entry.data.mockup === 'terminal',
+    };
+  }
+  // Clean domain schematic fallbacks so zero cards ever appear empty
+  const field = entry.data.field;
+  if (field === 'Systems') return { src: '/prints/schematic-eventflow.svg', contain: true };
+  if (field === 'Desktop & mobile') return { src: '/prints/schematic-mobile.svg', contain: true };
+  if (field === 'AI & data') return { src: '/prints/casette.svg', contain: true };
+  if (field === 'Electronics' || field === 'Robotics')
+    return { src: '/prints/rf-observer.svg', contain: true };
+  return { src: '/prints/greenhouse.svg', contain: true };
+}
 ---
 
 <Site
-  title="Project archive"
-  description="Browse Teshan Sachintha’s software, electronics, robotics, and applied AI projects."
+  title="Project Archive"
+  description="Browse all 33 software, applied AI, DevOps, electronics, and robotics projects by Teshan Sachintha."
 >
-  <section class="wrap section">
+  <section class="wrap archive-head">
     <h1>Project archive</h1>
-    <div class="filters" hidden>
-      <input
-        aria-label="Search projects"
-        type="search"
-        placeholder="Search by project or technology…"
-        autocomplete="off"
-      />
-      <select aria-label="Field">
-        <option value="">All fields</option>
-        {fields.map((field) => (
-          <option>{field}</option>
-        ))}
-      </select>
-      <button>Clear filters</button>
-    </div>
-    <p id="count" role="status">
-      {entries.length} projects
+    <p>
+      Every commercial platform, solo client product, AI pipeline, desktop tool, electronics board,
+      and robotics build—curated with real screenshots, hardware captures, and technical write-ups.
     </p>
-    {entries.map(({ data, id }) => (
-      <a class="row" data-field={data.field} href={'/work/' + id + '/'}>
-        <span>
-          <strong>{data.title}</strong>
-          <small class="label">{data.field}</small>
-        </span>
-        <span>
-          {data.summary}
-          <small>{data.stack}</small>
-        </span>
-        <Icon name="out" />
-      </a>
-    ))}
   </section>
+
+  <section class="wrap">
+    <div class="archive-controls">
+      <div class="pill-filters" role="group" aria-label="Filter by discipline">
+        <button type="button" class="pill-btn is-active" data-field="">
+          All <span>{entries.length}</span>
+        </button>
+        {fields.map((field) => (
+          <button type="button" class="pill-btn" data-field={field}>
+            {field} <span>{fieldCounts[field]}</span>
+          </button>
+        ))}
+      </div>
+
+      <label class="search-field">
+        <Icon name="search" size={16} />
+        <input
+          id="archive-search"
+          type="search"
+          aria-label="Search projects by title, summary, or technology"
+          placeholder="Search Laravel, Rust, KiCad, RAG…"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+
+    <p class="archive-status" id="archive-status" role="status" aria-live="polite">
+      Showing {entries.length} of {entries.length} projects
+    </p>
+
+    <div class="archive-grid" id="archive-grid">
+      {entries.map((entry) => {
+        const { id, data } = entry;
+        const thumb = getThumb(entry);
+        return (
+          <a
+            class="work-card"
+            href={`/work/${id}/`}
+            data-field={data.field}
+            data-search={`${data.title} ${data.field} ${data.role} ${data.stack} ${data.summary} ${data.scale || ''} ${data.ownership || ''}`.toLowerCase()}
+          >
+            <div class:list={['work-card__thumb', thumb.contain && 'work-card__thumb--contain']}>
+              <img src={thumb.src} alt="" loading="lazy" decoding="async" width="640" height="400" />
+              {thumb.badge && <span class="work-card__badge">{thumb.badge}</span>}
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span>{data.field}</span>
+                <span>{data.scale || data.ownership || data.year || ''}</span>
+              </div>
+              <h2>
+                {data.title}
+                <Icon name="out" size={16} />
+              </h2>
+              <p>{data.summary}</p>
+              <div class="work-card__stack">{data.stack}</div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="empty-state" id="archive-empty" hidden>
+      <img src="/prints/adrift.svg" alt="" width="240" height="192" />
+      <h3>No matching builds found</h3>
+      <p>Try a broader technology term (like Laravel, Rust, React, or PCB) or reset the active filter.</p>
+      <button type="button" class="btn btn--primary" id="archive-reset">
+        Reset filters
+      </button>
+    </div>
+  </section>
+
   <script>
-    const filters = document.querySelector<HTMLElement>('.filters')!;
-    filters.hidden = false;
-    const search = filters.querySelector('input')!;
-    const field = filters.querySelector('select')!;
-    const rows = document.querySelectorAll<HTMLElement>('.row');
-    const query = new URLSearchParams(location.search);
-    search.value = query.get('q') || '';
-    field.value = query.get('field') || '';
-    function update() {
-      let count = 0;
-      const term = search.value.trim().toLowerCase();
-      for (const row of rows) {
-        row.hidden =
-          Boolean(field.value && field.value !== row.dataset.field) ||
-          !row.textContent!.toLowerCase().includes(term);
-        if (!row.hidden) count++;
-      }
-      document.querySelector('#count')!.textContent = count
-        ? count + (count === 1 ? ' project' : ' projects')
-        : 'No matching projects. Try a different term or clear the filters.';
-      const params = new URLSearchParams();
-      if (term) params.set('q', search.value);
-      if (field.value) params.set('field', field.value);
-      history.replaceState(
-        null,
-        '',
-        location.pathname + (params.size ? '?' + params : ''),
-      );
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.pill-btn');
+    const search = document.querySelector<HTMLInputElement>('#archive-search')!;
+    const cards = document.querySelectorAll<HTMLElement>('.work-card');
+    const status = document.querySelector<HTMLElement>('#archive-status')!;
+    const empty = document.querySelector<HTMLElement>('#archive-empty')!;
+    const grid = document.querySelector<HTMLElement>('#archive-grid')!;
+    const resetBtn = document.querySelector<HTMLButtonElement>('#archive-reset')!;
+
+    const params = new URLSearchParams(location.search);
+    let activeField = params.get('field') || '';
+    search.value = params.get('q') || '';
+
+    function syncButtons() {
+      buttons.forEach((btn) => {
+        btn.classList.toggle('is-active', (btn.dataset.field || '') === activeField);
+      });
     }
-    filters.addEventListener('input', update);
-    filters.querySelector('button')!.onclick = () => {
+
+    function applyFilters() {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchField = !activeField || card.dataset.field === activeField;
+        const matchTerm = !term || (card.dataset.search || '').includes(term);
+        const show = matchField && matchTerm;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      grid.hidden = visible === 0;
+      empty.hidden = visible > 0;
+      status.textContent = visible
+        ? `Showing ${visible} of ${cards.length} ${visible === 1 ? 'project' : 'projects'}${activeField ? ` in ${activeField}` : ''}`
+        : `0 matches for "${search.value.trim() || activeField}"`;
+
+      const next = new URLSearchParams();
+      if (activeField) next.set('field', activeField);
+      if (term) next.set('q', search.value.trim());
+      history.replaceState(null, '', location.pathname + (next.size ? `?${next}` : ''));
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeField = btn.dataset.field || '';
+        syncButtons();
+        applyFilters();
+      });
+    });
+
+    search.addEventListener('input', applyFilters);
+    resetBtn.addEventListener('click', () => {
+      activeField = '';
       search.value = '';
-      field.value = '';
-      update();
+      syncButtons();
+      applyFilters();
       search.focus();
-    };
-    update();
+    });
+
+    syncButtons();
+    applyFilters();
   </script>
 </Site>

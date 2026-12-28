@@ -1,111 +1,184 @@
 ---
-import Icon from '../../components/Icon.astro';
 import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import MockupFrame from '../../components/MockupFrame.astro';
+import type { Slide } from '../../components/MockupFrame.astro';
 import { getCollection, render } from 'astro:content';
+
 export async function getStaticPaths() {
   const projects = (await getCollection('work')).sort((a, b) =>
     a.data.title.localeCompare(b.data.title),
   );
   return projects.map((project, i) => ({
     params: { id: project.id },
-    props: { project, next: projects[(i + 1) % projects.length] },
+    props: {
+      project,
+      prev: projects[(i - 1 + projects.length) % projects.length],
+      next: projects[(i + 1) % projects.length],
+    },
   }));
 }
-const { project, next } = Astro.props;
+
+const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, role, stack, field, media, flow } = project.data;
-const print = ['greenhouse', 'casette', 'rf-observer', 'suwalink'].includes(
-  project.id,
-);
+const {
+  title,
+  summary,
+  role,
+  stack,
+  field,
+  year,
+  scale,
+  ownership,
+  mockup,
+  address,
+  cover,
+  video,
+  repo,
+  highlights,
+  media,
+  flow,
+} = project.data;
+
+// Build interactive top showcase slides from real video + real screenshots/renders
+const slides: Slide[] = [];
+if (video) {
+  slides.push({
+    label: 'Live Demo',
+    type: 'video',
+    src: video.src,
+    poster: video.poster,
+    alt: video.caption,
+  });
+}
+media.forEach((item, idx) => {
+  slides.push({
+    label: item.label || (media.length === 1 && !video ? 'Preview' : `View ${idx + 1}`),
+    src: `/media/${item.file}.webp`,
+    alt: item.alt,
+  });
+});
+if (slides.length === 0 && cover) {
+  slides.push({
+    label: cover.endsWith('.svg') ? 'Architecture' : 'Preview',
+    src: cover,
+    alt: `${title} visual overview`,
+  });
+}
+
+const darkFrame = mockup === 'hardware' || mockup === 'terminal' || project.id === 'location-stocker';
+const ogCard =
+  media.length > 0 && ['greenhouse', 'casette', 'rf-observer', 'suwalink'].includes(project.id)
+    ? `/prints/${project.id}.png`
+    : '/share.png';
 ---
 
-<Site
-  card={print ? '/prints/' + project.id + '.png' : undefined}
-  title={title}
-  description={summary}
->
-  <article class="wrap section">
-    <a class="label" href="/archive/">
-      Project archive
-    </a>{' '}
-    / {field}
-    <h1>{title}</h1>
-    <p class="lede">{summary}</p>
-    <p>
-      <strong>{role}</strong>
-      <br />
-      {stack}
-    </p>
-    {print && (
-      <img
-        src={'/prints/' + project.id + '.svg'}
-        width="760"
-        height="440"
-        alt=""
-      />
+<Site card={ogCard} title={title} description={summary}>
+  <article class="case-wrap">
+    <header class="case-hero">
+      <div class="breadcrumb">
+        <a href="/archive/">Archive</a>
+        <span>/</span>
+        <span>{field}</span>
+        {year && (
+          <>
+            <span>/</span>
+            <span>{year}</span>
+          </>
+        )}
+      </div>
+
+      <h1>{title}</h1>
+      <p class="case-hero__lede">{summary}</p>
+
+      <dl class="spec-grid">
+        <div class="spec-cell">
+          <dt>Role</dt>
+          <dd>{role}</dd>
+        </div>
+        <div class="spec-cell">
+          <dt>Ownership</dt>
+          <dd>{ownership || field}</dd>
+        </div>
+        <div class="spec-cell">
+          <dt>Scale &amp; Proof</dt>
+          <dd class="mono">{scale || (year ? `Built ${year}` : 'Documented build')}</dd>
+        </div>
+        <div class="spec-cell">
+          <dt>Core Stack</dt>
+          <dd>{stack}</dd>
+        </div>
+      </dl>
+
+      {repo && (
+        <div style="margin-top: 20px;">
+          <a class="text-link" href={repo} target="_blank" rel="noreferrer">
+            <Icon name="github" size={16} /> View public repository <Icon name="out" size={15} />
+          </a>
+        </div>
+      )}
+    </header>
+
+    {slides.length > 0 && (
+      <div class="case-stage" data-reveal="curtain">
+        <MockupFrame
+          id={`case-${project.id}`}
+          kind={mockup}
+          dark={darkFrame}
+          address={address || `${project.id} · ${field.toLowerCase()}`}
+          slides={slides}
+          aspect="16 / 10"
+        />
+        <p class="case-caption">
+          {video ? video.caption : media[0]?.alt || `Visual overview of ${title}.`}
+        </p>
+      </div>
     )}
-    {project.id === 'spectrometer' && (
-      <figure>
-        <video
-          controls
-          playsinline
-          muted
-          preload="none"
-          poster="/media/spectro.webp"
-          width="1280"
-          height="800"
-          aria-label="Exploded assembly of the spectrometer"
-          src="/media/assembly.mp4"
-        ></video>
-        <figcaption>
-          The CAD viewer separates the printed components around the optical arm
-          and brings them back into alignment. Silent screen recording.
-        </figcaption>
-      </figure>
-    )}
-    {project.id === 'avatar' && (
-      <figure>
-        <video
-          controls
-          playsinline
-          muted
-          preload="none"
-          poster="/media/avatar.webp"
-          width="960"
-          height="540"
-          aria-label="Robot face animation mirrored on an Arduino display"
-          src="/media/avatar.mp4"
-        ></video>
-        <figcaption>
-          The Arduino display mirrors the changing face on the computer. Silent
-          excerpt from the original bench demonstration.
-        </figcaption>
-      </figure>
-    )}
-    {flow && (
-      <ol class="flow" aria-label="Project workflow">
+
+    {flow && flow.length > 0 && (
+      <ol class="flow-strip" aria-label="System flow">
         {flow.map((step, i) => (
           <li>
-            {i > 0 && <Icon />}
+            {i > 0 && <Icon name="arrow" size={16} />}
+            <span class="flow-strip__step">0{i + 1}</span>
             <span>{step}</span>
           </li>
         ))}
       </ol>
     )}
-    <div class="story">
+
+    <div class="case-story">
       <Content />
     </div>
-    {media.map(({ file, alt }) => (
-      <figure>
-        <a href={'/media/' + file + '.webp'}>
-          <img loading="lazy" src={'/media/' + file + '.webp'} alt={alt} />
-        </a>
-        <figcaption>{alt}</figcaption>
-      </figure>
-    ))}
-    <div class="next">
-      <a href="/archive/">All projects</a>
-      <a href={'/work/' + next.id + '/'}>Next · {next.data.title} →</a>
-    </div>
+
+    {highlights.length > 0 && (
+      <aside class="case-highlights" data-reveal>
+        <h2>Key engineering outcomes</h2>
+        <ul>
+          {highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    {media.length > 1 && (
+      <section class="case-gallery" aria-label="Full resolution captures">
+        {media.map(({ file, alt }) => (
+          <figure>
+            <a href={`/media/${file}.webp`} target="_blank" rel="noreferrer" title="Open full size">
+              <img src={`/media/${file}.webp`} alt={alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{alt}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <nav class="case-nav" aria-label="Case study navigation">
+      <a href={`/work/${prev.id}/`}>← {prev.data.title}</a>
+      <a class="text-link" href="/archive/">All 33 projects</a>
+      <a href={`/work/${next.id}/`}>{next.data.title} →</a>
+    </nav>
   </article>
 </Site>
