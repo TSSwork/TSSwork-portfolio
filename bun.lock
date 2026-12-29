@@ -5,8 +5,6 @@
     "": {
       "name": "tsswork-portfolio",
       "dependencies": {
-        "@fontsource/instrument-sans": "^6.0.0",
-        "@fontsource/newsreader": "^6.0.2",
         "astro": "^7.5.2",
         "gsap": "^3.15.1",
         "lenis": "^1.3.32",
@@ -91,10 +89,6 @@
     "@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@2.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw=="],
-
-    "@fontsource/instrument-sans": ["@fontsource/instrument-sans@6.0.0", "", {}, "sha512-5It9zpRdEV/Wajl2mVsX9aJtpxNJYbAnfTycJk6/I5lpE+V14A8ms9BLRYH9QgHUR2zXyCyP/WUrnkBylkKbtQ=="],
-
-    "@fontsource/newsreader": ["@fontsource/newsreader@6.0.2", "", {}, "sha512-AWliUS9eWzQFO2iA8W7+kyIWA090QhMziZss0mvWs2iZktmPxYYNGpylZ0kVA2dTr+7nyTCZBCGsycG61UX4Kg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

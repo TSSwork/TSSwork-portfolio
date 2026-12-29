@@ -7,9 +7,13 @@
   opacity: 0;
 }
 
-.hero h1 > span {
-  padding: .085em .08em 0 0;
-  margin: -.085em -.08em 0 0;
+.hero h1 > span,
+.disciplines h2 > span,
+.section-head h2 > span,
+.journey h2 > span,
+.faq-head h2 > span {
+  padding: .16em .14em .12em .04em;
+  margin: -.16em -.14em -.12em -.04em;
 }
 
 .tab-btn, .frame__tab {
@@ -30,14 +34,17 @@
 }
 
 .edition-number {
-  font: 500 23px/1 var(--serif);
+  font: 700 20px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
   color: var(--accent);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .edition-number span {
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .dark-chapter .editions {
@@ -48,7 +55,8 @@
 }
 
 .editions h3 {
-  font-size: clamp(32px, 3.25vw, 50px);
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 800;
   letter-spacing: -.03em;
 }
 
@@ -151,8 +159,8 @@
 
   .brand:hover img { transform: rotate(-12deg) scale(1.12); }
   .cv-row:hover svg { transform: translate(2px, -2px); }
-  .hero__actions .btn:hover { background: var(--accent); }
-  .hero__actions .btn:hover svg { transform: translateY(3px); }
+  .hero__actions .btn--primary:hover { background: var(--accent); }
+  .hero__actions .btn--primary:hover svg { transform: translateY(3px); }
 
   .site-nav a:not(.nav-btn) {
     position: relative;

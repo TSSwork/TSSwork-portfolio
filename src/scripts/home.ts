@@ -25,7 +25,7 @@ function sunrise() {
   gsap.timeline({ defaults: { ease: 'power3.out' } })
     .from(title.chars, { yPercent: 108, rotation: 4, stagger: .033, duration: .74, onComplete: () => title.revert() })
     .from('.hero__location', { opacity: 0, x: -18, duration: .65 }, 0)
-    .from('.hero__subhead, .hero__actions', { opacity: 0, y: 20, duration: .64, stagger: .09 }, .23)
+    .from('.hero__subhead, .hero__actions', { opacity: 0, y: 16, duration: .48, stagger: .07 }, .12)
     .from('.scene__perch > svg', { xPercent: 4, yPercent: 4, rotation: -2, duration: 1.3 }, 0)
     .from('.sun', { y: 128, opacity: .3, duration: 1.55 }, 0)
     .from('.flock path', { x: -60, y: 36, opacity: 0, stagger: .07, duration: 1.65 }, .1)

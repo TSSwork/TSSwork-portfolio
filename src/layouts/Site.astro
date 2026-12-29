@@ -1,11 +1,4 @@
 ---
-import displayFont from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
-import bodyFont from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
-import '@fontsource/newsreader/latin-400.css';
-import '@fontsource/newsreader/latin-500.css';
-import '@fontsource/instrument-sans/latin-400.css';
-import '@fontsource/instrument-sans/latin-500.css';
-import '@fontsource/instrument-sans/latin-600.css';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 import '../styles/motion.css';
@@ -58,8 +51,8 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/gokure-japan.woff2" as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content="M.W. Teshan Sachintha Sampath" />

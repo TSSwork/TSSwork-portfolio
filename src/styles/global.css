@@ -1,8 +1,26 @@
 /* ==========================================================================
-   Unslopped Editorial Woodblock Design System
+   Handcrafted Japanese Woodblock Design System
    Tinted warm paper ramp (#f6f1e6) × Calm sumi ink (#1c2328)
-   Typography: Newsreader (400/500 display) + Instrument Sans (400/500 UI)
+   Typography: Gokure Japan (sumi-e brush display) + Manrope (variable 200–800)
    ========================================================================== */
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gokure Japan';
+  src: url('/fonts/gokure-japan.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* Restrict to Latin letters contained in the brush face; numerals & marks fall back cleanly to Manrope */
+  unicode-range: U+0020, U+0041-005A, U+0061-007A;
+}
 
 :root {
   /* Light Warm Ramp (1 tinted neutral ramp, 3 text roles, 1 accent) */
@@ -13,8 +31,8 @@
   --hairline-strong: rgba(28, 35, 40, 0.18);
 
   --text: #1c2328;
-  --text-secondary: #4e575d;
-  --text-muted: #5c676e;
+  --text-secondary: #424b52;
+  --text-muted: #556067;
 
   /* Single restrained cinnabar accent */
   --accent: #b33a26;
@@ -27,13 +45,13 @@
   --dark-hairline: rgba(240, 234, 222, 0.09);
   --dark-hairline-strong: rgba(240, 234, 222, 0.18);
   --dark-text: #f0eade;
-  --dark-secondary: #a8b0b4;
+  --dark-secondary: #adb5b9;
   --dark-muted: #929ba0;
   --dark-accent: #ef825b;
 
   /* Typography */
-  --serif: 'Newsreader', Georgia, serif;
-  --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: 'Gokure Japan', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   scroll-padding-top: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -41,7 +59,7 @@
   /* Layout — 4px grid */
   --wrap: min(92%, 1200px);
 
-  font: 400 16px / 1.6 var(--sans);
+  font: 400 16px / 1.64 var(--sans);
   color: var(--text);
   background: var(--bg);
   caret-color: var(--accent);
@@ -262,32 +280,48 @@ svg {
 }
 
 /* ==========================================================================
-   TYPOGRAPHY (Display serif 400–500 only; UI sans 400–500; sentence case)
+   TYPOGRAPHY (Gokure Japan sumi-e chapter display + Manrope architectural sans)
    ========================================================================== */
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--sans);
+  font-weight: 700;
   text-wrap: balance;
 }
 
+/* Reserve sumi-e brush display for the hero signature & major chapter landmarks */
+.hero h1,
+.disciplines h2,
+.section-head h2,
+.journey h2,
+.faq-head h2,
+.site-footer__lead h2,
+.archive-head h1,
+.not-found h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.24;
+  padding-top: 0.08em;
+}
+
 h1 {
-  font-size: clamp(44px, 5.4vw, 72px);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(30px, 3.2vw, 42px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
 }
 
 h3 {
-  font-size: clamp(22px, 2.2vw, 30px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
 }
 
 /* ==========================================================================
@@ -400,17 +434,17 @@ h3 {
 }
 
 .hero h1 {
-  font-size: clamp(69px, 8.1vw, 124px);
-  letter-spacing: -.055em;
-  line-height: .925;
+  font-size: clamp(48px, 5.2vw, 76px);
+  letter-spacing: 0.012em;
+  line-height: 1.16;
 }
 
 .hero__subhead {
-  margin-top: 20px;
-  font-size: clamp(17px, 1.32vw, 20px);
-  line-height: 1.55;
+  margin-top: 24px;
+  font-size: clamp(16.5px, 1.28vw, 19px);
+  line-height: 1.62;
   color: var(--text-secondary);
-  max-width: min(95%, 45ch);
+  max-width: min(95%, 46ch);
   text-wrap: pretty;
 }
 
@@ -419,14 +453,19 @@ h3 {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px 28px;
+  gap: 14px 24px;
 }
 
 .hero__actions .btn {
-  gap: 16px;
+  gap: 14px;
   height: 48px;
   border-radius: 5px;
+  font-weight: 600;
+}
+
+.hero__actions .btn--primary {
   background: #112f40;
+  color: var(--surface);
 }
 
 .scene {
@@ -843,8 +882,10 @@ h3 {
 }
 
 .ledger__title {
-  font-family: var(--serif);
-  font-size: 20px;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text);
   transition: color 150ms var(--ease);
 }
@@ -940,9 +981,10 @@ h3 {
 }
 
 .hw-note strong {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 400;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--dark-text);
 }
 
@@ -1241,13 +1283,13 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 26px;
   font-size: 14px;
   color: var(--dark-muted);
 }
 
 .site-footer__lead h2 {
-  font-size: clamp(32px, 3.6vw, 46px);
+  font-size: clamp(32px, 3.4vw, 44px);
   color: var(--dark-text);
 }
 
@@ -1573,8 +1615,11 @@ h3 {
 }
 
 .work-card__body h2 {
-  font-size: 27px;
-  line-height: 1.2;
+  font-family: var(--sans);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--text);
   transition: color 150ms var(--ease);
 }
@@ -1648,8 +1693,11 @@ h3 {
 }
 
 .case-hero h1 {
-  font-size: clamp(36px, 4.6vw, 56px);
-  line-height: 1.08;
+  font-family: var(--sans);
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   margin-bottom: 16px;
 }
 
@@ -1719,17 +1767,20 @@ h3 {
 }
 
 .case-story {
-  max-width: 66ch;
+  max-width: 65ch;
   margin: 44px auto;
   font-size: 16.5px;
-  line-height: 1.72;
+  line-height: 1.75;
   color: var(--text-secondary);
 }
 
 .case-story h2 {
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-family: var(--sans);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text);
-  margin: 1.6em 0 0.55em;
+  margin: 1.7em 0 0.55em;
 }
 
 .case-story h2:first-child {
@@ -1737,18 +1788,21 @@ h3 {
 }
 
 .case-story p {
-  margin-bottom: 1.1em;
+  margin-bottom: 1.15em;
 }
 
 .case-highlights {
-  max-width: 66ch;
+  max-width: 65ch;
   margin: 0 auto 44px;
   padding-top: 24px;
   border-top: 1px solid var(--hairline);
 }
 
 .case-highlights h2 {
-  font-size: 22px;
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin-bottom: 14px;
 }
 
@@ -1839,7 +1893,21 @@ h3 {
   align-items: center;
 }
 
-.not-found p {
+.not-found__code {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.not-found h1,
+.archive-head h1 {
+  font-size: clamp(40px, 4.2vw, 56px);
+}
+
+.not-found p:not(.not-found__code) {
   margin-top: 16px;
   font-size: 16px;
   color: var(--text-secondary);
@@ -1914,10 +1982,11 @@ h3 {
     padding-block: 44px 0;
   }
   .hero h1 {
-    font-size: clamp(58px, 17.3vw, 98px);
+    font-size: clamp(34px, 9.6vw, 60px);
+    line-height: 1.18;
   }
   .hero__location {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .hero__subhead {
     max-width: 50ch;
