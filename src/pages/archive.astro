@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Passage from '../components/Passage.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { buildBreadcrumb, PERSON_ID, SITE_URL } from '../lib/seo';
@@ -108,11 +109,11 @@ const archiveJsonLd = [
   jsonLd={archiveJsonLd}
 >
   <section class="wrap archive-head">
-    <h1>Project archive</h1>
-    <p>
-      All 33 commercial products, solo builds, applied AI pipelines, systems tools, electronics
-      boards, and robots.
-    </p>
+    <div>
+      <h1>Project archive</h1>
+      <p>Browse my {entries.length} projects by discipline, or search for a tool, problem or project name.</p>
+    </div>
+    <Passage />
   </section>
 
   <section class="wrap">
@@ -183,6 +184,10 @@ const archiveJsonLd = [
   </section>
 
   <script>
+    import { gsap } from 'gsap';
+    import { Flip } from 'gsap/Flip';
+    gsap.registerPlugin(Flip);
+
     const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
     const search = document.querySelector<HTMLInputElement>('#archive-search')!;
     const cards = document.querySelectorAll<HTMLElement>('.work-card');
@@ -196,6 +201,8 @@ const archiveJsonLd = [
     search.value = params.get('q') || '';
 
     function syncButtons() {
+      const index = Array.from(buttons).findIndex(btn => btn.dataset.field === activeField);
+      document.querySelector<SVGElement>('.sail')?.style.setProperty('--position', `${155 + index * 47}px`);
       buttons.forEach((btn) => {
         const active = (btn.dataset.field || '') === activeField;
         btn.classList.toggle('is-active', active);
@@ -227,20 +234,56 @@ const archiveJsonLd = [
       history.replaceState(null, '', location.pathname + (next.size ? `?${next}` : ''));
     }
 
+    // Animate only the results the reader can see. Typing stays immediate.
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    let rearrange: gsap.core.Timeline | undefined;
+    const finish = () => rearrange?.progress(1);
+    motion.addEventListener('change', finish);
+
+    function changeField(field: string) {
+      finish();
+      activeField = field;
+      syncButtons();
+      const visibleCards = () => Array.from(cards).filter(card => {
+        if (card.hidden) return false;
+        const box = card.getBoundingClientRect();
+        return box.top < innerHeight && box.bottom > 0;
+      });
+      const before = motion.matches && visibleCards();
+      const state = before && Flip.getState(before);
+      applyFilters();
+      if (!state || !before) return;
+      const after = visibleCards();
+      const retained = after.filter(card => before.includes(card));
+      if (retained.length) {
+        rearrange = Flip.from(state, {
+          targets: retained, duration: .42, ease: 'power3.out', scale: true, prune: true,
+        });
+      } else {
+        rearrange = gsap.timeline();
+      }
+      const entering = after.filter(card => !before.includes(card));
+      if (entering.length) {
+        rearrange.from(entering, {
+          opacity: 0, y: 18, duration: .32, stagger: .032, ease: 'power2.out',
+          clearProps: 'opacity,transform',
+        }, 0);
+      }
+    }
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeField = btn.dataset.field || '';
-        syncButtons();
-        applyFilters();
+        changeField(btn.dataset.field || '');
       });
     });
 
-    search.addEventListener('input', applyFilters);
-    resetBtn.addEventListener('click', () => {
-      activeField = '';
-      search.value = '';
-      syncButtons();
+    search.addEventListener('input', () => {
+      finish();
       applyFilters();
+    });
+    resetBtn.addEventListener('click', () => {
+      search.value = '';
+      changeField('');
       search.focus();
     });
 

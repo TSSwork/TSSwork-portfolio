@@ -155,3 +155,49 @@
     transform-origin: left;
   }
 }
+
+/* Same-origin, cross-document navigation retains ordinary links and history. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { view-transition-name: masthead; }
+  .case-stage .frame__stage { view-transition-name: project; }
+
+  ::view-transition-group(project) {
+    animation-duration: 500ms;
+    animation-timing-function: cubic-bezier(.25,.75,.2,1);
+    z-index: 1;
+  }
+
+  ::view-transition-old(project) { animation-delay: 190ms; }
+  ::view-transition-new(project) { animation-delay: 190ms; animation-fill-mode: backwards; }
+  ::view-transition-group(masthead) { z-index: 2; }
+
+  ::view-transition-image-pair(project) {
+    isolation: isolate;
+    overflow: clip;
+    border-radius: 10px;
+  }
+
+  ::view-transition-old(root) { animation: set-aside 420ms ease-out both; }
+  ::view-transition-new(root) { animation: turn-page 460ms cubic-bezier(.2,.65,.24,1) both; }
+}
+
+@keyframes set-aside {
+  to { transform: translateY(-3%); opacity: .25; }
+}
+
+@keyframes turn-page {
+  from { clip-path: polygon(0 103%, 31% 106%, 68% 101%, 100% 109%, 100% 110%, 0 110%); }
+  to { clip-path: polygon(0 -7%, 31% -3%, 68% -8%, 100% -1%, 100% 110%, 0 110%); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card__thumb img {
+    transition: transform 300ms var(--ease);
+  }
+
+  .work-card:hover .work-card__thumb img {
+    transform: scale(1.045);
+  }
+
+  .work-card:hover h2, .work-card:focus-visible h2 { color: var(--accent); }
+}

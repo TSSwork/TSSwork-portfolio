@@ -106,6 +106,31 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
     <!-- Schema.org Structured Data (SEO / AEO / GEO) -->
     <script is:inline type="application/ld+json" set:html={structuredData} />
 
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <!-- Name just the project in transit, before either document is painted. -->
+    <script is:inline>
+      function shareProject(transition, url) {
+        if (!transition || !url) return;
+        const path = new URL(url).pathname;
+        if (!path.startsWith('/work/')) return;
+        const link = document.querySelector('main a[href="' + CSS.escape(path) + '"]');
+        const stage = link?.closest('.work-card, .showcase, .pair-card')
+          ?.querySelector('.work-card__thumb, .frame__stage');
+        if (!stage) return;
+        stage.style.viewTransitionName = 'project';
+        const clear = () => stage.style.removeProperty('view-transition-name');
+        transition.finished.then(clear, clear);
+      }
+      window.addEventListener('pageswap', (event) =>
+        shareProject(event.viewTransition, event.activation?.entry?.url));
+      window.addEventListener('pagereveal', (event) =>
+        shareProject(event.viewTransition, window.navigation?.activation?.from?.url));
+    </script>
+
     <!-- Google Tag Manager / Analytics -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];

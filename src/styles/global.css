@@ -1349,8 +1349,34 @@ h3 {
    ARCHIVE PAGE (33 PROJECTS)
    ========================================================================== */
 .archive-head {
-  padding-block: 56px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 48px 32px;
   border-bottom: 1px solid var(--hairline);
+}
+
+.passage {
+  width: 42%;
+}
+
+.sail {
+  transform: translateX(var(--position, 155px));
+  transition: transform 680ms cubic-bezier(.22,.7,.2,1);
+}
+
+@media (max-width: 760px) {
+  .archive-head {
+    flex-direction: column;
+    align-items: start;
+    padding-block: 36px 12px;
+    gap: 8px;
+  }
+  .passage {
+    width: min(100%, 400px);
+    align-self: center;
+  }
 }
 
 .archive-head p {
@@ -1371,46 +1397,29 @@ h3 {
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 2px clamp(16px, 1.8vw, 28px);
 }
 
 .filter-btn {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  font-size: 13.5px;
+  height: 40px;
+  padding: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition:
-    background-color 150ms var(--ease),
-    color 150ms var(--ease),
-    border-color 150ms var(--ease),
-    transform 130ms var(--ease);
-}
-
-.filter-btn:active {
-  transform: scale(0.98);
+  transition: color 180ms var(--ease), border-color 180ms var(--ease);
 }
 
 .filter-btn span {
-  font-size: 12px;
-  color: var(--text-muted);
+  margin-left: 2px;
+  font-size: 11px;
+  vertical-align: super;
   font-variant-numeric: tabular-nums;
 }
 
 .filter-btn.is-active {
-  background: var(--text);
-  color: var(--surface);
-  border-color: var(--text);
-}
-
-.filter-btn.is-active span {
-  color: rgba(252, 250, 244, 0.72);
+  color: var(--accent);
+  border-color: currentColor;
 }
 
 .search-field {
@@ -1452,21 +1461,17 @@ h3 {
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
+  gap: 48px 32px;
   padding-bottom: 96px;
 }
 
 .work-card {
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
-  transition: border-color 150ms var(--ease);
 }
 
 .work-card__thumb {
+  border-radius: 5px;
   aspect-ratio: 16 / 10;
   background: var(--raised);
   overflow: hidden;
@@ -1487,7 +1492,7 @@ h3 {
 }
 
 .work-card__body {
-  padding: 20px;
+  padding-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1510,14 +1515,12 @@ h3 {
 }
 
 .work-card__meta span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   text-align: right;
+  text-wrap: pretty;
 }
 
 .work-card__body h2 {
-  font-size: 22px;
+  font-size: 27px;
   line-height: 1.2;
   color: var(--text);
   transition: color 150ms var(--ease);
@@ -1565,12 +1568,6 @@ h3 {
   .filter-btn:not(.is-active):hover {
     border-color: var(--hairline-strong);
     color: var(--text);
-  }
-  .work-card:hover {
-    border-color: var(--hairline-strong);
-  }
-  .work-card:hover h2 {
-    color: var(--accent);
   }
 }
 

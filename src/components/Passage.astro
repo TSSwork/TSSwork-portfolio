@@ -1,0 +1,37 @@
+<svg class="passage" viewBox="0 0 500 166" aria-hidden="true">
+  <defs>
+    <path id="swell" d="M0 0Q38 -4 89 1Q53 1 0 0Z" />
+    <path id="gull" d="M0 0Q13 -4 18 2Q26 -6 38 -5Q23 -1 18 6Q9 0 0 0" />
+  </defs>
+  <circle cx="380" cy="79" r="60" fill="#c9432b" />
+  <path fill="var(--bg)" d="M304 63L368 61L370 63ZM399 46L466 45V48ZM317 87L458 83L464 90ZM307 102L369 100L382 103Z" />
+  <g fill="#143747">
+    <use href="#gull" x="122" y="67" />
+    <use href="#gull" transform="translate(173 43) scale(.57) rotate(15)" />
+    <use href="#gull" transform="translate(82 56) scale(.47) rotate(-14)" />
+  </g>
+  <path fill="#819e95" d="M0 120L81 116L110 110L143 114L223 114L265 92L282 99L300 96L326 111L372 117L425 105L451 108L500 120Z"/>
+  <path fill="#376379" d="M10 123L109 117L143 120L206 117L292 118L343 103L352 105L377 99L385 101L393 99L399 104L405 104L442 116L500 120Z" />
+  <path fill="#143747" d="M304 118L408 105L438 111L474 118ZM336 110L354 104L343 110L361 106L349 112Z"/>
+  <g fill="#2a556b">
+    {Array.from({ length: 6 }, (_, y) => Array.from({ length: 5 }, (_, x) => (
+      <use href="#swell" transform={`translate(${x * 92 + (y*37 + x*23)%43} ${124 + y*6 + x%2}) scale(${1 - (x*y%4)*.16} .78)`}/>
+    )))}
+  </g>
+  <g fill="#ca5134">
+    <use href="#swell" transform="translate(342 127) scale(.88 2)" />
+    <use href="#swell" transform="translate(337 136) scale(1 1.4)" />
+    <use href="#swell" transform="translate(361 141) scale(.7 1.2)" />
+    <use href="#swell" transform="translate(355 152) scale(.47 .9)" />
+  </g>
+  <g class="sail" stroke="#122e40" stroke-linejoin="round">
+    <path d="M13 126L108 124L92 137L33 137Z" fill="#143747" />
+    <path d="M23 130L94 130L41 133Z" fill="#edbd79" stroke="none" />
+    <path d="M65 125L61 44" stroke-width="2" />
+    <path d="M60 52Q48 84 17 119L61 116Z" fill="#f7e4bd" />
+    <path d="M64 55Q83 88 88 114L67 116Z" fill="#dc743d" />
+    <path d="M62 44L43 47L62 51Z" fill="#b33a26" stroke="none" />
+    <path d="M31 112L56 72M37 116L55 89" stroke="#9b8559" stroke-width=".9" />
+    <use href="#swell" transform="translate(16 141) scale(1 .6)" />
+  </g>
+</svg>
