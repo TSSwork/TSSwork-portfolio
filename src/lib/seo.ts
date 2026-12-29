@@ -10,18 +10,17 @@ export const PERSON_NODE = {
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/share.png`,
   email: 'mailto:teshanss200@gmail.com',
-  telephone: '+94-77-370-1884',
-  jobTitle: 'Associate Software Engineer (Acting Technical Lead)',
+  jobTitle: 'Associate Software Engineer',
   description:
     'Full-stack, forward-deployed, and applied AI engineer in Mount Lavinia, Sri Lanka. Ships commercial Laravel and React SaaS platforms, manual pgvector RAG and MCP systems, bare-SSH Linux infrastructure, and embedded hardware.',
   worksFor: {
     '@type': 'Organization',
     name: 'Think Tank Technologies (Pvt) Ltd',
   },
-  alumniOf: {
+  affiliation: {
     '@type': 'CollegeOrUniversity',
     name: 'University of Colombo',
-    department: 'Department of Physics, Faculty of Science',
+    department: { '@type': 'Organization', name: 'Department of Physics, Faculty of Science' },
   },
   address: {
     '@type': 'PostalAddress',
@@ -92,14 +91,6 @@ export const HOME_FAQS = [
     a: 'Three role-tailored 2-page PDF CVs (Full-Stack, Forward-Deployed, and Applied AI) are directly downloadable on this site, and Teshan can be reached at teshanss200@gmail.com, github.com/TSSwork, or linkedin.com/in/teshan-sachintha-tsswork.',
   },
 ];
-
-export function parseProjectDate(year?: string): string {
-  if (!year) return '2025-06-01';
-  const match = year.match(/(20\d{2})(?:[^0-9]+(20\d{2}))?/);
-  if (!match) return '2025-06-01';
-  const latest = match[2] || match[1];
-  return `${latest}-06-01`;
-}
 
 export function buildJsonLd(extraNodes: Record<string, unknown>[] = []) {
   return {

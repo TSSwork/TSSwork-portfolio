@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import MockupFrame from '../../components/MockupFrame.astro';
 import type { Slide } from '../../components/MockupFrame.astro';
 import { getCollection, render } from 'astro:content';
-import { buildBreadcrumb, parseProjectDate, PERSON_ID, SITE_URL } from '../../lib/seo';
+import { buildBreadcrumb, PERSON_ID, SITE_URL, WEBSITE_ID } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('work')).sort((a, b) =>
@@ -70,7 +70,6 @@ const stackTags = stack
   .split('·')
   .map((item) => item.trim())
   .filter(Boolean);
-const publishedDate = parseProjectDate(year);
 const canonicalUrl = `${SITE_URL}/work/${project.id}/`;
 const rasterCover =
   cover && !cover.endsWith('.svg')
@@ -82,14 +81,16 @@ const rasterCover =
       ? { path: `/media/${media[0].file}.webp`, alt: media[0].alt }
       : video?.poster && !video.poster.endsWith('.svg')
         ? { path: video.poster, alt: video.caption }
-        : { path: '/share.png', alt: `${title} — ${summary}` };
+        : undefined;
 
-const primaryImageObject = {
+// The generic share card is a social fallback, not the subject of the article.
+const articleImage = rasterCover?.path ?? cover;
+const primaryImageObject = articleImage && {
   '@type': 'ImageObject',
-  url: `${SITE_URL}${rasterCover.path}`,
-  contentUrl: `${SITE_URL}${rasterCover.path}`,
-  caption: rasterCover.alt,
-  creator: { '@id': PERSON_ID },
+  url: `${SITE_URL}${articleImage}`,
+  contentUrl: `${SITE_URL}${articleImage}`,
+  caption: rasterCover?.alt ?? `${title} overview`,
+  '@id': `${canonicalUrl}#image`,
 };
 
 const articleJsonLd: Record<string, unknown>[] = [
@@ -99,17 +100,24 @@ const articleJsonLd: Record<string, unknown>[] = [
     { name: title, url: canonicalUrl },
   ]),
   {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+    url: canonicalUrl,
+    name: title,
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': `${canonicalUrl}#article` },
+    primaryImageOfPage: primaryImageObject,
+  },
+  {
     '@type': 'TechArticle',
     '@id': `${canonicalUrl}#article`,
-    headline: `${title} — ${field} Case Study`,
+    headline: title,
     name: title,
     description: summary,
     url: canonicalUrl,
-    mainEntityOfPage: canonicalUrl,
-    image: primaryImageObject,
-    primaryImageOfPage: primaryImageObject,
-    datePublished: publishedDate,
-    dateModified: publishedDate,
+    mainEntityOfPage: { '@id': canonicalUrl },
+    inLanguage: 'en',
+    image: primaryImageObject && { '@id': primaryImageObject['@id'] },
     articleSection: field,
     keywords: [field, ...stackTags],
     author: { '@id': PERSON_ID },
@@ -120,14 +128,13 @@ const articleJsonLd: Record<string, unknown>[] = [
 ---
 
 <Site
-  card={rasterCover.path}
-  cardAlt={rasterCover.alt}
+  card={rasterCover?.path}
+  cardAlt={rasterCover?.alt}
   title={title}
   description={summary}
   ogType="article"
   articleSection={field}
   articleTags={stackTags}
-  publishedTime={publishedDate}
   jsonLd={articleJsonLd}
 >
   <article class="case-wrap">

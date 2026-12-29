@@ -1,17 +1,16 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
-import { parseProjectDate } from '../lib/seo';
 
 export const GET: APIRoute = async ({ site }) => {
   const projects = (await getCollection('work')).sort((a, b) =>
-    parseProjectDate(b.data.year).localeCompare(parseProjectDate(a.data.year)),
+    (b.data.year?.slice(-4) ?? '').localeCompare(a.data.year?.slice(-4) ?? '') ||
+    a.data.title.localeCompare(b.data.title),
   );
   const feedUrl = new URL('/rss.xml', site);
   const lastBuild = new Date().toUTCString();
 
   const items = projects.map(({ id, data }) => {
     const url = new URL(`/work/${id}/`, site);
-    const pubDate = new Date(parseProjectDate(data.year)).toUTCString();
     const categories = [
       data.field,
       ...data.stack.split('·').map((s) => s.trim()).filter(Boolean),
@@ -24,7 +23,6 @@ export const GET: APIRoute = async ({ site }) => {
       <description><![CDATA[${data.summary} (${data.role})]]></description>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <pubDate>${pubDate}</pubDate>
       <author>teshanss200@gmail.com (M.W. Teshan Sachintha Sampath)</author>
       ${categories}
     </item>`;
