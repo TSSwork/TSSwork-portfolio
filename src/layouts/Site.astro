@@ -295,6 +295,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u0
     </div>
 
     <script>
+      import { watchProjectImages } from '../scripts/mediaLoading';
       import { initSiteMotion, teardownSiteMotion } from '../scripts/motion';
 
       const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -465,6 +466,10 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u0
           if (copyFeedback) copyFeedback.textContent = 'Select the address above to copy';
         }
       });
+
+      // The first astro:page-load waits for eager images, including the case study cover.
+      watchProjectImages();
+      document.addEventListener('astro:after-swap', watchProjectImages);
 
       document.addEventListener('astro:page-load', () => {
         document.querySelectorAll<HTMLElement>('[data-vt-project]').forEach((el) => {

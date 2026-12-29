@@ -758,6 +758,18 @@ h3 {
   background: var(--raven);
 }
 
+/* Paint only the reserved image area while waiting for slow project media. */
+:is(.frame__panel, .work-card__thumb, .case-gallery) img[data-skeleton] {
+  --block: linear-gradient(var(--hairline), var(--hairline));
+  --line: linear-gradient(var(--hairline-strong), var(--hairline-strong));
+  color: transparent;
+  background:
+    var(--block) center 20% / 84% 54% no-repeat,
+    var(--line) 15% 76% / 46% 5% no-repeat,
+    var(--block) 25% 87% / 68% 4% no-repeat,
+    var(--raised);
+}
+
 .frame__bar {
   display: flex;
   flex-wrap: wrap;
