@@ -12,12 +12,16 @@ const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.7
       </linearGradient>
       <path id="mist" fill="#f6e9cc" d="M-145 2Q-82 0 -68 -3Q-50 -16 -28 -9Q-16 -24 3 -18Q23 -41 44 -25Q51 -18 48 -13Q85 -16 91 -5L154 -2Q98 3 -145 2M-94 9L117 7L59 11Z" />
     </defs>
-    <circle class="sun" cx="501" cy="267" r="207" fill="url(#sunrise)" />
+    <g class="sun-drift">
+      <circle class="sun" cx="501" cy="267" r="207" fill="url(#sunrise)" />
+    </g>
+    <g class="cloudbank">
     {clouds.map(([x, y, scale]) => (
       <g transform={`translate(${x} ${y}) scale(${scale})`}>
         <use class="cloud" href="#mist" />
       </g>
     ))}
+    </g>
     <g class="flock" fill="#112f40">
       {flock.map(([x, y, scale]) => (
         <g transform={`translate(${x} ${y}) scale(${scale}) rotate(-12)`}>
@@ -28,15 +32,33 @@ const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.7
   </svg>
   <img class="scene__sea" src="/prints/coast.svg" alt="" fetchpriority="high" width="900" height="720" />
   <div class="scene__perch">
-    <img src="/prints/bough.svg" alt="" fetchpriority="high" width="900" height="720" />
-    <img class="scene__fisher" src="/prints/fisher.svg" alt="" fetchpriority="high" width="900" height="720" />
+    <svg viewBox="0 0 900 720" stroke-linejoin="round" aria-hidden="true">
+      <use href="/prints/bough.svg#wood" />
+      {['crown', 'buds', 'edge', 'sprig', 'flowers', 'leaves'].map(id =>
+        <use class={`branch-${id}`} href={`/prints/bough.svg#${id}`} />
+      )}
+    </svg>
+    <svg class="scene__fisher" viewBox="0 0 900 720" stroke-linejoin="round" aria-hidden="true">
+      <use href="/prints/fisher.svg#feet" />
+      <g class="kingfisher">
+        <use class="tail" href="/prints/fisher.svg#tail" />
+        <use href="/prints/fisher.svg#plumage" />
+        <use class="eye" href="/prints/fisher.svg#eye" />
+        <use href="/prints/fisher.svg#breast" />
+        <use class="wing" href="/prints/fisher.svg#wing" />
+      </g>
+    </svg>
   </div>
   <svg class="scene__breeze" viewBox="0 0 900 720" aria-hidden="true">
-    {[[769,124],[828,140],[736,105],[768,146],[861,372],[810,361]].map(([x,y], i) => (
-      <g transform={`translate(${x} ${y}) rotate(${57 * i})`}>
-        <path class="petal" fill={i % 2 ? '#f09b7c' : '#ffd2ad'} stroke="#873d33" stroke-width=".85"
-          d="M0 0C-19 -8 -17 -27 -6 -21L-4 -17C6 -27 9 -13 0 0Z" />
+    <defs>
+      <g id="blossom">
+        <path fill="currentColor" stroke="#913a2a" stroke-width="1.2"
+          d="M0 0C-18 -8 -20 -32 -7 -29Q-3 -28 -2 -23Q4 -31 10 -25C17 -16 8 -4 0 0Z" />
+        <path fill="#b33a26" d="M-1 -2L-8 -19L-2 -9L-3 -20L0 -8L6 -16Z" />
       </g>
+    </defs>
+    {Array.from({length: 12}, (_, i) => (
+      <use class="petal" href="#blossom" color={['#ffb59b','#ec745f','#ffe0be'][i % 3]} />
     ))}
   </svg>
 </div>

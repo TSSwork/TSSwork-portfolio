@@ -1,3 +1,4 @@
+import { animateCoast } from './coast';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
@@ -17,6 +18,7 @@ function sunrise() {
     .from(title.chars, { yPercent: 108, rotation: 4, stagger: .033, duration: .74, onComplete: () => title.revert() })
     .from('.hero__location', { opacity: 0, x: -18, duration: .65 }, 0)
     .from('.hero__subhead, .hero__actions', { opacity: 0, y: 20, duration: .64, stagger: .09 }, .23)
+    .from('.scene__perch > svg', { xPercent: 4, yPercent: 4, rotation: -2, duration: 1.3 }, 0)
     .from('.sun', { y: 128, opacity: .3, duration: 1.55 }, 0)
     .from('.flock path', { x: -60, y: 36, opacity: 0, stagger: .07, duration: 1.65 }, .1)
     .from('.cloud', { x: (i) => i % 2 ? -78 : 65, duration: 2.2 }, 0);
@@ -44,25 +46,7 @@ media.add(motion, () => {
     .to('.scene__perch', { scale: 1.09, transformOrigin: '90% 60%' }, 0)
     .to('.hero__copy', { yPercent: 12 }, 0);
 
-  const petals = gsap.utils.toArray<SVGPathElement>('.petal');
-  const wind = gsap.timeline({ paused: true });
-  petals.forEach((petal, i) => {
-    wind.to(petal, {
-      keyframes: [
-        { x: -68, y: 45, rotation: 90, duration: .8, opacity: 1, ease: 'power1.out' },
-        { x: -185 - 25 * i, y: 102, rotation: 210, duration: 1.3, ease: 'sine.inOut' },
-        { x: -275, y: 266, rotation: 365, duration: 1.5, opacity: 0, ease: 'power1.in' },
-      ],
-      svgOrigin: '0 0',
-    }, i * .18);
-  });
-  const blow = (event: PointerEvent) => {
-    if (!wind.isActive() && (event.clientX > innerWidth / 2 || event.pointerType === 'touch')) {
-      wind.restart();
-    }
-  };
-  hero.addEventListener('pointermove', blow);
-  hero.addEventListener('pointerdown', blow);
+  const stopCoast = animateCoast(hero);
 
   gsap.timeline({
     scrollTrigger: { trigger: '.radio-hills', start: 'top bottom', end: 'bottom 42%', scrub: .45 },
@@ -100,10 +84,7 @@ media.add(motion, () => {
     });
   });
 
-  return () => {
-    hero.removeEventListener('pointermove', blow);
-    hero.removeEventListener('pointerdown', blow);
-  };
+  return stopCoast;
 });
 
 function revealPrint(frame: HTMLElement) {
