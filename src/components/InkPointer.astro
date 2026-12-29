@@ -1,0 +1,140 @@
+---
+const glyphs = {
+  link: 'M7 17L17 7M7 7H17V17',
+  jump: 'M12 4V20M5 13L12 20L19 13',
+  zoom: 'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21M7 10H13M10 7V13',
+  pdf: 'M12 3V15M6 10L12 16L18 10M4 20H20',
+  expand: 'M4 12H20M12 4V20',
+  collapse: 'M4 12H20',
+  select: 'M4 12H20M13 5L20 12L13 19',
+  done: 'M4 12L10 18L20 6',
+  copy: 'M8 8H20V21H8ZM4 16V3H16',
+};
+---
+<div id="ink-pointer" aria-hidden="true">
+  <svg class="nib" viewBox="0 0 26 28">
+    <path d="M2 2Q16 7 21 17L14 16L11 24Z" fill="#142e3b" stroke="#fff2d6" stroke-width="2" stroke-linejoin="round" />
+    <path d="M4 5L17 15L13 14Z" fill="#ee7956" />
+  </svg>
+  <svg class="mark" viewBox="0 0 40 40" fill="none">
+    <g class="bloom">
+      {[0,72,144,216,288].map(r =>
+        <path transform={`rotate(${r} 20 20)`} d="M20 20Q8 7 17 4L20 7L23 4Q32 7 20 20Z" />
+      )}
+    </g>
+    <g class="sight">
+      <circle cx="20" cy="20" r="12" />
+      <path d="M20 1V11M20 29V39M1 20H11M29 20H39" />
+    </g>
+    <g class="seal">
+      <path d="M19 2Q37 1 38 20T20 38Q3 38 2 21T19 2Z" fill="#aa3524" stroke="#fcf0d9" />
+      {Object.entries(glyphs).map(([name, d]) =>
+        <path data-glyph={name} transform="translate(8 8)" d={d} />
+      )}
+    </g>
+    <circle class="point" cx="20" cy="20" r="3.8" fill="#b33a26" stroke="#fff2d6" stroke-width="1.5" />
+  </svg>
+</div>
+
+<script>
+  const cursor = document.querySelector<HTMLElement>('#ink-pointer')!;
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+
+  function shape(target: Element) {
+    if (target.closest('dialog, input, textarea, select, video, [contenteditable]')) return '';
+    if (target.closest('[data-expand], .case-gallery a')) return 'zoom';
+    if (target.closest('summary')) return target.closest('details[open]') ? 'collapse' : 'expand';
+    if (target.closest('#copy-email')) return target.closest('.is-copied') ? 'done' : 'copy';
+    if (target.closest('button')) return 'select';
+    const link = target.closest('a');
+    if (link) {
+      if (link.pathname.endsWith('.pdf')) return 'pdf';
+      if (link.hash && link.pathname === location.pathname && link.hash !== '#main') return 'jump';
+      return 'link';
+    }
+    if (target.closest('p, li, h1, h2, h3, blockquote, figcaption, code')) return '';
+    if (target.closest('.hero')) return 'flower';
+    if (target.closest('.dark-chapter, .radio-hills')) return 'scope';
+    return 'nib';
+  }
+
+  function hide() {
+    cursor.removeAttribute('data-shape');
+    document.documentElement.classList.remove('ink-active');
+  }
+
+  function follow(event: PointerEvent) {
+    if (!enabled.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return hide();
+    const next = shape(event.target);
+    if (!next) return hide();
+    if (next !== cursor.dataset.shape) {
+      cursor.dataset.shape = next;
+      cursor.querySelector('.active')?.classList.remove('active');
+      cursor.querySelector(`[data-glyph="${next}"]`)?.classList.add('active');
+      document.documentElement.classList.add('ink-active');
+    }
+    cursor.style.setProperty('--dx', event.clientX > innerWidth - 46 ? '-21px' : '21px');
+    cursor.style.setProperty('--dy', event.clientY > innerHeight - 46 ? '-21px' : '21px');
+    cursor.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
+  }
+
+  document.addEventListener('pointermove', follow, { passive: true });
+  document.addEventListener('pointerover', follow, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hide);
+  document.addEventListener('keydown', hide);
+  document.addEventListener('click', event => {
+    if (event instanceof PointerEvent) follow(event);
+  });
+  window.addEventListener('blur', hide);
+  window.addEventListener('pagehide', hide);
+  enabled.addEventListener('change', hide);
+</script>
+
+<style>
+  #ink-pointer {
+    display: none;
+    pointer-events: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :global(html.ink-active body), :global(html.ink-active body *:not(dialog, dialog *)) { cursor: none !important; }
+    #ink-pointer[data-shape] { display: block; }
+  }
+  svg {
+    position: absolute;
+    transition: scale 190ms var(--ease), opacity 130ms ease;
+  }
+  .nib { width: 25px; left: -2px; top: -2px; transform-origin: 2px 2px; }
+  .mark { width: 40px; left: -20px; top: -20px; overflow: visible; }
+  .sight, .bloom, .seal, .point {
+    transform-origin: center;
+    scale: 0;
+    opacity: 0;
+    transition: scale 220ms var(--ease), rotate 320ms var(--ease), opacity 140ms ease;
+  }
+  .sight { stroke: #ffad85; stroke-width: 1.6; rotate: 45deg; }
+  .bloom { fill: #f8b39e; stroke: #8e3027; rotate: -80deg; }
+  .seal { transform: translate(var(--dx), var(--dy)); }
+  [data-glyph] {
+    opacity: 0;
+    stroke: #fff2d6;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: opacity 140ms ease;
+  }
+  [data-glyph].active { opacity: 1; }
+  [data-shape]:not([data-shape=nib]) .nib { scale: 0; opacity: 0; }
+  [data-shape]:not([data-shape=nib]) .point,
+  [data-shape=flower] .bloom,
+  [data-shape=scope] .sight,
+  [data-shape]:not([data-shape=flower], [data-shape=scope], [data-shape=nib]) .seal {
+    scale: 1;
+    rotate: 0deg;
+    opacity: 1;
+  }
+  :global(body:active) .mark { scale: .78; }
+</style>
