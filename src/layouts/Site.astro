@@ -6,6 +6,8 @@ import '../styles/motion.css';
 import InkPointer from '../components/InkPointer.astro';
 import ImageViewer from '../components/ImageViewer.astro';
 import Icon from '../components/Icon.astro';
+import HeaderActions from '../components/HeaderActions.astro';
+import { cvs } from '../lib/cvs';
 import { buildJsonLd } from '../lib/seo';
 
 export interface Props {
@@ -155,8 +157,8 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
           <a href="/#hardware">Hardware</a>
           <a href="/archive/" aria-current={isArchive ? 'page' : undefined}>Archive</a>
           <a href="/#journey">About</a>
-          <a class="nav-btn" href="#contact"><Icon name="mail" size={17} /> Get in touch</a>
         </nav>
+        <HeaderActions />
       </div>
       <div class="scroll-progress" aria-hidden="true"></div>
     </header>
@@ -243,39 +245,13 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
           <div class="footer-col">
             <h3>CVs</h3>
             <ul>
-              <li>
-                <a
-                  href="/cv/01-Full-Stack-Engineer.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="cv_download"
-                  data-label="full-stack"
-                >
-                  <Icon name="file" size={17} /> Full-Stack Engineer
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/cv/02-Forward-Deployed-Engineer.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="cv_download"
-                  data-label="forward-deployed"
-                >
-                  <Icon name="file" size={17} /> Forward-Deployed Engineer
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/cv/03-Applied-AI-Engineer.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="cv_download"
-                  data-label="applied-ai"
-                >
-                  <Icon name="file" size={17} /> Applied AI Engineer
-                </a>
-              </li>
+              {cvs.map(({ role, href, label }) => (
+                <li>
+                  <a href={href} target="_blank" rel="noreferrer" data-track="cv_download" data-label={label}>
+                    <Icon name="file" size={17} /> {role}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -361,7 +337,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
           return;
         }
         if (toggle?.getAttribute('aria-expanded') === 'true') {
-          if (e.target.closest('#site-nav a') || !e.target.closest('.site-header')) {
+          if (!e.target.closest('#site-nav') || e.target.closest('#site-nav a')) {
             toggle.setAttribute('aria-expanded', 'false');
           }
         }

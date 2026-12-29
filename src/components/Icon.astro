@@ -3,6 +3,8 @@ export interface Props {
   name?:
     | 'arrow'
     | 'out'
+    | 'download'
+    | 'chevron'
     | 'down'
     | 'up'
     | 'file'
@@ -48,6 +50,10 @@ const { name = 'arrow', size = 16, class: className = '' } = Astro.props;
       <path d="M9 7h8v8" />
     </>
   )}
+  {name === 'download' && (
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+  )}
+  {name === 'chevron' && <path d="m6 9 6 6 6-6" />}
   {name === 'down' && (
     <>
       <path d="M12 5v14" />

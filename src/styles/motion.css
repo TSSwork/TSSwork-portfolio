@@ -200,10 +200,10 @@ html.perf-low .scene__perch {
   .hero__actions .btn--primary:hover { background: var(--accent); }
   .hero__actions .btn--primary:hover svg { transform: translateY(3px); }
 
-  .site-nav a:not(.nav-btn) {
+  .site-nav a {
     position: relative;
   }
-  .site-nav a:not(.nav-btn)::after {
+  .site-nav a::after {
     content: '';
     position: absolute;
     inset: auto 0 0;
@@ -213,7 +213,7 @@ html.perf-low .scene__perch {
     transform-origin: right;
     transition: transform 220ms var(--ease);
   }
-  .site-nav a:not(.nav-btn):hover::after,
+  .site-nav a:hover::after,
   .site-nav a[aria-current]::after {
     transform: scaleX(1);
     transform-origin: left;
