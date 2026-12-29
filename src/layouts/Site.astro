@@ -206,10 +206,12 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
             full-stack, forward-deployed, and applied AI teams.
           </p>
 
-          <div class="contact-actions">
-            <a class="btn email-action" href={`mailto:${email}`} data-track="email_click" data-label="mail_app">
-              <Icon name="mail" size={20} /> Email me
+          <div class="contact-mail">
+            <a href={`mailto:${email}`} class="contact-mail__link" data-track="email_click">
+              {email}
             </a>
+          </div>
+          <div class="contact-actions">
             <a
               class="btn gmail-action"
               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
@@ -220,14 +222,9 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
             >
               <Icon name="gmail" size={18} /> Open Gmail <Icon name="out" />
             </a>
-          </div>
-          <div class="contact-mail">
-            <a href={`mailto:${email}`} class="contact-mail__link" data-track="email_click">
-              {email}
-            </a>
             <button
               id="copy-email"
-              class="copy-btn"
+              class="btn copy-btn"
               type="button"
               data-email={email}
               aria-label="Copy email address"
