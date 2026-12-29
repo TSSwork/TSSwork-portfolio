@@ -130,9 +130,6 @@ html.perf-low .scene__sea,
 html.perf-low .scene__perch {
   will-change: auto;
 }
-html.perf-low .scene__breeze {
-  display: none;
-}
 
 .scroll-progress {
   position: absolute;
