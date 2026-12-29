@@ -185,7 +185,7 @@ svg {
   width: 40px;
   height: 40px;
   background: var(--bg);
-  border: 1px solid var(--hairline);
+  box-shadow: var(--control-shadow);
   border-radius: 50%;
   transition: background-color 180ms, rotate 300ms var(--ease);
 }
@@ -239,7 +239,8 @@ svg {
   height: 40px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  box-shadow: var(--control-shadow);
   border-radius: var(--radius);
   color: var(--text-secondary);
 }
@@ -311,6 +312,7 @@ h3 {
    BUTTONS & LINKS
    ========================================================================== */
 .btn {
+  box-shadow: var(--control-shadow);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -322,7 +324,6 @@ h3 {
   font-weight: 500;
   transition:
     background-color 150ms var(--ease),
-    border-color 150ms var(--ease),
     color 150ms var(--ease),
     transform 140ms var(--ease);
 }
@@ -339,7 +340,6 @@ h3 {
 .btn--secondary {
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--hairline-strong);
 }
 
 .link-more {
@@ -351,13 +351,12 @@ h3 {
   color: var(--text);
   padding: 10px 16px;
   min-height: 44px;
-  border: 1px solid var(--hairline-strong);
   background: var(--glass);
   border-radius: var(--radius);
   box-shadow: var(--control-shadow);
   transition:
     color 150ms var(--ease),
-    border-color 150ms var(--ease);
+    background-color 150ms var(--ease);
 }
 
 .link-more svg {
@@ -371,11 +370,9 @@ h3 {
   }
   .btn--secondary:hover {
     background: var(--raised);
-    border-color: var(--text);
   }
   .link-more:hover {
     color: var(--accent);
-    border-color: var(--accent);
   }
   .link-more:hover svg {
     color: var(--accent);
@@ -644,7 +641,6 @@ h3 {
   padding: clamp(20px, 2.2vw, 32px);
   border-radius: var(--outer);
   background: linear-gradient(135deg, var(--surface), var(--raised));
-  border: 1px solid var(--hairline);
   box-shadow: var(--shadow);
 }
 
@@ -724,15 +720,11 @@ h3 {
   width: 100%;
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid var(--hairline);
   background: var(--raised);
-  box-shadow: var(--shadow);
 }
 
 .frame--dark .frame__stage {
-  border-color: var(--dark-hairline);
   background: var(--raven);
-  box-shadow: none;
 }
 
 .frame__panel {
@@ -906,40 +898,13 @@ h3 {
 }
 
 .pair-card {
-  --gutter: clamp(16px, 2vw, 24px);
-  background: var(--surface);
-  border-radius: 4px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.pair-card > div:last-child {
-  padding: 18px var(--gutter) 24px;
-}
-
-.pair-card .frame { gap: 0; }
-.pair-card .frame__stage {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.pair-card .frame--contain :is(img, video) {
-  object-position: center;
-}
-
-.pair-card .frame__bar {
-  margin-inline: var(--gutter);
-  border-bottom: 1px solid var(--hairline);
-  gap: 0 24px;
-}
-
-.pair-card .frame__tab {
-  border-radius: 0;
-  padding: 10px 0;
-  min-height: 44px;
-}
-
-.pair-card .frame__tab:focus-visible { outline-offset: 1px; }
+.pair-card > div:last-child { padding: 2px 12px 14px; }
+.pair-card .frame--contain :is(img, video) { object-position: center; }
 
 .pair-card h3 {
   font-size: 26px;
@@ -1028,7 +993,6 @@ h3 {
 
 .dark-chapter .link-more {
   color: var(--dark-text);
-  border-bottom-color: var(--dark-hairline-strong);
 }
 
 .dark-chapter .link-more svg {
@@ -1040,7 +1004,6 @@ h3 {
   .dark-chapter .link-more:hover,
   .dark-chapter .link-more:hover svg {
     color: var(--dark-accent);
-    border-color: var(--dark-accent);
   }
 }
 
@@ -1057,8 +1020,7 @@ h3 {
 }
 
 .hw-note {
-  padding-top: 16px;
-  border-top: 2px solid var(--dark-hairline-strong);
+  padding: 20px;
 }
 
 .hw-note strong {
@@ -1084,10 +1046,6 @@ h3 {
   color: var(--dark-muted);
 }
 
-.hw-note:is(:hover, :focus-visible) {
-  border-color: var(--dark-accent);
-}
-
 /* ==========================================================================
    ARCHIVE CALLOUT BAR
    ========================================================================== */
@@ -1095,12 +1053,11 @@ h3 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  box-shadow: var(--shadow);
   margin-top: 72px;
   padding: 32px;
   border-radius: var(--outer);
   background: var(--surface);
-  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1228,7 +1185,6 @@ h3 {
   gap: 16px;
   padding: 16px 18px;
   background: var(--bg);
-  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -1300,7 +1256,6 @@ h3 {
 
 .faq-item {
   background: var(--surface);
-  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   padding-inline: 18px;
   box-shadow: var(--shadow);
@@ -1439,13 +1394,11 @@ h3 {
 .gmail-action {
   color: var(--dark-bg);
   background: var(--dark-accent);
-  border: 1px solid transparent;
 }
 
 .site-footer :focus-visible { outline-color: var(--dark-accent); }
 
 .copy-btn {
-  border: 1px solid var(--dark-hairline-strong);
   background: var(--dark-surface);
   color: var(--dark-text);
   font-weight: 500;
@@ -1540,7 +1493,6 @@ h3 {
   .gmail-action:hover { background: var(--dark-text); }
   .copy-btn:hover {
     background: var(--dark-raised);
-    border-color: var(--dark-accent);
   }
 }
 
@@ -1602,12 +1554,11 @@ h3 {
 .filter-btn, .filter-tabs .tab-sweep > span {
   height: 40px;
   padding: 0 12px;
-  border: 1px solid transparent;
   border-radius: var(--radius);
   font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+  transition: color 180ms var(--ease), background-color 180ms var(--ease);
 }
 
 .filter-btn span, .filter-tabs .tab-sweep > span > span {
@@ -1642,7 +1593,7 @@ h3 {
   width: 100%;
   height: 44px;
   padding: 0 12px 0 36px;
-  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--control-shadow);
   border-radius: var(--radius);
   background: var(--surface);
   font-size: 14px;
@@ -1666,25 +1617,26 @@ h3 {
   padding-bottom: 96px;
 }
 
-.showcase__media .frame, .case-stage .frame {
-  padding: var(--inset);
+.hw-note, .work-card, .pair-card, .showcase__media .frame, .case-stage .frame {
   border-radius: var(--outer);
   background: var(--glass);
-  border: 1px solid var(--hairline);
   box-shadow: var(--shadow);
 }
-.showcase__media .frame, .case-stage .frame, .faq-item, .cv-row {
-  transition: box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+
+.work-card, .pair-card, .showcase__media .frame, .case-stage .frame {
+  padding: var(--inset);
+}
+
+.work-card, .pair-card, .showcase__media .frame, .case-stage .frame, .faq-item, .cv-row {
+  transition: box-shadow 220ms var(--ease);
 }
 .work-card {
-  background: var(--surface);
-  border-radius: 4px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 .work-card__thumb {
+  border-radius: var(--radius);
   aspect-ratio: 16 / 10;
   background: var(--raised);
   overflow: hidden;
@@ -1713,7 +1665,7 @@ h3 {
 }
 
 .work-card__body {
-  padding: 16px 20px 22px;
+  padding: 16px 11px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1759,7 +1711,7 @@ h3 {
 .empty-state {
   padding: 64px 24px;
   text-align: center;
-  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow);
   border-radius: var(--radius);
   background: var(--surface);
   margin-bottom: 96px;
@@ -1782,7 +1734,6 @@ h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .filter-btn:not(.is-active):hover {
-    border-color: var(--hairline-strong);
     color: var(--text);
   }
 }
@@ -1965,7 +1916,6 @@ h3 {
   border-radius: var(--outer);
   box-shadow: var(--shadow);
   overflow: hidden;
-  border: 1px solid var(--hairline);
   background: var(--surface);
 }
 
@@ -2042,7 +1992,7 @@ h3 {
 .not-found__art {
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow);
   background: var(--surface);
   padding: 12px;
 }
@@ -2192,9 +2142,8 @@ h3 {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.showcase__media .frame, .case-stage .frame, .cv-row, .faq-item):is(:hover, :focus-within) {
+  :is(.work-card, .pair-card, .hw-note, .showcase__media .frame, .case-stage .frame, .cv-row, .faq-item):is(:hover, :focus-within) {
     box-shadow: var(--lift);
-    border-color: var(--hairline-strong);
   }
   .filter-btn:not(.is-active):hover, .link-more:hover {
     background: var(--raised);

@@ -105,7 +105,7 @@ import { cvs } from '../lib/cvs';
   }
 
   #cv-trigger {
-    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
   }
 
   #cv-trigger[aria-expanded='true'] {
@@ -128,7 +128,7 @@ import { cvs } from '../lib/cvs';
     max-height: calc(100dvh - 86px);
     margin: 0;
     padding: 0;
-    border: 1px solid var(--hairline-strong);
+    border: 0;
     border-radius: var(--outer);
     background: var(--glass);
     backdrop-filter: blur(22px) saturate(125%);
@@ -197,7 +197,6 @@ import { cvs } from '../lib/cvs';
       backdrop-filter: blur(20px);
       padding: 5px;
       gap: 0;
-      border: 1px solid var(--dark-hairline-strong);
       border-radius: 99px;
       box-shadow: 0 5px 20px rgb(15 25 31 / 24%);
     }
