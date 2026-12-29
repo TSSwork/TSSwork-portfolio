@@ -1,11 +1,13 @@
 ---
 title: An HTTP server in Rust
 field: Systems
-role: CodeCrafters learning exercise
-ownership: Systems Engineering
+role: Systems programming, CodeCrafters exercise
 year: '2025'
-scale: HTTP/1.1 + Gzip from Raw TCP in Rust
-stack: Rust · TCP · HTTP/1.1
+scope: A local HTTP/1.1 server built on a TCP listener.
+stack:
+  Server: ["Rust"]
+  Transport: ["TCP"]
+  Protocol: ["HTTP/1.1"]
 summary: I wrote a TCP listener in Rust to see what a browser receives. It sends a minimal HTTP/1.1 response and keeps listening after connection errors.
 mockup: terminal
 address: rust-http-server · std::net::TcpListener

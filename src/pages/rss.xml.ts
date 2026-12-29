@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
     const url = new URL(`/work/${id}/`, site);
     const categories = [
       data.field,
-      ...data.stack.split('·').map((s) => s.trim()).filter(Boolean),
+      ...Object.values(data.stack).flat(),
     ]
       .map((cat) => `<category><![CDATA[${cat}]]></category>`)
       .join('');

@@ -1,11 +1,13 @@
 ---
 title: Dengue in Sri Lanka
 field: AI & data
-role: Statistical modelling project · University of Colombo
-ownership: Statistical Modelling & Data Viz
+role: Statistical modelling project, University of Colombo
 year: 2025–2026
-scale: 72 commits · Streamlit + Typst
-stack: Python · Streamlit · Typst
+scope: 72 commits across two statistical studies.
+stack:
+  Analysis: ["Python"]
+  Charts: ["Streamlit"]
+  Reports: ["Typst"]
 summary: I used Streamlit to explore regional dengue reports and compare rainfall with wholesale vegetable prices. Typst generates a report for each study.
 mockup: browser
 address: statistical-storyboards · python + streamlit

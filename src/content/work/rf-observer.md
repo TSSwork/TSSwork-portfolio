@@ -1,11 +1,13 @@
 ---
 title: RF Observer
 field: Electronics
-role: Independent university project
-ownership: Independent Hardware & Systems Build
+role: Independent hardware and software developer
 year: 2025–2026
-scale: Custom PCB · Firmware · Rust + .NET 10 Apps
-stack: Embedded C · KiCad · Rust · C# · Avalonia
+scope: A custom receiver board, embedded firmware and two desktop apps.
+stack:
+  Firmware: ["Embedded C", "ATmega328P"]
+  Board design: ["KiCad"]
+  Desktop apps: ["Rust", "egui", "C#", "Avalonia"]
 summary: I designed a 433 MHz receiver in KiCad and built desktop apps in Rust and C# to plot the pulses as they arrived.
 mockup: hardware
 address: RF Observer · /dev/ttyUSB0 · 433 MHz

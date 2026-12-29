@@ -2,10 +2,12 @@
 title: UNISAGE
 field: AI & data
 role: Programme data and web development
-ownership: Data Pipeline & Full-Stack
 year: '2025'
-scale: Python Scrapy Pipeline · Laravel · React
-stack: Python · Scrapy · Laravel · React
+scope: A course collector and a searchable programme directory.
+stack:
+  Collection: ["Python", "Scrapy"]
+  Backend: ["Laravel"]
+  Frontend: ["React"]
 summary: I used Scrapy to collect university programme details. A Laravel API lets the React directory search those records.
 mockup: mat
 address: unisage · scrapy + laravel directory

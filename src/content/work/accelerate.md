@@ -1,11 +1,13 @@
 ---
 title: Accelerate
 field: Web platforms
-role: Sole full-stack developer · Think Tank Technologies
-ownership: Sole Full-Stack Developer
+role: Sole full-stack developer, Think Tank Technologies
 year: '2025'
-scale: 82 commits · Google OAuth + Live FX
-stack: Laravel · React · Google OAuth
+scope: 82 commits. Live currency conversion for tuition fees.
+stack:
+  Backend: ["Laravel"]
+  Frontend: ["React"]
+  Sign-in: ["Google OAuth"]
 summary: Students can start with a subject or a country. I added live currency conversion so they can compare tuition fees across destinations.
 mockup: browser
 address: accelerate · university programme directory

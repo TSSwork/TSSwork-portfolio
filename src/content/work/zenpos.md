@@ -1,11 +1,12 @@
 ---
 title: ZenPOS Desktop
 field: Desktop & mobile
-role: Primary desktop developer · Think Tank Technologies
-ownership: Primary Desktop Engineer
+role: Primary desktop developer, Think Tank Technologies
 year: '2025'
-scale: 62 commits · Direct ESC/POS Till Printing
-stack: C# · .NET 8 · Avalonia · Laravel
+scope: 62 commits. Direct receipt printing over ESC/POS.
+stack:
+  Desktop: ["C#", ".NET 8", "Avalonia"]
+  Sales API: ["Laravel", "Sanctum"]
 summary: A retailer needed to print receipts directly at the till. I built an Avalonia desktop client that uses the existing Laravel sales API.
 mockup: desktop
 address: ZenPOS.Desktop · C# .NET 8 · Avalonia UI

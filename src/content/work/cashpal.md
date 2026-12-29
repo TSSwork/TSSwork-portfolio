@@ -2,10 +2,11 @@
 title: CashPal
 field: Desktop & mobile
 role: Mobile developer
-ownership: Mobile Developer
 year: '2025'
-scale: React Native (Expo) · Signed Android APK
-stack: React Native · Expo · Kotlin
+scope: A signed Android APK.
+stack:
+  Mobile: ["React Native", "Expo"]
+  Android: ["Kotlin"]
 summary: I built a React Native expense tracker and used Expo to package it for Android. Users can record a payment and review their spending in the same app.
 mockup: mat
 address: cashpal · offline sms expense parser

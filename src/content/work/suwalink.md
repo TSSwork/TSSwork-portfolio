@@ -1,12 +1,15 @@
 ---
 title: SuwaLink
 field: Web platforms
-role: Team lead, architect and developer · University of Colombo
-ownership: Team Lead, Architect & PM
+role: Team lead, architect and developer, University of Colombo
 year: '2025'
-scale: Best Project · 146/227 commits · 120+ tests
-stack: Spring Boot · MySQL · React · Docker
-summary: A professor had to call pharmacies one by one to find a medicine. I led the team that built a way to request prices and reserve a pickup. We won Best Project in our course.
+scope: Best Project in our course. I wrote 146 of 227 commits. The team built over 120 automated tests.
+stack:
+  Backend: ["Java", "Spring Boot"]
+  Database: ["MySQL", "Liquibase"]
+  Frontend: ["React", "TypeScript"]
+  Deployment: ["Docker", "Caddy"]
+summary: A professor had to call pharmacies one by one to find a medicine. We built SuwaLink so patients can send one request to nearby pharmacies, compare prices and reserve a pickup.
 mockup: browser
 address: suwalink.lk · spring boot + react + caddy
 cover: /media/suwa.webp

@@ -154,7 +154,7 @@ const archiveJsonLd = [
             class="work-card"
             href={`/work/${id}/`}
             data-field={data.field}
-            data-search={`${data.title} ${data.field} ${data.role} ${data.stack} ${data.summary} ${data.scale || ''} ${data.ownership || ''}`.toLowerCase()}
+            data-search={`${data.title} ${data.field} ${data.role} ${Object.values(data.stack).flat().join(' ')} ${data.summary} ${data.scope}`.toLowerCase()}
           >
             <div class:list={['work-card__thumb', thumb.contain && 'work-card__thumb--contain']}>
               <img src={thumb.src} alt={thumb.alt} loading="lazy" decoding="async" width="640" height="400" />

@@ -1,11 +1,14 @@
 ---
 title: Location Stocker
 field: Web platforms
-role: Sole full-stack developer · Think Tank Technologies
-ownership: Sole Full-Stack Developer
+role: Sole full-stack developer, Think Tank Technologies
 year: 2024–2025
-scale: 417 commits · 51 migrations · 39 controllers
-stack: Laravel · React · MySQL · Redis
+scope: 417 commits, 51 migrations and 39 controllers.
+stack:
+  Backend: ["Laravel"]
+  Database: ["MySQL"]
+  Frontend: ["React"]
+  Queues: ["Redis"]
 summary: Film scouts can upload 100 photos at once, filter locations by city and send clients a PDF shortlist. I built the React interface and Laravel backend.
 mockup: browser
 address: locationstocker.com · laravel + react + redis

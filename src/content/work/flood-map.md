@@ -1,11 +1,12 @@
 ---
 title: Flood Map
 field: Web platforms
-role: Geospatial prototypes
-ownership: Full-Stack Contributor
+role: Full-stack contributor
 year: '2025'
-scale: Live Geospatial Emergency Map
-stack: Next.js · Prisma · Laravel · React
+scope: Two map prototypes with four levels of urgency.
+stack:
+  First prototype: ["Next.js", "Prisma"]
+  Second prototype: ["Laravel", "React"]
 summary: I prototyped a flood relief map in Next.js and Laravel. The map lets readers filter verified SOS reports by severity and check rescue status.
 mockup: browser
 address: flood-relief · next.js emergency map

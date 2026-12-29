@@ -1,11 +1,12 @@
 ---
 title: Neural networks and language
 field: AI & data
-role: PH 3022 coursework · University of Colombo
-ownership: Honours ML Coursework · UOC
+role: PH 3022 coursework, University of Colombo
 year: 2025–2026
-scale: Python · Jupyter · Neural Nets, NLP & RNNs
-stack: Python · Jupyter · NLP · RNNs
+scope: Supervised learning, language processing and recurrent networks.
+stack:
+  Notebooks: ["Python", "Jupyter"]
+  Course topics: ["NLP", "RNNs"]
 summary: I used Jupyter notebooks to inspect how Python models represent their inputs, including how recurrent networks handle sequences.
 mockup: mat
 address: ml-labs · neural networks & nlp

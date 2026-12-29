@@ -1,11 +1,14 @@
 ---
 title: Mini-spectrometer
 field: Electronics
-role: Instrument design and software · University of Colombo
-ownership: Hardware, CAD & Software Lead
+role: Hardware and software lead, University of Colombo
 year: '2026'
-scale: 50 commits · 11 Printable STLs · SIMP TopOpt
-stack: Python · Arduino · Parametric CAD · AS5600
+scope: 50 commits and 11 printable parts. The baseplate weighs 24.1% less.
+stack:
+  Design: ["Parametric CAD"]
+  Controller: ["Arduino"]
+  Angle sensor: ["AS5600"]
+  Interface: ["Python"]
 summary: I designed 11 parts that fit together without glue and wrote Arduino firmware to read the instrument's angle sensor and photocells.
 mockup: hardware
 address: Mini-Spectrometer · FreeCAD + Arduino + Python

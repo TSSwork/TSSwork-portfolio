@@ -1,11 +1,13 @@
 ---
 title: EventFlow
 field: Systems
-role: Microservices experiment
-ownership: Backend Systems Build
+role: Backend developer
 year: '2025'
-scale: NestJS Monorepo · Apache Kafka · Docker
-stack: NestJS · KafkaJS · Docker
+scope: One gateway and an authentication service connected through Kafka.
+stack:
+  Services: ["NestJS"]
+  Messaging: ["KafkaJS"]
+  Environment: ["Docker"]
 summary: I ran a Kafka broker in Docker to trace messages between a NestJS gateway and an authentication service.
 mockup: mat
 address: eventflow · kafka microservices

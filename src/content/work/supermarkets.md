@@ -2,10 +2,13 @@
 title: Sri Lankan supermarket prices
 field: AI & data
 role: Independent developer
-ownership: Independent Full-Stack & Systems
 year: '2026'
-scale: Go · Typesense · PostgreSQL · Podman
-stack: Go · Playwright · Podman
+scope: Four containers for collection, storage, search and web access.
+stack:
+  Collection: ["Playwright"]
+  Backend: ["Go", "PostgreSQL"]
+  Search: ["Typesense"]
+  Deployment: ["Podman", "Caddy"]
 summary: I used Playwright to collect prices from Sri Lankan supermarkets. My Go service converts pack sizes so shoppers can compare prices per kilogram or litre.
 mockup: browser
 address: mila.lk · go + typesense + podman

@@ -1,11 +1,12 @@
 ---
 title: Measuring a filter
 field: Electronics
-role: University lab work · PH 3039
-ownership: Physics Instrumentation Lab
+role: University lab work, PH 3039
 year: '2026'
-scale: Keysight SCPI · Chebyshev Bode & FFT
-stack: Python · SCPI · Keysight instruments
+scope: A pulse test and a sweep from 100 Hz to 100 kHz.
+stack:
+  Automation: ["Python", "SCPI"]
+  Equipment: ["Keysight instruments"]
 summary: I used Python to measure how a Chebyshev filter responds to a pulse and to a frequency sweep from 100 Hz to 100 kHz.
 mockup: hardware
 address: ph3039 · chebyshev bode & daq sweep

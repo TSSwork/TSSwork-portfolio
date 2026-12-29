@@ -1,11 +1,14 @@
 ---
 title: Greenhouse
 field: Web platforms
-role: Primary engineer · Think Tank Technologies
-ownership: Primary Engineer · Acting Tech Lead
+role: Primary engineer and acting tech lead, Think Tank Technologies
 year: 2024–2025
-scale: 600+ commits · 190+ migrations · 91 Pest tests
-stack: Laravel · React · TypeScript · MySQL · Redis
+scope: Over 600 commits, 190 database migrations and 91 Pest tests.
+stack:
+  Backend: ["Laravel"]
+  Database: ["MySQL"]
+  Frontend: ["React", "TypeScript"]
+  Queues: ["Redis"]
 summary: I went to train the greenhouse crew a month after we started. Their questions changed the next five months of work, including how we recorded harvest corrections.
 mockup: browser
 address: greenhouse-saas · laravel + react + redis

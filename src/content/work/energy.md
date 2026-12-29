@@ -1,14 +1,16 @@
 ---
 title: Home Energy Tracker
 field: Systems
-role: Backend architecture experiment
-ownership: Full-Stack Developer
+role: Backend developer
 year: '2025'
-scale: ASP.NET Core · EF Core · React
-stack: Java · Spring Boot · SQL · Docker Compose
-summary: I split household devices and user accounts into separate Spring Boot services to study how they share ownership data.
+scope: Separate user and device services.
+stack:
+  Services: ["Java", "Spring Boot"]
+  Database: ["MySQL"]
+  Environment: ["Docker Compose"]
+summary: I used Spring Boot to explore how an energy tracker links household devices to the accounts that own them.
 mockup: mat
-address: home-energy-tracker · asp.net core
+address: home-energy-tracker · Spring Boot
 cover: /prints/schematic-energy.svg
 flow:
 - User service

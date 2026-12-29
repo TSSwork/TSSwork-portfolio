@@ -7,11 +7,10 @@ const work = defineCollection({
     title: z.string(),
     field: z.string(),
     role: z.string(),
-    stack: z.string(),
+    stack: z.record(z.string(), z.array(z.string()).min(1)),
     summary: z.string(),
     year: z.string().optional(),
-    scale: z.string().optional(),
-    ownership: z.string().optional(),
+    scope: z.string(),
     mockup: z
       .enum(['browser', 'desktop', 'terminal', 'hardware', 'mat'])
       .default('browser'),

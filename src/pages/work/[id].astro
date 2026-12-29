@@ -29,8 +29,7 @@ const {
   stack,
   field,
   year,
-  scale,
-  ownership,
+  scope,
   mockup,
   cover,
   video,
@@ -66,10 +65,7 @@ if (slides.length === 0 && cover) {
 }
 
 const darkFrame = mockup === 'hardware' || mockup === 'terminal' || project.id === 'location-stocker';
-const stackTags = stack
-  .split('·')
-  .map((item) => item.trim())
-  .filter(Boolean);
+const stackTags = Object.values(stack).flat();
 const canonicalUrl = `${SITE_URL}/work/${project.id}/`;
 const rasterCover =
   cover && !cover.endsWith('.svg')
@@ -160,24 +156,21 @@ const articleJsonLd: Record<string, unknown>[] = [
           <dd>{role}</dd>
         </div>
         <div class="spec-cell">
-          <dt>Ownership</dt>
-          <dd>{ownership || field}</dd>
+          <dt>Scope</dt>
+          <dd>{scope}</dd>
         </div>
-        <div class="spec-cell">
-          <dt>Scale</dt>
-          <dd>{scale || (year ? `Built ${year}` : 'Documented build')}</dd>
-        </div>
-        <div class="spec-cell">
-          <dt>Stack</dt>
-          <dd class="tag-links">
-            {stackTags.map((tag, idx) => (
-              <>
-                {idx > 0 && <span aria-hidden="true"> · </span>}
-                <a href={`/archive/?q=${encodeURIComponent(tag)}`}>{tag}</a>
-              </>
-            ))}
-          </dd>
-        </div>
+      </dl>
+      <dl class="tech-groups" aria-label="Technology by purpose">
+        {Object.entries(stack).map(([purpose, tools]) => (
+          <div class="spec-cell">
+            <dt>{purpose}</dt>
+            <dd class="tag-links">
+              {tools.map((tool, index) => (
+                <><a href={`/archive/?q=${encodeURIComponent(tool)}`}>{tool}</a>{index < tools.length - 1 && ', '}</>
+              ))}
+            </dd>
+          </div>
+        ))}
       </dl>
 
       {repo && (

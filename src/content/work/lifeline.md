@@ -1,11 +1,13 @@
 ---
 title: Lifeline
 field: Web platforms
-role: Disaster response prototype
-ownership: Full-Stack Developer
+role: Full-stack developer
 year: '2025'
-scale: Multilingual Emergency SOS (EN/SI/TA)
-stack: Next.js · TypeScript · SQL · TanStack Query
+scope: Incident reports in English, Sinhala and Tamil.
+stack:
+  Frontend: ["Next.js", "TypeScript"]
+  Storage: ["SQL"]
+  Data fetching: ["TanStack Query"]
 summary: My Next.js prototype shows which incident reports in a live community feed still need verification.
 mockup: browser
 address: lifeline · emergency sos intake

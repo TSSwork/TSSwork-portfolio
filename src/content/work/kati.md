@@ -1,11 +1,14 @@
 ---
 title: KATI PeraBots
 field: Robotics
-role: Firmware contributor · University of Colombo team
-ownership: Firmware & Mechanical CAD Contributor
+role: Firmware and CAD contributor, University of Colombo team
 year: '2026'
-scale: STM32H743 + ESP32-CAM · FEA TopOpt Chassis
-stack: STM32H743 · Embedded C/C++
+scope: I made 15 commits. The team checked the chassis under a 3g load.
+stack:
+  Controller: ["STM32H743"]
+  Firmware: ["Embedded C/C++"]
+  Vision: ["ESP32-CAM"]
+  Analysis: ["FEA"]
 summary: I contributed to the C and C++ firmware for our maze robot. An STM32H743 controls the motors while an ESP32-CAM handles vision.
 mockup: hardware
 address: KATI · Design 4 'Pocket' · Team Data_LABS

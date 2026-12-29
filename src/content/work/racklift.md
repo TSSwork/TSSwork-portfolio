@@ -1,11 +1,14 @@
 ---
 title: RackLift 5
 field: Robotics
-role: Team member · University of Colombo
-ownership: Robotics & CAD Team Collaborator
+role: CAD and fabrication team member, University of Colombo
 year: '2026'
-scale: 15 CAD Stages · 89 STL Parts · SLIoT
-stack: Parametric CAD · PETG · OrcaSlicer
+scope: 15 CAD revisions and 89 printable parts for SLIoT.
+stack:
+  Design: ["Parametric CAD"]
+  Print setup: ["OrcaSlicer"]
+  Material: ["PETG"]
+  Viewer: ["WebGL"]
 summary: We checked a shelf-climbing robot's 240 mm fork reach in CAD. I helped design the assembly and prepared PETG parts for printing.
 mockup: hardware
 address: RackLift 5 · Stage 15 WebGL CAD Timeline

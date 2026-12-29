@@ -1,11 +1,13 @@
 ---
 title: TinyML keyword spotting
 field: AI & data
-role: Embedded machine learning lab · University of Colombo
-ownership: Embedded ML Lab · Univ. of Colombo
+role: Embedded machine learning lab, University of Colombo
 year: '2026'
-scale: Edge Impulse · Quantized Audio NN · XIAO
-stack: Edge Impulse · C++ · Python · Seeed XIAO
+scope: Two spoken commands on a microcontroller.
+stack:
+  Training: ["Edge Impulse", "Python"]
+  Firmware: ["C++"]
+  Board: ["Seeed XIAO"]
 summary: I trained a network in Edge Impulse to recognise "on" and "off", then reduced its size so it could run on a Seeed Studio XIAO.
 mockup: mat
 address: tinyml · seeed studio xiao

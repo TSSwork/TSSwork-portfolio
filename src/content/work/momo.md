@@ -1,11 +1,13 @@
 ---
 title: MoMo Marketplace
 field: Web platforms
-role: Sole full-stack developer · Think Tank Technologies
-ownership: Sole Full-Stack Developer
+role: Sole full-stack developer, Think Tank Technologies
 year: 2024–2025
-scale: 126 commits · 25 migrations · 30 controllers
-stack: Laravel · React · TypeScript · MySQL
+scope: 126 commits, 25 migrations and 30 controllers.
+stack:
+  Backend: ["Laravel"]
+  Database: ["MySQL"]
+  Frontend: ["React", "TypeScript"]
 summary: I connected a React storefront to Laravel so shoppers can filter by price and save products. Branch staff manage listings and attendance separately.
 mockup: browser
 address: momo.lk · multi-store marketplace

@@ -1,11 +1,14 @@
 ---
 title: Casette AI
 field: AI & data
-role: Primary engineer · Think Tank Technologies
-ownership: AI Architect & Full-Stack Lead
+role: AI architect and full-stack lead, Think Tank Technologies
 year: 2025–2026
-scale: 274 commits · 85 automated tests
-stack: Laravel · PostgreSQL · pgvector · Ollama
+scope: 274 commits and 85 automated tests.
+stack:
+  Backend: ["Laravel", "Reverb"]
+  Interface: ["React", "TypeScript"]
+  Retrieval: ["PostgreSQL", "pgvector"]
+  Embeddings: ["Ollama"]
 summary: I used pgvector to select passages for a support assistant that answers in English, Sinhala and Tamil. Local embeddings kept costs down on a shared server.
 mockup: browser
 address: chatbot.momo.lk · trilingual rag + mcp

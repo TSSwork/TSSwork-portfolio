@@ -2,10 +2,11 @@
 title: Lake Life Kantha
 field: Web platforms
 role: Hospitality website developer
-ownership: Full-Stack Developer
 year: '2025'
-scale: Next.js · Hospitality & Booking
-stack: Next.js · TypeScript · Tailwind CSS
+scope: Property pages and a dedicated photo gallery.
+stack:
+  Frontend: ["Next.js", "TypeScript"]
+  Styling: ["Tailwind CSS"]
 summary: I gave the lakeside hotel's photo collection its own page in Next.js so visitors can explore the rooms and river deck without loading every photo on arrival.
 mockup: mat
 address: lake-life-kantha · ambalangoda

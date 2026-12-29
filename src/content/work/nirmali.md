@@ -1,11 +1,13 @@
 ---
 title: Nirmali Invoicy
 field: Web platforms
-role: Sole full-stack developer · Think Tank Technologies
-ownership: Sole Full-Stack Developer
+role: Sole full-stack developer, Think Tank Technologies
 year: 2024–2025
-scale: 80 commits · Archived-Record PDF Engine
-stack: Laravel · React · PM2
+scope: 80 commits. PDF invoices remain available for archived records.
+stack:
+  Backend: ["Laravel"]
+  Frontend: ["React"]
+  Process manager: ["PM2"]
 summary: I changed the Laravel invoice generator so staff can reprint a bill after they archive the customer's record.
 mockup: browser
 address: nirmali-invoicy · billing & pdf engine
