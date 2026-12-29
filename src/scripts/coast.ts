@@ -50,25 +50,43 @@ export function animateCoast(hero: HTMLElement) {
       }, (i * 7 % 12) * .085);
   });
 
+  // Touch browsers send pointerleave immediately after a quick tap. Give the
+  // pose time to register and keep the blink independent of the opening breeze.
+  const settleTouch = gsap.delayedCall(.48, settle).pause();
   function move(event: PointerEvent) {
+    const touch = event.pointerType === 'touch';
+    if (touch && (event.type !== 'pointerdown' || (event.target as Element).closest('a,button'))) return;
     const rect = hero.getBoundingClientRect();
     const dx = (event.clientX - rect.left) * 2 / rect.width - 1;
     const dy = (event.clientY - rect.top) * 2 / rect.height - 1;
     follows.forEach(follow => follow(dx, dy));
-    if (!wind.isActive() && (dx > -.12 || event.pointerType === 'touch')) {
-      wind.restart();
-      blink.restart();
+    if (touch) settleTouch.restart(true);
+    if (dx > -.12 || touch) {
+      if (touch || !wind.isActive()) blink.restart();
+      if (!wind.isActive()) wind.restart();
     }
   }
 
   function settle() { follows.forEach(follow => follow(0, 0)); }
-  if (matchMedia('(pointer: coarse)').matches && !location.hash) wind.play();
+  function leave(event: PointerEvent) {
+    if (event.pointerType !== 'touch') settle();
+  }
+  // On short phones the illustration can start below the fold.
+  const opening = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < .35) return;
+    opening.disconnect();
+    if (!wind.isActive()) wind.play(0);
+  }, { threshold: .35 });
+  if (matchMedia('(pointer: coarse)').matches && !location.hash) {
+    opening.observe(hero.querySelector('.scene')!);
+  }
   hero.addEventListener('pointermove', move);
   hero.addEventListener('pointerdown', move);
-  hero.addEventListener('pointerleave', settle);
+  hero.addEventListener('pointerleave', leave);
   return () => {
     hero.removeEventListener('pointermove', move);
     hero.removeEventListener('pointerdown', move);
-    hero.removeEventListener('pointerleave', settle);
+    hero.removeEventListener('pointerleave', leave);
+    opening.disconnect();
   };
 }

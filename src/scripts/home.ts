@@ -7,9 +7,17 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MorphSVGPlugin, SplitText);
 
+// Mobile browser chrome changes the viewport height throughout a swipe.
+ScrollTrigger.config({ ignoreMobileResize: true });
+document.fonts.ready.then(() => ScrollTrigger.refresh(true));
+
 const motion = '(prefers-reduced-motion: no-preference)';
 const media = gsap.matchMedia();
 const hero = document.querySelector<HTMLElement>('.hero')!;
+const headings = '.section-head h2, .journey h2, .faq-head h2, .disciplines h2, .showcase__title-link, .cv-col h3, .archive-strip h3';
+const captions = '.showcase__body, .pair-card > div:last-child, .timeline__item';
+const rows = '.ledger__row, .hw-note, .cv-row, .faq-item, .archive-strip';
+const captionParts = ':scope > :is(p, .link-more, .pair-card__meta), :scope > h3:not(:has(a))';
 let firstVisit = matchMedia(motion).matches && !location.hash;
 
 function sunrise() {
@@ -57,6 +65,59 @@ media.add(motion, () => {
     .from('.transmission path', { opacity: 0, scale: .55, transformOrigin: 'center', stagger: .08, duration: .25 }, .12)
     .from('.waveform', { drawSVG: '0%', duration: .72 }, .24);
 
+  // Stop the trace at each date as the reader passes it.
+  gsap.from('#timeline-ink-path', {
+    drawSVG: '0%', ease: 'none',
+    scrollTrigger: { trigger: '.timeline', start: 'top 67%', end: 'bottom 67%', scrub: true },
+  });
+  document.querySelectorAll('.timeline__item').forEach((item) => {
+    gsap.to(item.querySelector('.timeline__dot'), {
+      backgroundColor: '#b33a26', scale: 1.3, duration: .22,
+      scrollTrigger: { trigger: item, start: 'top 67%', toggleActions: 'play none none reverse' },
+    });
+  });
+
+  const stopAnswers = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-item'), animateAnswer);
+  return () => {
+    stopCoast();
+    stopAnswers.forEach(stop => stop());
+  };
+});
+
+// Observe the actual on-screen geometry on small layouts. Play once per
+// entrance, without rewinding text on inertial scroll or hiding it before JS.
+media.add(motion + ' and (max-width: 980px)', (context) => {
+  const reveal = context.add('reveal', (element: Element) => {
+    if (element.matches(headings)) {
+      const split = SplitText.create(element, { type: 'words', mask: 'words', tag: 'span' });
+      gsap.from(split.words, {
+        yPercent: 106, duration: .55, stagger: .065, ease: 'power3.out',
+        onComplete: () => split.revert(),
+      });
+    } else if (element.matches(captions)) {
+      gsap.from(element.querySelectorAll(captionParts), {
+        opacity: .15, y: 14, duration: .45, stagger: .055, ease: 'power2.out', clearProps: 'transform,opacity',
+      });
+    } else {
+      const print = element.matches('.frame');
+      gsap.from(element, {
+        y: print ? 34 : 16, scale: print ? .96 : 1, opacity: print ? .5 : .25,
+        duration: print ? .65 : .42, ease: 'power3.out', clearProps: 'transform,opacity',
+      });
+    }
+  });
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (!entry.target.matches(':focus-within')) reveal(entry.target);
+    }
+  });
+  document.querySelectorAll([headings, captions, rows, '.frame'].join(',')).forEach(el => observer.observe(el));
+  return () => observer.disconnect();
+});
+
+media.add(motion + ' and (min-width: 981px)', () => {
   document.querySelectorAll<HTMLElement>('.showcase__media .frame').forEach(revealPrint);
 
   // Open each pair from the spine, then let the reader scroll past the captions.
@@ -71,21 +132,7 @@ media.add(motion, () => {
     });
   });
 
-  // Stop the trace at each date as the reader passes it.
-  gsap.from('#timeline-ink-path', {
-    drawSVG: '0%', ease: 'none',
-    scrollTrigger: { trigger: '.timeline', start: 'top 67%', end: 'bottom 67%', scrub: true },
-  });
-  document.querySelectorAll('.timeline__item').forEach((item) => {
-    gsap.to(item.querySelector('.timeline__dot'), {
-      backgroundColor: '#b33a26', scale: 1.3, duration: .22,
-      scrollTrigger: { trigger: item, start: 'top 67%', toggleActions: 'play none none reverse' },
-    });
-  });
-
-  document.querySelectorAll<HTMLElement>(
-    '.section-head h2, .journey h2, .faq-head h2, .disciplines h2, .showcase__title-link, .cv-col h3, .archive-strip h3'
-  ).forEach((heading) => {
+  document.querySelectorAll<HTMLElement>(headings).forEach((heading) => {
     const split = SplitText.create(heading, { type: 'words,chars', tag: 'span', mask: 'words' });
     gsap.from(split.chars, {
       yPercent: 112, rotation: 6, duration: .62, ease: 'power3.out',
@@ -94,8 +141,8 @@ media.add(motion, () => {
     });
   });
 
-  document.querySelectorAll<HTMLElement>('.showcase__body, .pair-card > div:last-child, .timeline__item').forEach((body) => {
-    const copy = body.querySelectorAll(':scope > :is(p, .link-more, .pair-card__meta), :scope > h3:not(:has(a))');
+  document.querySelectorAll<HTMLElement>(captions).forEach((body) => {
+    const copy = body.querySelectorAll(captionParts);
     if (!copy.length) return;
     gsap.from(copy, {
       y: 22, opacity: 0, duration: .55, stagger: .09, ease: 'power2.out',
@@ -104,7 +151,7 @@ media.add(motion, () => {
   });
 
   // Separate triggers keep the order natural when the grids become a single column.
-  document.querySelectorAll<HTMLElement>('.ledger__row, .hw-note, .cv-row, .faq-item, .archive-strip').forEach((row) => {
+  document.querySelectorAll<HTMLElement>(rows).forEach((row) => {
     gsap.from(row, {
       x: row.matches('.ledger__row') ? -32 : 0,
       y: row.matches('.ledger__row') ? 0 : 28,
@@ -113,11 +160,6 @@ media.add(motion, () => {
       scrollTrigger: { trigger: row, start: 'clamp(top 92%)', toggleActions: 'play none none reset' },
     });
   });
-  const stopAnswers = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-item'), animateAnswer);
-  return () => {
-    stopCoast();
-    stopAnswers.forEach(stop => stop());
-  };
 });
 
 function revealPrint(frame: HTMLElement) {
