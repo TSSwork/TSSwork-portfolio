@@ -8,9 +8,11 @@ gsap.ticker.lagSmoothing(0);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const preference = matchMedia('(prefers-reduced-motion: no-preference)');
-const supportsMpaViewTransition = 'onpagereveal' in window;
 
 let refreshTimer: number | undefined;
+let activeCleanup: (() => void) | undefined;
+let globalsBound = false;
+
 export function scheduleRefresh() {
   window.clearTimeout(refreshTimer);
   refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
@@ -58,7 +60,7 @@ function initTabs(list: HTMLElement) {
           { pseudoElement: '::after', duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
         );
       } catch {
-        // Browsers without pseudoElement WAAPI support fall back cleanly to instant active underline.
+        // Browsers without pseudoElement WAAPI support fall back cleanly.
       }
       const parts = panel.matches('.track-panel') ? Array.from(panel.children) : [panel];
       gsap.fromTo(
@@ -118,9 +120,13 @@ function initVideo(video: HTMLVideoElement) {
     manuallyPaused = false;
   });
   preference.addEventListener('change', sync);
+  return () => {
+    observer.disconnect();
+    preference.removeEventListener('change', sync);
+  };
 }
 
-// Cross-browser scroll progress & batched reveals (replaces Chrome-only scroll()/view() timelines).
+// Cross-browser scroll progress & below-the-fold batched reveals (Chrome + Firefox + Safari).
 function initScrollChoreography() {
   const bar = document.querySelector<HTMLElement>('.scroll-progress');
   if (bar) {
@@ -140,8 +146,6 @@ function initScrollChoreography() {
     );
   }
 
-  // Batched reveals ONLY for elements below the initial viewport fold so above-the-fold
-  // content never flashes invisible on load in Firefox or Chrome.
   const foldCutoff = window.innerHeight * 0.95;
   const batchGroups = [
     { selector: '.case-story h2, .case-gallery figure, .case-highlights li', y: 18, stagger: 0.05 },
@@ -171,7 +175,6 @@ function initScrollChoreography() {
     });
   });
 
-  // Archive cards use GSAP Flip when filtering, so only reveal cards that begin below the fold.
   const cards = gsap.utils
     .toArray<HTMLElement>('.work-card')
     .filter((el) => !el.hidden && el.getBoundingClientRect().top > foldCutoff);
@@ -196,83 +199,26 @@ function initScrollChoreography() {
   }
 }
 
-// Smooth GPU-composited page transitions for browsers without MPA View Transitions (e.g. Firefox).
-function initFallbackPageTransitions() {
-  if (supportsMpaViewTransition) return () => {};
-  const main = document.querySelector<HTMLElement>('main');
-  if (!main) return () => {};
-
-  if (!location.hash) {
-    gsap.fromTo(
-      main,
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity' },
-    );
-  }
-
-  let leaving = false;
-  function onLinkClick(event: MouseEvent) {
-    if (
-      leaving ||
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.metaKey ||
-      event.altKey ||
-      !(event.target instanceof Element)
-    ) {
-      return;
-    }
-    const link = event.target.closest<HTMLAnchorElement>('a[href]');
-    if (
-      !link ||
-      link.target ||
-      link.hasAttribute('download') ||
-      link.origin !== location.origin ||
-      link.pathname.endsWith('.pdf') ||
-      link.pathname.endsWith('.xml') ||
-      (link.pathname === location.pathname && link.search === location.search)
-    ) {
-      return;
-    }
-    event.preventDefault();
-    leaving = true;
-    const dest = link.href;
-    gsap.to(main, {
-      opacity: 0,
-      y: -6,
-      duration: 0.16,
-      ease: 'power2.in',
-      onComplete: () => {
-        window.location.href = dest;
-      },
-    });
-  }
-
-  function onPageShow() {
-    leaving = false;
-    gsap.killTweensOf(main);
-    gsap.set(main, { clearProps: 'opacity,transform' });
-  }
-
-  document.addEventListener('click', onLinkClick);
-  window.addEventListener('pageshow', onPageShow);
-  return () => {
-    document.removeEventListener('click', onLinkClick);
-    window.removeEventListener('pageshow', onPageShow);
-  };
+export function teardownSiteMotion() {
+  activeCleanup?.();
+  activeCleanup = undefined;
+  ScrollTrigger.getAll().forEach((st) => st.kill());
 }
 
 export function initSiteMotion() {
+  teardownSiteMotion();
+
   document.querySelectorAll<HTMLElement>('[role=tablist]').forEach(initTabs);
-  document.querySelectorAll<HTMLVideoElement>('.frame video').forEach(initVideo);
+  const stopVideos = Array.from(document.querySelectorAll<HTMLVideoElement>('.frame video'), initVideo);
 
-  document.fonts.ready.then(() => scheduleRefresh());
-  window.addEventListener('load', scheduleRefresh, { once: true });
-  window.addEventListener('layoutchange', scheduleRefresh);
+  if (!globalsBound) {
+    globalsBound = true;
+    document.fonts.ready.then(() => scheduleRefresh());
+    window.addEventListener('layoutchange', scheduleRefresh);
+  }
 
-  gsap.matchMedia().add(preference.media, () => {
+  const mm = gsap.matchMedia();
+  mm.add(preference.media, () => {
     const lenis = new Lenis({
       lerp: 0.1,
       wheelMultiplier: 0.95,
@@ -283,7 +229,6 @@ export function initSiteMotion() {
     gsap.ticker.add(tick);
 
     initScrollChoreography();
-    const stopTransitions = initFallbackPageTransitions();
 
     function navigate(event: MouseEvent) {
       if (
@@ -322,10 +267,16 @@ export function initSiteMotion() {
     }
     document.addEventListener('click', navigate);
     return () => {
-      stopTransitions();
       document.removeEventListener('click', navigate);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
   });
+
+  scheduleRefresh();
+
+  activeCleanup = () => {
+    stopVideos.forEach((stop) => stop());
+    mm.revert();
+  };
 }

@@ -88,6 +88,7 @@ const glyphs = {
   });
   window.addEventListener('blur', hide);
   window.addEventListener('pagehide', hide);
+  document.addEventListener('astro:after-swap', hide);
   enabled.addEventListener('change', hide);
 </script>
 

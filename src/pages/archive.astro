@@ -188,107 +188,128 @@ const archiveJsonLd = [
     import { Flip } from 'gsap/Flip';
     gsap.registerPlugin(Flip);
 
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-    const search = document.querySelector<HTMLInputElement>('#archive-search')!;
-    const cards = document.querySelectorAll<HTMLElement>('.work-card');
-    const status = document.querySelector<HTMLElement>('#archive-status')!;
-    const empty = document.querySelector<HTMLElement>('#archive-empty')!;
-    const grid = document.querySelector<HTMLElement>('#archive-grid')!;
-    const resetBtn = document.querySelector<HTMLButtonElement>('#archive-reset')!;
+    function initArchive() {
+      const grid = document.querySelector<HTMLElement>('#archive-grid');
+      if (!grid || grid.dataset.bound) return;
+      grid.dataset.bound = '1';
 
-    const params = new URLSearchParams(location.search);
-    let activeField = params.get('field') || '';
-    search.value = params.get('q') || '';
+      const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+      const search = document.querySelector<HTMLInputElement>('#archive-search')!;
+      const cards = document.querySelectorAll<HTMLElement>('.work-card');
+      const status = document.querySelector<HTMLElement>('#archive-status')!;
+      const empty = document.querySelector<HTMLElement>('#archive-empty')!;
+      const resetBtn = document.querySelector<HTMLButtonElement>('#archive-reset')!;
 
-    function syncButtons() {
-      const index = Array.from(buttons).findIndex(btn => btn.dataset.field === activeField);
-      document.querySelector<SVGElement>('.sail')?.style.setProperty('--position', `${155 + index * 47}px`);
-      buttons.forEach((btn) => {
-        const active = (btn.dataset.field || '') === activeField;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-    }
+      const params = new URLSearchParams(location.search);
+      let activeField = params.get('field') || '';
+      search.value = params.get('q') || '';
 
-    function applyFilters() {
-      const term = search.value.trim().toLowerCase();
-      let visible = 0;
-
-      cards.forEach((card) => {
-        const matchField = !activeField || card.dataset.field === activeField;
-        const matchTerm = !term || (card.dataset.search || '').includes(term);
-        const show = matchField && matchTerm;
-        card.hidden = !show;
-        if (show) visible++;
-      });
-
-      grid.hidden = visible === 0;
-      empty.hidden = visible > 0;
-      status.textContent = visible
-        ? `Showing ${visible} of ${cards.length} ${visible === 1 ? 'project' : 'projects'}${activeField ? ` in ${activeField}` : ''}`
-        : `No matches for "${search.value.trim() || activeField}"`;
-
-      const next = new URLSearchParams();
-      if (activeField) next.set('field', activeField);
-      if (term) next.set('q', search.value.trim());
-      history.replaceState(null, '', location.pathname + (next.size ? `?${next}` : ''));
-      window.dispatchEvent(new Event('layoutchange'));
-    }
-
-    // Animate only the results the reader can see. Typing stays immediate.
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    let rearrange: gsap.core.Timeline | undefined;
-    const finish = () => rearrange?.progress(1);
-    motion.addEventListener('change', finish);
-
-    function changeField(field: string) {
-      finish();
-      activeField = field;
-      syncButtons();
-      const visibleCards = () => Array.from(cards).filter(card => {
-        if (card.hidden) return false;
-        const box = card.getBoundingClientRect();
-        return box.top < innerHeight && box.bottom > 0;
-      });
-      const before = motion.matches && visibleCards();
-      const state = before && Flip.getState(before);
-      applyFilters();
-      if (!state || !before) return;
-      const after = visibleCards();
-      const retained = after.filter(card => before.includes(card));
-      if (retained.length) {
-        rearrange = Flip.from(state, {
-          targets: retained, duration: .42, ease: 'power3.out', scale: true, prune: true,
+      function syncButtons() {
+        const index = Array.from(buttons).findIndex((btn) => btn.dataset.field === activeField);
+        document
+          .querySelector<SVGElement>('.sail')
+          ?.style.setProperty('--position', `${155 + index * 47}px`);
+        buttons.forEach((btn) => {
+          const active = (btn.dataset.field || '') === activeField;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-      } else {
-        rearrange = gsap.timeline();
       }
-      const entering = after.filter(card => !before.includes(card));
-      if (entering.length) {
-        rearrange.from(entering, {
-          opacity: 0, y: 18, duration: .32, stagger: .032, ease: 'power2.out',
-          clearProps: 'opacity,transform',
-        }, 0);
+
+      function applyFilters() {
+        const term = search.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchField = !activeField || card.dataset.field === activeField;
+          const matchTerm = !term || (card.dataset.search || '').includes(term);
+          const show = matchField && matchTerm;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+
+        grid!.hidden = visible === 0;
+        empty.hidden = visible > 0;
+        status.textContent = visible
+          ? `Showing ${visible} of ${cards.length} ${visible === 1 ? 'project' : 'projects'}${activeField ? ` in ${activeField}` : ''}`
+          : `No matches for "${search.value.trim() || activeField}"`;
+
+        const next = new URLSearchParams();
+        if (activeField) next.set('field', activeField);
+        if (term) next.set('q', search.value.trim());
+        history.replaceState(null, '', location.pathname + (next.size ? `?${next}` : ''));
+        window.dispatchEvent(new Event('layoutchange'));
       }
+
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      let rearrange: gsap.core.Timeline | undefined;
+      const finish = () => rearrange?.progress(1);
+      motion.addEventListener('change', finish);
+
+      function changeField(field: string) {
+        finish();
+        activeField = field;
+        syncButtons();
+        const visibleCards = () =>
+          Array.from(cards).filter((card) => {
+            if (card.hidden) return false;
+            const box = card.getBoundingClientRect();
+            return box.top < innerHeight && box.bottom > 0;
+          });
+        const before = motion.matches && visibleCards();
+        const state = before && Flip.getState(before);
+        applyFilters();
+        if (!state || !before) return;
+        const after = visibleCards();
+        const retained = after.filter((card) => before.includes(card));
+        if (retained.length) {
+          rearrange = Flip.from(state, {
+            targets: retained,
+            duration: 0.42,
+            ease: 'power3.out',
+            scale: true,
+            prune: true,
+          });
+        } else {
+          rearrange = gsap.timeline();
+        }
+        const entering = after.filter((card) => !before.includes(card));
+        if (entering.length) {
+          rearrange.from(
+            entering,
+            {
+              opacity: 0,
+              y: 18,
+              duration: 0.32,
+              stagger: 0.032,
+              ease: 'power2.out',
+              clearProps: 'opacity,transform',
+            },
+            0,
+          );
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          changeField(btn.dataset.field || '');
+        });
+      });
+
+      search.addEventListener('input', () => {
+        finish();
+        applyFilters();
+      });
+      resetBtn.addEventListener('click', () => {
+        search.value = '';
+        changeField('');
+        search.focus();
+      });
+
+      syncButtons();
+      applyFilters();
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        changeField(btn.dataset.field || '');
-      });
-    });
-
-    search.addEventListener('input', () => {
-      finish();
-      applyFilters();
-    });
-    resetBtn.addEventListener('click', () => {
-      search.value = '';
-      changeField('');
-      search.focus();
-    });
-
-    syncButtons();
-    applyFilters();
+    document.addEventListener('astro:page-load', initArchive);
   </script>
 </Site>

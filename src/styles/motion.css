@@ -55,9 +55,10 @@
 }
 
 .editions h3 {
-  font-size: clamp(28px, 2.8vw, 42px);
-  font-weight: 800;
-  letter-spacing: -.03em;
+  font-family: var(--title);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0.005em;
 }
 
 .editions .showcase__copy strong {
@@ -188,18 +189,20 @@
   }
 }
 
-/* Same-origin, cross-document navigation — 100% GPU-composited (no full-screen polygon clip-path repaints). */
+/* Astro ClientRouter View Transitions — 100% GPU-composited across Chrome, Firefox 144+, and Safari. */
 @media (prefers-reduced-motion: no-preference) {
-  .site-header { view-transition-name: masthead; }
   .case-stage .frame__stage { view-transition-name: project; }
 
   ::view-transition-group(project) {
-    animation-duration: 360ms;
+    animation-duration: 380ms;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 1;
+    z-index: 2;
   }
 
-  ::view-transition-group(masthead) { z-index: 2; }
+  ::view-transition-group(masthead) {
+    animation-duration: 240ms;
+    z-index: 3;
+  }
 
   ::view-transition-image-pair(project) {
     isolation: isolate;
@@ -207,17 +210,21 @@
     border-radius: 10px;
   }
 
-  ::view-transition-old(root) { animation: page-leave 240ms cubic-bezier(0.4, 0, 1, 1) both; }
-  ::view-transition-new(root) { animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  ::view-transition-old(root) {
+    animation: page-leave 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 @keyframes page-leave {
   from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 0; transform: translateY(-8px); }
 }
 
 @keyframes page-enter {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 

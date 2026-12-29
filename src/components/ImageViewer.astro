@@ -16,76 +16,89 @@ import Icon from './Icon.astro';
 </dialog>
 
 <script>
-  const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
-  const frame = viewer.querySelector<HTMLElement>('.viewer-image')!;
-  const original = viewer.querySelector('a')!;
-  const caption = viewer.querySelector('p')!;
-  const [previous, next] = viewer.querySelectorAll<HTMLButtonElement>('.viewer-controls button');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  let images: HTMLImageElement[] = [];
-  let current = 0;
 
-  function display(step = 0) {
-    current = (current + step + images.length) % images.length;
-    const source = images[current];
-    const image = new Image();
-    image.alt = source.alt;
-    original.href = image.src = source.currentSrc || source.src;
-    frame.replaceChildren(image);
-    caption.textContent = `${current + 1} / ${images.length}  ·  ${source.alt}`;
-    previous.hidden = next.hidden = images.length < 2;
-    if (step && motion.matches) {
-      image.animate([{ opacity: .2, transform: `translateX(${step * 28}px)` }, { opacity: 1, transform: 'none' }],
-        { duration: 230, easing: 'ease-out' });
+  function initViewer() {
+    const viewer = document.querySelector<HTMLDialogElement>('#viewer');
+    if (!viewer || viewer.dataset.bound) return;
+    viewer.dataset.bound = '1';
+
+    const frame = viewer.querySelector<HTMLElement>('.viewer-image')!;
+    const original = viewer.querySelector('a')!;
+    const caption = viewer.querySelector('p')!;
+    const [previous, next] = viewer.querySelectorAll<HTMLButtonElement>('.viewer-controls button');
+    let images: HTMLImageElement[] = [];
+    let current = 0;
+
+    function display(step = 0) {
+      current = (current + step + images.length) % images.length;
+      const source = images[current];
+      const image = new Image();
+      image.alt = source.alt;
+      original.href = image.src = source.currentSrc || source.src;
+      frame.replaceChildren(image);
+      caption.textContent = `${current + 1} / ${images.length}  ·  ${source.alt}`;
+      previous.hidden = next.hidden = images.length < 2;
+      if (step && motion.matches) {
+        image.animate(
+          [{ opacity: 0.2, transform: `translateX(${step * 28}px)` }, { opacity: 1, transform: 'none' }],
+          { duration: 230, easing: 'ease-out' },
+        );
+      }
     }
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-expand], .case-gallery a').forEach((link) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const group = link.closest('.frame, .case-gallery')!;
+        images = Array.from(group.querySelectorAll('img'));
+        current = images.indexOf(link.querySelector('img')!);
+        display();
+        const box = link.getBoundingClientRect();
+        viewer.showModal();
+        if (motion.matches) {
+          const x = box.left + box.width / 2 - innerWidth / 2;
+          const y = box.top + box.height / 2 - innerHeight / 2;
+          const vw = viewer.clientWidth || innerWidth;
+          const startScale = Math.min(1, Math.max(0.25, box.width / vw));
+          viewer.animate(
+            [
+              { transform: `translate(${x}px, ${y}px) scale(${startScale})`, opacity: 0.4 },
+              { transform: 'none', opacity: 1 },
+            ],
+            { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+          );
+        }
+      });
+    });
+
+    previous.addEventListener('click', () => display(-1));
+    next.addEventListener('click', () => display(1));
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') display(1);
+      if (event.key === 'ArrowLeft') display(-1);
+    });
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer || event.target === frame) viewer.close();
+    });
+    viewer.addEventListener('close', () => frame.replaceChildren());
+
+    let touchStart: Touch | undefined;
+    viewer.addEventListener('touchstart', (event) => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+    });
+    viewer.addEventListener('touchend', (event) => {
+      if (!touchStart || images.length === 1) return;
+      const dx = event.changedTouches[0].clientX - touchStart.clientX;
+      const dy = event.changedTouches[0].clientY - touchStart.clientY;
+      if (Math.abs(dx) > Math.max(55, 2 * Math.abs(dy))) display(dx < 0 ? 1 : -1);
+      touchStart = undefined;
+    });
   }
 
-  document.querySelectorAll<HTMLAnchorElement>('[data-expand], .case-gallery a').forEach((link) => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const group = link.closest('.frame, .case-gallery')!;
-      images = Array.from(group.querySelectorAll('img'));
-      current = images.indexOf(link.querySelector('img')!);
-      display();
-      const box = link.getBoundingClientRect();
-      viewer.showModal();
-      if (motion.matches) {
-        const x = box.left + box.width / 2 - innerWidth / 2;
-        const y = box.top + box.height / 2 - innerHeight / 2;
-        const vw = viewer.clientWidth || innerWidth;
-        const startScale = Math.min(1, Math.max(0.25, box.width / vw));
-        viewer.animate([
-          { transform: `translate(${x}px, ${y}px) scale(${startScale})`, opacity: .4 },
-          { transform: 'none', opacity: 1 },
-        ], { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-      }
-    });
-  });
-
-  previous.addEventListener('click', () => display(-1));
-  next.addEventListener('click', () => display(1));
-  viewer.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight') display(1);
-    if (event.key === 'ArrowLeft') display(-1);
-  });
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer || event.target === frame) viewer.close();
-  });
-  viewer.addEventListener('close', () => frame.replaceChildren());
-
-  let touchStart: Touch | undefined;
-  viewer.addEventListener('touchstart', event => {
-    touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
-  });
-  viewer.addEventListener('touchend', event => {
-    if (!touchStart || images.length === 1) return;
-    const dx = event.changedTouches[0].clientX - touchStart.clientX;
-    const dy = event.changedTouches[0].clientY - touchStart.clientY;
-    if (Math.abs(dx) > Math.max(55, 2 * Math.abs(dy))) display(dx < 0 ? 1 : -1);
-    touchStart = undefined;
-  });
+  document.addEventListener('astro:page-load', initViewer);
 </script>
 
 <style>
