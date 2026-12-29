@@ -21,16 +21,19 @@
 
 .tab-btn, .frame__tab {
   position: relative;
+  isolation: isolate;
 }
 
 .tab-btn.is-active::after, .frame__tab.is-active::after {
   content: '';
   position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--accent);
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--raised);
   transform-origin: left;
 }
+.tab-btn.is-active::after { background: var(--text); box-shadow: var(--control-shadow); }
 
 .showcase__media .frame:focus-within {
   clip-path: none !important;
@@ -101,7 +104,7 @@
     position: absolute;
     z-index: -1;
     inset: -64px -32px 0;
-    background: var(--bg) var(--paper) repeat;
+    background: var(--paper), var(--bg);
     mask-image: linear-gradient(transparent, black 96px);
     pointer-events: none;
   }
@@ -135,7 +138,7 @@ html.perf-low .scene__perch {
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  background: var(--accent);
+  background: var(--signal);
   transform-origin: left;
   transform: scaleX(0);
   will-change: transform;
@@ -191,11 +194,11 @@ html.perf-low .scene__perch {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .brand img, .hero__actions .btn svg, .cv-row svg {
+  .brand-mark, .hero__actions .btn svg, .cv-row svg {
     transition: transform 240ms var(--ease);
   }
 
-  .brand:hover img { transform: rotate(-12deg) scale(1.12); }
+  .brand:hover .brand-mark { transform: rotate(-12deg) scale(1.12); }
   .cv-row:hover svg { transform: translate(2px, -2px); }
   .hero__actions .btn--primary:hover { background: var(--accent); }
   .hero__actions .btn--primary:hover svg { transform: translateY(3px); }
@@ -238,7 +241,7 @@ html.perf-low .scene__perch {
   ::view-transition-image-pair(project) {
     isolation: isolate;
     overflow: clip;
-    border-radius: 10px;
+    border-radius: var(--radius);
   }
 
   ::view-transition-old(root) {
@@ -289,9 +292,10 @@ html.perf-low .scene__perch {
   place-items: center;
   width: 36px;
   height: 36px;
-  color: var(--surface);
-  background: #112f40;
-  border-radius: 4px;
+  color: var(--blue);
+  background: var(--navy);
+  box-shadow: var(--control-shadow);
+  border-radius: var(--radius);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -322,11 +326,11 @@ html.perf-low .scene__perch {
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .hw-note, .cv-row, .ledger__title, .pair-card .frame__stage {
+  .hw-note, .ledger__title {
     transition: translate 240ms var(--ease), color 180ms, border-color 180ms;
   }
-  .hw-note:hover, .pair-card:has(.showcase__title-link:hover) .frame__stage {
+  .hw-note:hover {
     translate: 0 -6px;
   }
-  .ledger__row:hover .ledger__title, .cv-row:hover { translate: 6px; }
+  .ledger__row:hover .ledger__title { translate: 6px; }
 }

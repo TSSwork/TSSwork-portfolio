@@ -205,7 +205,7 @@ function initHome() {
     });
     document.querySelectorAll('.timeline__item').forEach((item) => {
       gsap.to(item.querySelector('.timeline__dot'), {
-        backgroundColor: '#b33a26',
+        backgroundColor: 'var(--signal)',
         scale: 1.3,
         duration: 0.22,
         scrollTrigger: { trigger: item, start: 'top 67%', toggleActions: 'play none none reverse' },

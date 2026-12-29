@@ -112,7 +112,7 @@ import Icon from './Icon.astro';
     padding: 0;
     border: none;
   }
-  dialog::backdrop { background: rgba(13, 22, 28, .96); }
+  dialog::backdrop { background: color-mix(in srgb, var(--dark-bg) 92%, transparent); backdrop-filter: blur(16px); }
   form, .viewer-controls {
     display: flex;
     align-items: center;
@@ -128,11 +128,16 @@ import Icon from './Icon.astro';
     min-width: 44px;
     min-height: 44px;
     gap: 8px;
+    border-radius: var(--radius);
+    background: var(--dark-raised);
+    padding-inline: 12px;
     transition: color 180ms var(--ease);
   }
   dialog :focus-visible { outline-color: var(--dark-accent); }
   a:hover, button:hover { color: var(--dark-accent); }
   .viewer-image :global(img) {
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
     margin-inline: auto;
     max-height: calc(100dvh - 176px);
     object-fit: contain;
