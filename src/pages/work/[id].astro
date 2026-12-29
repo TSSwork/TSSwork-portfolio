@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import MockupFrame from '../../components/MockupFrame.astro';
 import type { Slide } from '../../components/MockupFrame.astro';
 import { getCollection, render } from 'astro:content';
+import { buildBreadcrumb, parseProjectDate, PERSON_ID, SITE_URL } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('work')).sort((a, b) =>
@@ -65,13 +66,51 @@ if (slides.length === 0 && cover) {
 }
 
 const darkFrame = mockup === 'hardware' || mockup === 'terminal' || project.id === 'location-stocker';
-const ogCard =
-  media.length > 0 && ['greenhouse', 'casette', 'rf-observer', 'suwalink'].includes(project.id)
-    ? `/prints/${project.id}.png`
-    : '/share.png';
+const stackTags = stack
+  .split('·')
+  .map((item) => item.trim())
+  .filter(Boolean);
+const publishedDate = parseProjectDate(year);
+const canonicalUrl = `${SITE_URL}/work/${project.id}/`;
+const primaryImage = cover && !cover.endsWith('.svg') ? `${SITE_URL}${cover}` : `${SITE_URL}/share.png`;
+
+const articleJsonLd: Record<string, unknown>[] = [
+  buildBreadcrumb([
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Archive', url: `${SITE_URL}/archive/` },
+    { name: title, url: canonicalUrl },
+  ]),
+  {
+    '@type': 'TechArticle',
+    '@id': `${canonicalUrl}#article`,
+    headline: `${title} — ${field} Case Study`,
+    name: title,
+    description: summary,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    image: primaryImage,
+    datePublished: publishedDate,
+    dateModified: publishedDate,
+    articleSection: field,
+    keywords: [field, ...stackTags],
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    ...(repo ? { isBasedOn: repo } : {}),
+  },
+];
 ---
 
-<Site card={ogCard} title={title} description={summary}>
+<Site
+  card="/share.png"
+  cardAlt={`${title} — ${summary}`}
+  title={title}
+  description={summary}
+  ogType="article"
+  articleSection={field}
+  articleTags={stackTags}
+  publishedTime={publishedDate}
+  jsonLd={articleJsonLd}
+>
   <article class="case-wrap">
     <header class="case-hero">
       <div class="breadcrumb">
@@ -104,7 +143,14 @@ const ogCard =
         </div>
         <div class="spec-cell">
           <dt>Stack</dt>
-          <dd>{stack}</dd>
+          <dd class="tag-links">
+            {stackTags.map((tag, idx) => (
+              <>
+                {idx > 0 && <span aria-hidden="true"> · </span>}
+                <a href={`/archive/?q=${encodeURIComponent(tag)}`}>{tag}</a>
+              </>
+            ))}
+          </dd>
         </div>
       </dl>
 

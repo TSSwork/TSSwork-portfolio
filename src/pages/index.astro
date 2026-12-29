@@ -2,6 +2,39 @@
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import MockupFrame from '../components/MockupFrame.astro';
+import { HOME_FAQS, PERSON_ID, SITE_URL } from '../lib/seo';
+
+const homeJsonLd = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${SITE_URL}/#profile`,
+    url: `${SITE_URL}/`,
+    name: 'Teshan Sachintha — Full-Stack, Forward-Deployed & Applied AI Engineer',
+    mainEntity: { '@id': PERSON_ID },
+  },
+  {
+    '@type': 'ItemList',
+    name: 'Selected engineering projects by Teshan Sachintha',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Casette AI', url: `${SITE_URL}/work/casette/` },
+      { '@type': 'ListItem', position: 2, name: 'Greenhouse', url: `${SITE_URL}/work/greenhouse/` },
+      { '@type': 'ListItem', position: 3, name: 'Mila Supermarket Prices', url: `${SITE_URL}/work/supermarkets/` },
+      { '@type': 'ListItem', position: 4, name: 'ZenPOS Desktop', url: `${SITE_URL}/work/zenpos/` },
+      { '@type': 'ListItem', position: 5, name: 'Location Stocker', url: `${SITE_URL}/work/location-stocker/` },
+      { '@type': 'ListItem', position: 6, name: 'RF Observer', url: `${SITE_URL}/work/rf-observer/` },
+      { '@type': 'ListItem', position: 7, name: 'Modular Mini-Spectrometer', url: `${SITE_URL}/work/spectrometer/` },
+      { '@type': 'ListItem', position: 8, name: 'SuwaLink', url: `${SITE_URL}/work/suwalink/` },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
 
 const soloLedger = [
   {
@@ -127,7 +160,11 @@ const timeline = [
 ];
 ---
 
-<Site title="Full-Stack, Forward-Deployed & Applied AI Engineer">
+<Site
+  title="Full-Stack, Forward-Deployed & Applied AI Engineer"
+  ogType="profile"
+  jsonLd={homeJsonLd}
+>
   <!-- Hero -->
   <section class="hero">
     <div class="wrap hero__inner">
@@ -201,7 +238,14 @@ const timeline = [
               </div>
               <div class="side-cv">
                 <span>Tailored 2-page PDF</span>
-                <a class="link-more" href={track.cvHref} target="_blank" rel="noreferrer">
+                <a
+                  class="link-more"
+                  href={track.cvHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="cv_download"
+                  data-label={track.id}
+                >
                   {track.cvLabel} <Icon name="out" />
                 </a>
               </div>
@@ -726,7 +770,14 @@ const timeline = [
         <p>Three focused 2-page PDFs written around the same real work history.</p>
 
         <div class="cv-list">
-          <a class="cv-row" href="/cv/01-Full-Stack-Engineer.pdf" target="_blank" rel="noreferrer">
+          <a
+            class="cv-row"
+            href="/cv/01-Full-Stack-Engineer.pdf"
+            target="_blank"
+            rel="noreferrer"
+            data-track="cv_download"
+            data-label="full-stack"
+          >
             <div>
               <strong>Full-Stack Software Engineer</strong>
               <span>Backend APIs, React/TS interfaces, solo SaaS ownership, bare-SSH DevOps</span>
@@ -734,7 +785,14 @@ const timeline = [
             <span class="cv-row__pdf">PDF <Icon name="out" /></span>
           </a>
 
-          <a class="cv-row" href="/cv/02-Forward-Deployed-Engineer.pdf" target="_blank" rel="noreferrer">
+          <a
+            class="cv-row"
+            href="/cv/02-Forward-Deployed-Engineer.pdf"
+            target="_blank"
+            rel="noreferrer"
+            data-track="cv_download"
+            data-label="forward-deployed"
+          >
             <div>
               <strong>Forward-Deployed Engineer</strong>
               <span>Onsite training, stakeholder mediation, pre-sales, hardware workarounds</span>
@@ -742,7 +800,14 @@ const timeline = [
             <span class="cv-row__pdf">PDF <Icon name="out" /></span>
           </a>
 
-          <a class="cv-row" href="/cv/03-Applied-AI-Engineer.pdf" target="_blank" rel="noreferrer">
+          <a
+            class="cv-row"
+            href="/cv/03-Applied-AI-Engineer.pdf"
+            target="_blank"
+            rel="noreferrer"
+            data-track="cv_download"
+            data-label="applied-ai"
+          >
             <div>
               <strong>Applied AI Engineer</strong>
               <span>Manual pgvector RAG, free/paid routing, Ollama RAM control, MCP, TinyML</span>
@@ -758,6 +823,24 @@ const timeline = [
           standing.
         </p>
       </aside>
+    </div>
+  </section>
+
+  <!-- Quiet AEO Questions & Answers -->
+  <section class="faq-section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <h2>Common questions</h2>
+        <p>Direct answers on availability, production ownership, AI architecture, and CVs.</p>
+      </div>
+      <div class="faq-list">
+        {HOME_FAQS.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

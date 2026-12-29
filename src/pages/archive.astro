@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
+import { buildBreadcrumb, PERSON_ID, SITE_URL } from '../lib/seo';
 
 const priority = [
   'casette',
@@ -64,11 +65,38 @@ function getThumb(entry: (typeof entries)[number]): { src: string; contain: bool
     return { src: '/prints/rf-observer.svg', contain: true };
   return { src: '/prints/greenhouse.svg', contain: true };
 }
+const archiveJsonLd = [
+  buildBreadcrumb([
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Archive', url: `${SITE_URL}/archive/` },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/archive/#collection`,
+    url: `${SITE_URL}/archive/`,
+    name: 'Project Archive — Teshan Sachintha',
+    description:
+      'Complete archive of 33 full-stack SaaS, applied AI/RAG, systems, electronics, and robotics projects built by M.W. Teshan Sachintha Sampath.',
+    author: { '@id': PERSON_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: entries.length,
+      itemListElement: entries.map((entry, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: entry.data.title,
+        description: entry.data.summary,
+        url: `${SITE_URL}/work/${entry.id}/`,
+      })),
+    },
+  },
+];
 ---
 
 <Site
   title="Archive"
   description="Browse all 33 software, applied AI, DevOps, electronics, and robotics projects by Teshan Sachintha."
+  jsonLd={archiveJsonLd}
 >
   <section class="wrap archive-head">
     <h1>Project archive</h1>

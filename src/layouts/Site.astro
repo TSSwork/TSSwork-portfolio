@@ -7,23 +7,45 @@ import '@fontsource/instrument-sans/latin-600.css';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import { buildJsonLd } from '../lib/seo';
 
 export interface Props {
   title: string;
   card?: string;
+  cardAlt?: string;
   description?: string;
+  ogType?: 'website' | 'profile' | 'article';
+  noindex?: boolean;
+  articleSection?: string;
+  articleTags?: string[];
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
   title,
   card = '/share.png',
+  cardAlt = 'Teshan Sachintha — Full-Stack, Forward-Deployed, and Applied AI Engineer in Mount Lavinia, Sri Lanka',
   description = 'M.W. Teshan Sachintha Sampath — Full-stack, forward-deployed, and applied AI engineer in Mount Lavinia, Sri Lanka.',
+  ogType,
+  noindex = false,
+  articleSection,
+  articleTags = [],
+  publishedTime,
+  jsonLd = [],
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
+const cardUrl = new URL(card, Astro.site);
 const email = 'teshanss200@gmail.com';
 const isArchive = url.pathname.startsWith('/archive');
 const isWork = url.pathname.startsWith('/work/');
+const resolvedType = ogType ?? (isWork ? 'article' : 'website');
+const fullTitle = `${title} — Teshan Sachintha`;
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const structuredData = JSON.stringify(buildJsonLd(jsonLd));
 ---
 
 <!doctype html>
@@ -31,25 +53,57 @@ const isWork = url.pathname.startsWith('/work/');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title} — Teshan Sachintha</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="M.W. Teshan Sachintha Sampath" />
+    <meta name="robots" content={robotsContent} />
+    <meta name="theme-color" content="#f6f1e6" />
     <link rel="canonical" href={url} />
-    <meta property="og:title" content={`${title} — Teshan Sachintha`} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Teshan Sachintha" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content={isWork ? 'article' : 'website'} />
+    <meta property="og:type" content={resolvedType} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={new URL(card, Astro.site)} />
+    <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:alt" content={cardAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    {resolvedType === 'article' && (
+      <>
+        <meta property="article:author" content="https://teshanss.pages.dev/" />
+        {articleSection && <meta property="article:section" content={articleSection} />}
+        {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+        {articleTags.map((tag) => (
+          <meta property="article:tag" content={tag} />
+        ))}
+      </>
+    )}
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={cardUrl} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+
+    <!-- Identity & Discovery -->
+    <link rel="me" href="https://github.com/TSSwork" />
+    <link rel="me" href="https://www.linkedin.com/in/teshan-sachintha-tsswork" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Teshan Sachintha — Project notes"
+      title="Teshan Sachintha — Engineering Case Studies"
       href="/rss.xml"
     />
+
+    <!-- Schema.org Structured Data (SEO / AEO / GEO) -->
+    <script is:inline type="application/ld+json" set:html={structuredData} />
 
     <!-- Google Tag Manager / Analytics -->
     <script is:inline>
@@ -121,7 +175,9 @@ const isWork = url.pathname.startsWith('/work/');
           </p>
 
           <div class="contact-mail">
-            <a href={`mailto:${email}`} class="contact-mail__link">{email}</a>
+            <a href={`mailto:${email}`} class="contact-mail__link" data-track="email_click">
+              {email}
+            </a>
             <button
               id="copy-email"
               class="copy-btn"
@@ -142,17 +198,33 @@ const isWork = url.pathname.startsWith('/work/');
           <div class="footer-col">
             <h3>Links</h3>
             <ul>
-              <li><a href="https://github.com/TSSwork" target="_blank" rel="noreferrer">GitHub</a></li>
+              <li>
+                <a
+                  href="https://github.com/TSSwork"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="outbound_click"
+                  data-label="github"
+                >
+                  GitHub
+                </a>
+              </li>
               <li>
                 <a
                   href="https://www.linkedin.com/in/teshan-sachintha-tsswork"
                   target="_blank"
                   rel="noreferrer"
+                  data-track="outbound_click"
+                  data-label="linkedin"
                 >
                   LinkedIn
                 </a>
               </li>
-              <li><a href="tel:+94773701884">+94 77 370 1884</a></li>
+              <li>
+                <a href="tel:+94773701884" data-track="outbound_click" data-label="phone">
+                  +94 77 370 1884
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -160,17 +232,35 @@ const isWork = url.pathname.startsWith('/work/');
             <h3>CVs</h3>
             <ul>
               <li>
-                <a href="/cv/01-Full-Stack-Engineer.pdf" target="_blank" rel="noreferrer">
+                <a
+                  href="/cv/01-Full-Stack-Engineer.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="cv_download"
+                  data-label="full-stack"
+                >
                   Full-Stack Engineer
                 </a>
               </li>
               <li>
-                <a href="/cv/02-Forward-Deployed-Engineer.pdf" target="_blank" rel="noreferrer">
+                <a
+                  href="/cv/02-Forward-Deployed-Engineer.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="cv_download"
+                  data-label="forward-deployed"
+                >
                   Forward-Deployed Engineer
                 </a>
               </li>
               <li>
-                <a href="/cv/03-Applied-AI-Engineer.pdf" target="_blank" rel="noreferrer">
+                <a
+                  href="/cv/03-Applied-AI-Engineer.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="cv_download"
+                  data-label="applied-ai"
+                >
                   Applied AI Engineer
                 </a>
               </li>
@@ -183,6 +273,7 @@ const isWork = url.pathname.startsWith('/work/');
         <span>M.W. Teshan Sachintha Sampath · University of Colombo</span>
         <div class="site-footer__util">
           <a href="/archive/">Archive</a>
+          <a href="/sitemap.xml">Sitemap</a>
           <a href="/rss.xml">RSS</a>
           <a href="#main">Top</a>
         </div>
@@ -191,6 +282,24 @@ const isWork = url.pathname.startsWith('/work/');
 
     <script>
       import { initSiteMotion } from '../scripts/motion';
+
+      const pushEvent = (event: string, payload: Record<string, string> = {}) => {
+        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event, ...payload });
+      };
+
+      // GTM semantic event tracking (CV downloads, outbound links, project navigation)
+      document.addEventListener('click', (e) => {
+        if (!(e.target instanceof Element)) return;
+        const tracked = e.target.closest<HTMLElement>('[data-track]');
+        if (tracked) {
+          pushEvent(tracked.dataset.track || 'interaction', {
+            label: tracked.dataset.label || tracked.textContent?.trim() || '',
+            href: tracked.getAttribute('href') || '',
+          });
+        }
+      });
 
       const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
       const nav = document.querySelector<HTMLElement>('#site-nav');
@@ -224,6 +333,7 @@ const isWork = url.pathname.startsWith('/work/');
         const label = copyBtn.querySelector<HTMLElement>('.copy-btn__label');
         try {
           await navigator.clipboard.writeText(email);
+          pushEvent('email_copy', { label: 'footer_email' });
           if (label) label.textContent = 'Copied';
           copyBtn.classList.add('is-copied');
           if (copyFeedback) copyFeedback.textContent = 'Email copied to clipboard';
