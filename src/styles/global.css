@@ -33,6 +33,7 @@
 :root {
   /* Light Warm Ramp (1 tinted neutral ramp, 3 text roles, 1 accent) */
   --bg: #f6f1e6;
+  --paper: url('/prints/washi-paper.webp');
   --surface: #fcfaf4;
   --raised: #ede7da;
   --hairline: rgba(28, 35, 40, 0.09);
@@ -93,7 +94,7 @@ body {
 
 /* Pre-blended warm washi paper tile: exact tactile grain with zero fixed overlay or blend-mode overdraw */
 body {
-  background: var(--bg) url('/prints/washi-paper.webp') repeat;
+  background: var(--bg) var(--paper) repeat;
 }
 
 h1,

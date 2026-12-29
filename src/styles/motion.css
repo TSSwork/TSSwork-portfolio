@@ -11,7 +11,10 @@
 .disciplines h2 > span,
 .section-head h2 > span,
 .journey h2 > span,
-.faq-head h2 > span {
+.faq-head h2 > span,
+.showcase__title-link > span,
+.cv-col h3 > span,
+.archive-strip h3 > span {
   padding: .16em .14em .12em .04em;
   margin: -.16em -.14em -.12em -.04em;
 }
@@ -51,6 +54,7 @@
   --accent: var(--dark-accent);
   --text-muted: var(--dark-muted);
   --bg: var(--dark-bg);
+  --paper: none;
   --hairline-strong: var(--dark-hairline-strong);
 }
 
@@ -68,9 +72,18 @@
   color: var(--text);
 }
 
+.editions {
+  gap: clamp(48px, 7vw, 80px);
+}
+
+.editions .showcase {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 /* Each article keeps its full space in the document. Release the stack when
    tabbing through a project so a focused link can never sit under a sheet. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 730px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 660px) {
   .editions {
     gap: 0;
   }
@@ -78,16 +91,28 @@
   .editions .showcase {
     position: sticky;
     top: 88px;
-    background: var(--bg);
-    min-height: min(73svh, 720px);
-    padding-block: 40px 70px;
-    border-top: 1px solid var(--hairline-strong);
-    border-bottom: 0;
+    min-height: min(70svh, 680px);
+    padding-block: 36px 56px;
+  }
+
+  /* Feather the incoming paper over the outgoing print, including its shadow. */
+  .editions .showcase + .showcase::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -64px -32px 0;
+    background: var(--bg) var(--paper) repeat;
+    mask-image: linear-gradient(transparent, black 96px);
+    pointer-events: none;
   }
 
   .editions:has(:focus-visible) .showcase {
     position: relative;
     top: auto;
+  }
+
+  .editions:has(:focus-visible) .showcase::before {
+    content: none;
   }
 
   .editions:has(:focus-visible) .showcase > * {

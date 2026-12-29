@@ -143,6 +143,23 @@ function animateAnswer(item: HTMLDetailsElement) {
   };
 }
 
+function revealPrint(frame: HTMLElement) {
+  gsap.fromTo(
+    frame,
+    {
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 42%, 0% 23%)',
+      y: 24,
+    },
+    {
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+      y: 0,
+      ease: 'power1.out',
+      clearProps: 'clipPath,transform',
+      scrollTrigger: { trigger: frame, start: 'top bottom', end: 'top 64%', scrub: 0.24, once: true },
+    },
+  );
+}
+
 function initHome() {
   homeCleanup?.();
   homeCleanup = undefined;
@@ -195,72 +212,6 @@ function initHome() {
       });
     });
 
-    // Zero mid-scroll SplitText DOM reflows: animate whole headings & media cleanly on GPU.
-    const foldCutoff = window.innerHeight * 0.95;
-    const below = (sel: string) =>
-      gsap.utils.toArray<HTMLElement>(sel).filter((el) => el.getBoundingClientRect().top > foldCutoff);
-
-    ScrollTrigger.batch(below(headings), {
-      start: 'top 94%',
-      once: true,
-      onEnter: (batch) => {
-        gsap.from(batch, {
-          y: 18,
-          opacity: 0,
-          duration: 0.48,
-          stagger: 0.06,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      },
-    });
-
-    ScrollTrigger.batch(below('.showcase__media .frame, .pair-card'), {
-      start: 'top 93%',
-      once: true,
-      onEnter: (batch) => {
-        gsap.from(batch, {
-          y: 26,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      },
-    });
-
-    document.querySelectorAll<HTMLElement>(captions).forEach((body) => {
-      if (body.getBoundingClientRect().top <= foldCutoff) return;
-      const copy = body.querySelectorAll(captionParts);
-      if (!copy.length) return;
-      gsap.from(copy, {
-        immediateRender: false,
-        y: 16,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.06,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: body, start: 'top 94%', once: true },
-      });
-    });
-
-    ScrollTrigger.batch(below(rows), {
-      start: 'top 95%',
-      once: true,
-      onEnter: (batch) => {
-        gsap.from(batch, {
-          y: 18,
-          opacity: 0,
-          duration: 0.46,
-          stagger: 0.05,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      },
-    });
-
     const stopOnDegrade = onPerfDegrade(() => {
       heroScroll.scrollTrigger?.kill();
       heroScroll.kill();
@@ -275,32 +226,135 @@ function initHome() {
     };
   });
 
-  // Gentle opacity/translate recede on sticky desktop sheets (no costly scale resampling of 1280px images/videos).
-  media.add(motion + ' and (min-width: 981px) and (min-height: 730px)', () => {
-    if (isPerfDegraded()) return;
-    const tweens: gsap.core.Tween[] = [];
+  // Observe the actual on-screen geometry on small layouts. Play once per
+  // element, without rewinding text on inertial scroll or hiding it before JS.
+  media.add(motion + ' and (max-width: 980px)', (context) => {
+    const reveal = context.add('reveal', (element: Element) => {
+      if (element.matches(headings)) {
+        const split = SplitText.create(element, { type: 'words', mask: 'words', tag: 'span' });
+        gsap.from(split.words, {
+          yPercent: 106,
+          duration: 0.55,
+          stagger: 0.065,
+          ease: 'power3.out',
+          onComplete: () => split.revert(),
+        });
+      } else if (element.matches(captions)) {
+        gsap.from(element.querySelectorAll(captionParts), {
+          opacity: 0.15,
+          y: 14,
+          duration: 0.45,
+          stagger: 0.055,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+      } else {
+        const print = element.matches('.frame');
+        gsap.from(element, {
+          y: print ? 34 : 16,
+          scale: print ? 0.96 : 1,
+          opacity: print ? 0.5 : 0.25,
+          duration: print ? 0.65 : 0.42,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+    });
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!entry.target.matches(':focus-within')) reveal(entry.target);
+      }
+    });
+    document
+      .querySelectorAll([headings, captions, rows, '.frame'].join(','))
+      .forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  });
+
+  media.add(motion + ' and (min-width: 981px)', () => {
+    document.querySelectorAll<HTMLElement>('.showcase__media .frame').forEach(revealPrint);
+
+    // Open each pair from the spine, then let the reader scroll past the captions.
+    document.querySelectorAll<HTMLElement>('.pair-grid').forEach((pair) => {
+      pair.querySelectorAll<HTMLElement>('.pair-card').forEach((card, i) => {
+        const side = i === 0 ? -1 : 1;
+        gsap.from(card, {
+          xPercent: side * 5,
+          y: 66,
+          rotation: side * 3,
+          scale: 0.93,
+          transformOrigin: i ? 'left bottom' : 'right bottom',
+          ease: 'power1.out',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 55%', scrub: 0.32 },
+        });
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>(headings).forEach((heading) => {
+      const split = SplitText.create(heading, { type: 'words,chars', tag: 'span', mask: 'words' });
+      gsap.from(split.chars, {
+        immediateRender: false,
+        yPercent: 112,
+        rotation: 6,
+        duration: 0.62,
+        ease: 'power3.out',
+        stagger: { amount: Math.min(0.48, split.chars.length * 0.025) },
+        scrollTrigger: { trigger: heading, start: 'top 97%', toggleActions: 'play none none reset' },
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>(captions).forEach((body) => {
+      const copy = body.querySelectorAll(captionParts);
+      if (!copy.length) return;
+      gsap.from(copy, {
+        immediateRender: false,
+        y: 22,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.09,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: body, start: 'top 98%', toggleActions: 'play none none reset' },
+      });
+    });
+
+    // Separate triggers keep the order natural when the grids become a single column.
+    document.querySelectorAll<HTMLElement>(rows).forEach((row) => {
+      gsap.from(row, {
+        immediateRender: false,
+        x: row.matches('.ledger__row') ? -32 : 0,
+        y: row.matches('.ledger__row') ? 0 : 28,
+        opacity: 0.15,
+        duration: 0.58,
+        ease: 'power3.out',
+        delay: row.matches('.hw-note') ? Array.from(row.parentElement!.children).indexOf(row) * 0.1 : 0,
+        scrollTrigger: { trigger: row, start: 'clamp(top 92%)', toggleActions: 'play none none reset' },
+      });
+    });
+  });
+
+  media.add(motion + ' and (min-width: 981px) and (min-height: 660px)', () => {
     document.querySelectorAll('.editions').forEach((stack) => {
       const sheets = stack.querySelectorAll<HTMLElement>('.showcase');
       sheets.forEach((next, i) => {
         if (i === 0) return;
-        tweens.push(
-          gsap.to(sheets[i - 1].children, {
-            y: -10,
-            opacity: 0.42,
-            ease: 'none',
-            scrollTrigger: { trigger: next, start: 'top 68%', end: 'top 100px', scrub: 0.25 },
-          }),
-        );
+        // Animate the outgoing contents so the sticky layout stays in normal flow.
+        gsap.to(sheets[i - 1].children, {
+          scale: 0.93,
+          rotation: i % 2 ? -1.5 : 1.5,
+          opacity: 0,
+          transformOrigin: '50% 0%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: next,
+            start: () => 'top ' + Math.min(innerHeight * 0.66, 730) + 'px',
+            end: 'top 100px',
+            scrub: true,
+          },
+        });
       });
     });
-    const stop = onPerfDegrade(() => {
-      tweens.forEach((tw) => {
-        tw.scrollTrigger?.kill();
-        tw.kill();
-      });
-      gsap.set('.editions .showcase > *', { clearProps: 'transform,opacity' });
-    });
-    return () => stop();
   });
 
   homeCleanup = () => media.revert();
