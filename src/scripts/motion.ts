@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { slideHighlight, revealContent } from './tabMotion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { isPerfDegraded, onPerfDegrade, startPerfGuard } from './perfGuard';
@@ -25,10 +26,9 @@ function initTabs(list: HTMLElement) {
   const caption = list.closest('.case-stage')?.querySelector('.case-caption');
   let active = 0;
 
-  function select(index: number) {
+  function select(index: number, direction = Math.sign(index - active)) {
     if (active === index) return;
-    const direction = Math.sign(index - active);
-    const start = tabs[active].getBoundingClientRect();
+    slideHighlight(tabs[active], tabs[index]);
     active = index;
     const panel = panels[index];
 
@@ -48,37 +48,12 @@ function initTabs(list: HTMLElement) {
         panel.querySelector('video')?.getAttribute('aria-label') ||
         '';
     }
-    if (preference.matches) {
-      const end = tabs[index].getBoundingClientRect();
-      try {
-        tabs[index].animate(
-          [
-            {
-              transform: `translate(${start.x - end.x}px, ${start.bottom - end.bottom}px) scaleX(${start.width / (end.width || 1)})`,
-            },
-            { transform: 'none' },
-          ],
-          { pseudoElement: '::after', duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-        );
-      } catch {
-        // Browsers without pseudoElement WAAPI support fall back cleanly.
-      }
-      const parts = panel.matches('.track-panel') ? Array.from(panel.children) : [panel];
-      gsap.fromTo(
-        parts,
-        { opacity: 0.25, x: direction * 18 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.3,
-          stagger: 0.04,
-          ease: 'power2.out',
-          overwrite: 'auto',
-          clearProps: 'transform,opacity',
-        },
-      );
+    if (panel.matches('.track-panel')) {
+      revealContent(Array.from(panel.children), direction);
+      scheduleRefresh();
+    } else {
+      revealContent(caption ? [panel, caption] : [panel], direction);
     }
-    if (panel.matches('.track-panel')) scheduleRefresh();
   }
 
   tabs.forEach((tab, i) => {
@@ -94,7 +69,8 @@ function initTabs(list: HTMLElement) {
       event.preventDefault();
       const index = keys[event.key];
       tabs[index].focus();
-      select(index);
+      const arrow = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : undefined;
+      select(index, arrow);
     });
   });
 }

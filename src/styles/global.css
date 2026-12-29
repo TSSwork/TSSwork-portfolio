@@ -579,7 +579,7 @@ h3 {
   background: var(--raised);
 }
 
-.tab-btn {
+.tab-btn, .tab-rail .tab-sweep > span {
   padding: 10px 14px;
   border-radius: var(--radius);
   font-size: 14px;
@@ -763,7 +763,7 @@ h3 {
   gap: 4px;
 }
 
-.frame__tab {
+.frame__tab, .frame__bar .tab-sweep > span {
   border-radius: var(--radius);
   font-size: 13px;
   font-weight: 500;
@@ -1577,7 +1577,7 @@ h3 {
   gap: 6px;
 }
 
-.filter-btn {
+.filter-btn, .filter-tabs .tab-sweep > span {
   height: 40px;
   padding: 0 12px;
   border: 1px solid transparent;
@@ -1588,7 +1588,7 @@ h3 {
   transition: color 180ms var(--ease), border-color 180ms var(--ease);
 }
 
-.filter-btn span {
+.filter-btn span, .filter-tabs .tab-sweep > span > span {
   margin-left: 2px;
   font-size: 11px;
   vertical-align: super;
@@ -2197,8 +2197,8 @@ h3 {
   .archive-strip { padding: 22px; }
   .archive-strip::before { mask-image: linear-gradient(155deg, transparent 45%, black); }
   .tab-rail { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .tab-btn { padding-inline: 4px; font-size: clamp(12px, 3.25vw, 14px); }
-  .frame__tab { padding-inline: 9px; min-height: 40px; }
+  .tab-btn, .tab-rail .tab-sweep > span { padding-inline: 4px; font-size: clamp(12px, 3.25vw, 14px); }
+  .frame__tab, .frame__bar .tab-sweep > span { padding-inline: 9px; min-height: 40px; }
 }
 @media (max-width: 480px) {
   .spec-grid {

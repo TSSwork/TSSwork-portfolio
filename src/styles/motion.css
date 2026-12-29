@@ -19,21 +19,45 @@
   margin: -.16em -.14em -.12em -.04em;
 }
 
-.tab-btn, .frame__tab {
+.tab-rail, .frame__bar, .filter-tabs {
   position: relative;
-  isolation: isolate;
 }
 
-.tab-btn.is-active::after, .frame__tab.is-active::after {
-  content: '';
+/* Hand off both colors in one frame when the moving layer disappears. */
+:is(.tab-btn, .frame__tab, .filter-btn).is-active { transition: none; }
+.tab-btn.is-active {
+  background: var(--text);
+  box-shadow: var(--control-shadow);
+}
+.frame__tab.is-active { background: var(--raised); }
+
+/* Match the live flex/grid layout, including wrapped rows and numeric counts. */
+.tab-sweep {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--raised);
-  transform-origin: left;
+  display: inherit;
+  flex-wrap: inherit;
+  grid-template-columns: inherit;
+  gap: inherit;
+  padding: inherit;
+  pointer-events: none;
+  user-select: none;
+  background: var(--text);
+  text-align: center;
 }
-.tab-btn.is-active::after { background: var(--text); box-shadow: var(--control-shadow); }
+.tab-sweep > span { align-content: center; }
+:is(.filter-tabs, .tab-rail) .tab-sweep > span { color: var(--surface); }
+.frame__bar .tab-sweep { background: var(--raised); }
+.frame__bar .tab-sweep > span { color: var(--text); }
+
+:is(.filter-tabs, .tab-rail, .frame__bar):has(.tab-sweep) > button {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+  transition: none;
+}
+.dark-chapter .frame__bar:has(.tab-sweep) > button { color: var(--dark-text); }
 
 .showcase__media .frame:focus-within {
   clip-path: none !important;
