@@ -85,7 +85,7 @@ const tracks = [
     ],
     tools:
       'PHP (Laravel, Reverb, Pest), React, TypeScript, Java (Spring Boot, Liquibase), C# (.NET 8/10, Avalonia), Node.js (NestJS), Go, Rust, PostgreSQL, MySQL, Redis.',
-    cvLabel: 'Full-Stack Engineer CV (PDF)',
+    cvLabel: 'Full-Stack CV',
     cvHref: '/cv/01-Full-Stack-Engineer.pdf',
   },
   {
@@ -101,7 +101,7 @@ const tracks = [
     ],
     tools:
       'Client discovery, onsite user training, stakeholder mediation, technical pre-sales, hardware workarounds, production triage, GitHub organization administration, intern mentoring.',
-    cvLabel: 'Forward-Deployed Engineer CV (PDF)',
+    cvLabel: 'Forward-Deployed CV',
     cvHref: '/cv/02-Forward-Deployed-Engineer.pdf',
   },
   {
@@ -117,7 +117,7 @@ const tracks = [
     ],
     tools:
       'Manual RAG, PostgreSQL pgvector, Ollama local embeddings, hybrid LLM routing, custom MCP servers, Laravel Reverb, TinyML (Edge Impulse), Python, Streamlit.',
-    cvLabel: 'Applied AI Engineer CV (PDF)',
+    cvLabel: 'Applied AI CV',
     cvHref: '/cv/03-Applied-AI-Engineer.pdf',
   },
   {
@@ -133,7 +133,7 @@ const tracks = [
     ],
     tools:
       'Bare-SSH Linux VPS, Docker, Podman, Caddy, Nginx, SSL/TLS, GitHub Actions, Cloudflare, Azure, Embedded C (AVR, STM32, ESP32), Raspberry Pi 4, KiCad PCB, FreeCAD / Fusion 360.',
-    cvLabel: 'Full-Stack & DevOps CV (PDF)',
+    cvLabel: 'Full-Stack & DevOps CV',
     cvHref: '/cv/01-Full-Stack-Engineer.pdf',
   },
 ];
@@ -188,7 +188,7 @@ const timeline = [
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#work">Selected work <Icon name="down" size={18} /></a>
-          <a class="link-more" href="#cv">Read CVs <Icon name="arrow" /></a>
+          <a class="link-more" href="#cv"><Icon name="file" size={18} /> Read CVs</a>
         </div>
       </div>
     </div>
@@ -239,21 +239,23 @@ const timeline = [
 
             <div class="track-panel__side">
               <div class="side-group">
-                <h3>Toolkit</h3>
+                <h3><Icon name="tools" size={17} /> Toolkit</h3>
                 <p class="side-tools">{track.tools}</p>
               </div>
               <div class="side-cv">
-                <span>Tailored 2-page PDF</span>
                 <a
-                  class="link-more"
+                  class="btn btn--primary cv-action"
                   href={track.cvHref}
                   target="_blank"
                   rel="noreferrer"
                   data-track="cv_download"
                   data-label={track.id}
                 >
-                  {track.cvLabel} <Icon name="out" />
+                  <Icon name="file" size={20} />
+                  View {track.cvLabel}
+                  <Icon name="out" size={18} />
                 </a>
+                <span>PDF · 2 pages</span>
               </div>
             </div>
           </div>

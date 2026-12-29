@@ -180,7 +180,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
           <a href="/#hardware">Hardware</a>
           <a href="/archive/" aria-current={isArchive ? 'page' : undefined}>Archive</a>
           <a href="/#journey">About</a>
-          <a class="nav-btn" href="#contact">Get in touch</a>
+          <a class="nav-btn" href="#contact"><Icon name="mail" size={17} /> Get in touch</a>
         </nav>
       </div>
     </header>
@@ -202,6 +202,21 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
             full-stack, forward-deployed, and applied AI teams.
           </p>
 
+          <div class="contact-actions">
+            <a class="btn email-action" href={`mailto:${email}`} data-track="email_click" data-label="mail_app">
+              <Icon name="mail" size={20} /> Email me
+            </a>
+            <a
+              class="btn gmail-action"
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="email_click"
+              data-label="gmail_compose"
+            >
+              <Icon name="gmail" size={18} /> Open Gmail <Icon name="out" />
+            </a>
+          </div>
           <div class="contact-mail">
             <a href={`mailto:${email}`} class="contact-mail__link" data-track="email_click">
               {email}
@@ -215,6 +230,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
             >
               <span class="copy-btn__content">
                 <Icon name="copy" />
+                <Icon name="check" />
                 <span class="copy-btn__label">Copy</span>
               </span>
             </button>
@@ -224,7 +240,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
 
         <div class="site-footer__cols">
           <div class="footer-col">
-            <h3>Links</h3>
+            <h3>Profiles</h3>
             <ul>
               <li>
                 <a
@@ -234,7 +250,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
                   data-track="outbound_click"
                   data-label="github"
                 >
-                  GitHub
+                  <Icon name="github" size={19} /> GitHub
                 </a>
               </li>
               <li>
@@ -245,7 +261,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
                   data-track="outbound_click"
                   data-label="linkedin"
                 >
-                  LinkedIn
+                  <Icon name="linkedin" size={19} /> LinkedIn
                 </a>
               </li>
             </ul>
@@ -262,7 +278,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
                   data-track="cv_download"
                   data-label="full-stack"
                 >
-                  Full-Stack Engineer
+                  <Icon name="file" size={17} /> Full-Stack Engineer
                 </a>
               </li>
               <li>
@@ -273,7 +289,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
                   data-track="cv_download"
                   data-label="forward-deployed"
                 >
-                  Forward-Deployed Engineer
+                  <Icon name="file" size={17} /> Forward-Deployed Engineer
                 </a>
               </li>
               <li>
@@ -284,7 +300,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
                   data-track="cv_download"
                   data-label="applied-ai"
                 >
-                  Applied AI Engineer
+                  <Icon name="file" size={17} /> Applied AI Engineer
                 </a>
               </li>
             </ul>
@@ -297,8 +313,8 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
         <div class="site-footer__util">
           <a href="/archive/">Archive</a>
           <a href="/sitemap.xml">Sitemap</a>
-          <a href="/rss.xml">RSS</a>
-          <a href="#main">Top</a>
+          <a href="/rss.xml"><Icon name="rss" size={14} /> RSS</a>
+          <a href="#main">Top <Icon name="up" size={14} /></a>
         </div>
       </div>
     </footer>
@@ -366,6 +382,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
           copyTimer = window.setTimeout(() => {
             if (label) label.textContent = 'Copy';
             copyBtn.classList.remove('is-copied');
+            if (copyFeedback) copyFeedback.textContent = '';
           }, 2200);
         } catch {
           if (copyFeedback) copyFeedback.textContent = 'Select the address above to copy';

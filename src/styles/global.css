@@ -211,7 +211,8 @@ svg {
 }
 
 .nav-btn {
-  height: 36px;
+  gap: 8px;
+  height: 40px;
   padding: 0 16px !important;
   display: inline-flex;
   align-items: center;
@@ -556,6 +557,9 @@ h3 {
 }
 
 .side-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 500;
@@ -576,6 +580,31 @@ h3 {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+}
+
+.cv-action {
+  min-height: 50px;
+  height: auto;
+  padding: 12px 18px;
+  gap: 10px;
+  line-height: 1.35;
+  background: var(--accent);
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.cv-action svg:last-child { transition: transform 180ms var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-action:hover { background: var(--accent-hover); }
+  .cv-action:hover svg:last-child { transform: translate(2px, -2px); }
+}
+
+@media (max-width: 480px) {
+  .cv-action { width: 100%; padding-inline: 12px; }
+  .side-cv { align-items: center; }
 }
 
 .side-cv span {
@@ -1202,7 +1231,7 @@ h3 {
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: 56px;
   padding-bottom: 48px;
   border-bottom: 1px solid var(--dark-hairline);
@@ -1229,27 +1258,49 @@ h3 {
   color: var(--dark-secondary);
 }
 
-.contact-mail {
+.contact-actions, .contact-mail {
   margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.contact-actions .btn {
+  min-height: 48px;
+  height: auto;
+  font-weight: 600;
+  border-radius: 5px;
+}
+
+.email-action {
+  color: var(--dark-bg);
+  background: var(--dark-accent);
+}
+
+.gmail-action {
+  color: var(--dark-text);
+  border: 1px solid #70797b;
+}
+
+.site-footer :focus-visible { outline-color: var(--dark-accent); }
+
+.contact-mail {
+  margin-top: 12px;
 }
 
 .contact-mail__link {
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.5vw, 32px);
-  color: var(--dark-text);
+  font-size: 16px;
+  user-select: all;
+  color: var(--dark-secondary);
   border-bottom: 1px solid var(--dark-hairline-strong);
-  padding-bottom: 2px;
   transition: color 150ms var(--ease), border-color 150ms var(--ease);
 }
 
 .copy-btn {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 5px;
   border: 1px solid var(--dark-hairline-strong);
   background: var(--dark-surface);
   color: var(--dark-text);
@@ -1277,6 +1328,11 @@ h3 {
   color: var(--dark-muted);
 }
 
+.copy-btn:not(.is-copied) svg:last-of-type,
+.copy-btn.is-copied svg:first-of-type { display: none; }
+
+.copy-btn.is-copied svg { color: var(--dark-accent); }
+
 .copy-status {
   margin-top: 8px;
   min-height: 1.4em;
@@ -1286,7 +1342,7 @@ h3 {
 
 .site-footer__cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr 1.6fr;
   gap: 24px;
   align-content: start;
 }
@@ -1303,11 +1359,18 @@ h3 {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
+}
+
+.footer-col a, .site-footer__util a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
 }
 
 .footer-col a {
-  font-size: 14px;
+  min-height: 34px;
+  font-size: 15px;
   color: var(--dark-secondary);
   transition: color 150ms var(--ease);
 }
@@ -1325,6 +1388,7 @@ h3 {
 
 .site-footer__util {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
@@ -1340,7 +1404,8 @@ h3 {
     color: var(--dark-text);
     border-color: var(--dark-accent);
   }
-  .copy-btn:hover {
+  .email-action:hover { background: #ffa181; }
+  .gmail-action:hover, .copy-btn:hover {
     background: var(--dark-raised);
   }
 }
@@ -1882,6 +1947,20 @@ h3 {
 }
 
 @media (max-width: 720px) {
+  .contact-actions .btn { padding-inline: 14px; }
+  .footer-col a, .copy-btn { min-height: 44px; }
+  .site-footer { padding-block: 40px 24px; }
+  .site-footer__grid { gap: 8px; padding-bottom: 24px; }
+  .site-footer__cols {
+    gap: 12px;
+    grid-template-columns: minmax(90px, .85fr) minmax(0, 1.65fr);
+    padding-top: 20px;
+    border-top: 1px solid var(--dark-hairline);
+  }
+  .footer-col a { font-size: 14px; line-height: 1.4; }
+  .footer-col h3 { margin-bottom: 4px; }
+  .site-footer__bottom { gap: 6px; padding-top: 18px; }
+  .site-footer__util a { min-height: 40px; }
   .menu-toggle {
     display: inline-flex;
   }
@@ -1911,8 +1990,7 @@ h3 {
   }
   .pair-grid,
   .hw-notes,
-  .archive-grid,
-  .site-footer__cols {
+  .archive-grid {
     grid-template-columns: 1fr;
   }
   .ledger__row {
