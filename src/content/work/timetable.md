@@ -6,7 +6,7 @@ ownership: Full-Stack Developer
 year: '2025'
 scale: University Clash & Room Solver
 stack: Express · React · SQL · Docker Compose
-summary: A timetable checker for overlapping examinations, unsuitable rooms and exams scheduled close together.
+summary: My Express backend checks for exam clashes, rooms that are too small and exams too close together. The React interface shows each conflict.
 mockup: browser
 address: uniadmin-pro · exam clash resolver
 cover: /media/timetable.webp

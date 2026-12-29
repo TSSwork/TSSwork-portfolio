@@ -6,7 +6,7 @@ ownership: Full-Stack & Mobile Developer
 year: 2025–2026
 scale: Laravel + Mobile Companion App
 stack: React Native · Expo · Laravel · Inertia
-summary: A mobile companion and web administration interface for client operations.
+summary: I connected a React Native app and an Inertia administration panel to the same Laravel backend. Each has its own forms and navigation.
 mockup: mat
 address: owlsley · web + mobile
 cover: /prints/schematic-mobile.svg

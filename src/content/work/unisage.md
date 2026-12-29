@@ -6,7 +6,7 @@ ownership: Data Pipeline & Full-Stack
 year: '2025'
 scale: Python Scrapy Pipeline · Laravel · React
 stack: Python · Scrapy · Laravel · React
-summary: A university programme directory backed by a pipeline that turns course pages into structured records.
+summary: I used Scrapy to collect university programme details. A Laravel API lets the React directory search those records.
 mockup: mat
 address: unisage · scrapy + laravel directory
 cover: /prints/suwalink.svg

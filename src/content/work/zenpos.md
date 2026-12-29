@@ -6,7 +6,7 @@ ownership: Primary Desktop Engineer
 year: '2025'
 scale: 62 commits · Direct ESC/POS Till Printing
 stack: C# · .NET 8 · Avalonia · Laravel
-summary: A retailer already had our web application. Direct receipt printing was holding up adoption.
+summary: A retailer needed to print receipts directly at the till. I built an Avalonia desktop client that uses the existing Laravel sales API.
 mockup: desktop
 address: ZenPOS.Desktop · C# .NET 8 · Avalonia UI
 cover: /media/zenpos-ui.webp

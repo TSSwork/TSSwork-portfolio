@@ -6,7 +6,7 @@ ownership: Statistical Modelling & Data Viz
 year: 2025–2026
 scale: 72 commits · Streamlit + Typst
 stack: Python · Streamlit · Typst
-summary: An interactive statistical storyboard for exploring regional patterns in dengue reports.
+summary: I used Streamlit to explore regional dengue reports and compare rainfall with wholesale vegetable prices. Typst generates a report for each study.
 mockup: browser
 address: statistical-storyboards · python + streamlit
 cover: /media/stat-rain-1.webp

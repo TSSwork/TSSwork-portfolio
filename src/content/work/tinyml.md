@@ -6,7 +6,7 @@ ownership: Embedded ML Lab · Univ. of Colombo
 year: '2026'
 scale: Edge Impulse · Quantized Audio NN · XIAO
 stack: Edge Impulse · C++ · Python · Seeed XIAO
-summary: A small neural network that recognizes “on” and “off” directly on a microcontroller.
+summary: I trained a network in Edge Impulse to recognise "on" and "off", then reduced its size so it could run on a Seeed Studio XIAO.
 mockup: mat
 address: tinyml · seeed studio xiao
 cover: /prints/rf-observer.svg

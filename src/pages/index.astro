@@ -42,31 +42,31 @@ const soloLedger = [
   {
     id: 'shire',
     title: 'SPACE-V2 / SHIRE',
-    desc: 'Browser 2D multiplayer virtual office with proximity voice, video, and whiteboard; migrated Fastify to modular NestJS.',
+    desc: 'Walking up to a colleague in the virtual office starts a call. I moved the backend from Fastify to NestJS.',
     metric: '129 commits · Lead',
   },
   {
     id: 'momo',
     title: 'MoMo Marketplace',
-    desc: 'Multi-store e-commerce marketplace uniting storefront search and cart checkout with multi-branch staff operations.',
+    desc: 'Shoppers can filter products by price and save a wishlist. Branch managers can invite staff and track attendance.',
     metric: '126 commits · Sole dev',
   },
   {
     id: 'accelerate',
     title: 'Accelerate',
-    desc: 'University programme directory with Google OAuth, subject cards, and live multi-currency tuition conversion.',
+    desc: 'Students can compare programmes by subject and see tuition fees in the same currency.',
     metric: '82 commits · Sole dev',
   },
   {
     id: 'nirmali',
     title: 'Nirmali Invoicy',
-    desc: 'Billing platform built to regenerate historical invoices accurately even after related records are archived.',
+    desc: 'Staff can reprint old invoices even after they archive a customer record.',
     metric: '80 commits · Sole dev',
   },
   {
     id: 'exportly',
     title: 'Exportly',
-    desc: 'B2B export marketplace connecting pre-order seller enquiries, product certificates, tiered pricing, and DomPDF invoices.',
+    desc: 'Buyers can ask sellers about certificates and volume discounts before they place an order.',
     metric: '70 commits · Sole dev',
   },
 ];
@@ -309,15 +309,15 @@ const timeline = [
             <h3>
               <a class="showcase__title-link" href="/work/casette/">Casette AI</a>
             </h3>
-            <p class="showcase__facts">AI Architect &amp; Full-Stack Lead · 274 commits · 85 automated tests</p>
+            <p class="showcase__facts">Full-stack lead and AI architect, 85 automated tests</p>
             <p class="showcase__copy">
-              <strong>How do you keep a support assistant affordable?</strong>
-              Our first constraint was a budget of zero for paid models. I built retrieval on
-              PostgreSQL and pgvector, then added a paid fallback for harder questions.
-              The WordPress assistant answers in English, Sinhala and Tamil, and hands the
-              conversation to a person when it reaches its limits.
+              We had no budget for paid models. I ran Ollama on a shared server to turn each client's
+              documents into embeddings. With pgvector, I could send the model just the passages it needed.
             </p>
-            <p class="showcase__stack">Laravel · React · TypeScript · PostgreSQL pgvector · Ollama · Reverb · MCP</p>
+            <p class="showcase__copy">
+              I later reserved paid models for harder questions. The WordPress assistant handles English,
+              Sinhala and Tamil, and can pass a conversation to a person.
+            </p>
             <a class="link-more" href="/work/casette/">
               Read case study <Icon name="arrow" />
             </a>
@@ -349,15 +349,16 @@ const timeline = [
             <h3>
               <a class="showcase__title-link" href="/work/greenhouse/">Greenhouse</a>
             </h3>
-            <p class="showcase__facts">Primary Engineer &amp; Acting Tech Lead · 600+ commits · 190+ migrations · 91 tests</p>
+            <p class="showcase__facts">Primary engineer and acting tech lead, six-month rollout</p>
             <p class="showcase__copy">
-              <strong>What happens when the brief misses the work?</strong>
-              One month in, I trained the greenhouse crew. They showed me where the system
-              broke down in their daily routine. I brought the owner and workers together,
-              redesigned the interface twice and took the expanded system through a
-              six-month rollout.
+              A month into the project, I trained the greenhouse crew. They showed me where the screens missed
+              steps in their daily work. I brought the owner and crew together and redesigned the interface
+              twice.
             </p>
-            <p class="showcase__stack">Laravel · React · TypeScript · MySQL · Redis · Pest · Bare-SSH DevOps</p>
+            <p class="showcase__copy">
+              When a worker corrects a harvest quantity, the Laravel app now keeps the original figure in
+              MySQL. Staff can see what changed.
+            </p>
             <a class="link-more" href="/work/greenhouse/">
               Read case study <Icon name="arrow" />
             </a>
@@ -384,14 +385,15 @@ const timeline = [
             <h3>
               <a class="showcase__title-link" href="/work/supermarkets/">Mila Supermarket Prices</a>
             </h3>
-            <p class="showcase__facts">Independent Systems &amp; Full-Stack · 4-container Podman stack</p>
+            <p class="showcase__facts">Independent project, four Podman containers</p>
             <p class="showcase__copy">
-              <strong>Which shop actually has the cheaper pack?</strong>
-              A lower sticker price can hide a smaller pack. I built Mila to compare Sri Lankan
-              supermarket prices by kilogram or litre. Playwright collects listings,
-              Go normalises units and Typesense lets shoppers search across stores.
+              A lower shelf price can hide a smaller pack. I built Mila so shoppers in Sri Lanka can compare
+              prices by kilogram or litre across supermarkets.
             </p>
-            <p class="showcase__stack">Go · Typesense · PostgreSQL · Playwright · Podman · Caddy · Astro</p>
+            <p class="showcase__copy">
+              Playwright collects the listings shoppers see. My Go service converts pack sizes to common units
+              before shoppers search the catalogue with Typesense.
+            </p>
             <a class="link-more" href="/work/supermarkets/">
               Read case study <Icon name="arrow" />
             </a>
@@ -403,8 +405,11 @@ const timeline = [
       <div class="solo-block">
         <div class="section-head">
           <div>
-            <h2>Solo commercial builds</h2>
-            <p>Products owned end-to-end at Think Tank Technologies from database schema to live Linux VPS.</p>
+            <h2>Commercial software</h2>
+            <p>
+              At Think Tank Technologies, I worked directly with clients and managed the servers that ran
+              their software.
+            </p>
           </div>
         </div>
 
@@ -424,11 +429,9 @@ const timeline = [
             <div>
               <h3><a class="showcase__title-link" href="/work/zenpos/">ZenPOS Desktop</a></h3>
               <p>
-                Built a cross-platform C#/.NET 8 Avalonia desktop till wired to the existing Laravel
-                Sanctum API when browser receipt-printing limits stalled retail adoption, and fixed
-                a broken CI/CD pipeline on the companion web app.
+                A retailer needed the till to print receipts directly. I built a C# desktop client with Avalonia
+                so it could control the printer and keep using the team's existing Laravel sales API.
               </p>
-              <span class="pair-card__meta">62 commits · Primary desktop developer · C# · .NET 8 · Avalonia · Laravel</span>
             </div>
           </article>
 
@@ -447,11 +450,9 @@ const timeline = [
             <div>
               <h3><a class="showcase__title-link" href="/work/location-stocker/">Location Stocker</a></h3>
               <p>
-                Built solo for film and photography teams: 100-file batch uploads, geographic
-                filtering by country, state, and city, workspace invites, guided tours, and client
-                PDF lookbooks across 51 migrations and 39 controllers.
+                I built the React interface and Laravel backend for a location library. Film crews can upload
+                100 photos at a time, narrow the search by city and send a PDF shortlist to a client.
               </p>
-              <span class="pair-card__meta">417 commits · Sole full-stack developer · Laravel · React · MySQL · Redis</span>
             </div>
           </article>
         </div>
@@ -476,8 +477,7 @@ const timeline = [
         <div>
           <h2>Hardware and robotics</h2>
           <p>
-            Honours work in Electronics &amp; IT at the University of Colombo—custom KiCad PCBs,
-            433 MHz RF interrupts, topology-optimized 3D prints, and bench telemetry.
+            I study Electronics &amp; IT at the University of Colombo. These are the instruments I built and the robots I worked on with classmates.
           </p>
         </div>
         <a class="link-more" href="/archive/?field=Electronics">
@@ -514,13 +514,15 @@ const timeline = [
           <div class="showcase__body">
             <p class="edition-number" aria-hidden="true">01 <span>/ 02</span></p>
             <h3><a class="showcase__title-link" href="/work/rf-observer/">RF Observer</a></h3>
-            <p class="showcase__facts">Independent build · Custom KiCad PCB + Rust &amp; .NET 10 desktop apps</p>
+            <p class="showcase__facts">Independent university project</p>
             <p class="showcase__copy">
-              Designed a custom ATmega328P 433 MHz + IMU receiver board in KiCad, wrote bare-metal
-              clock and I/O register firmware for burst capture on a low-memory MCU, and built two
-              native USB-serial desktop visualizers in Rust (egui) and C# (.NET 10 Avalonia).
+              I wanted to see a 433 MHz signal as it changed. I designed the receiver board in KiCad and wrote
+              C firmware to time each pulse on an ATmega328P with little memory to spare.
             </p>
-            <p class="showcase__stack">Embedded C · ATmega328P · KiCad · Rust (egui) · C# (.NET 10 Avalonia)</p>
+            <p class="showcase__copy">
+              I sent the readings over USB to two desktop apps I built, one in Rust with egui and the other in
+              C# with Avalonia.
+            </p>
             <a class="link-more" href="/work/rf-observer/">
               Read case study <Icon name="arrow" />
             </a>
@@ -554,13 +556,15 @@ const timeline = [
             <h3>
               <a class="showcase__title-link" href="/work/spectrometer/">Modular Mini-Spectrometer</a>
             </h3>
-            <p class="showcase__facts">50 commits · 11 zero-glue printable STLs · SIMP topology optimization</p>
+            <p class="showcase__facts">Instrument design and software</p>
             <p class="showcase__copy">
-              A printable physics spectrometer where all 11 watertight parts print without supports
-              or glue and run off one Arduino USB cable—reducing baseplate mass by 24.1% via SIMP
-              topology optimization while keeping the optical axis locked at Z = 34.0 mm.
+              I used topology optimization to cut the baseplate weight by 24.1% while keeping the optical axis
+              34 mm above the base. All 11 parts print without supports and fit together without glue.
             </p>
-            <p class="showcase__stack">FreeCAD · Fusion 360 · SIMP TopOpt · Arduino · AS5600 · Python · WebGL</p>
+            <p class="showcase__copy">
+              My Arduino firmware reads the angle encoder and photocells. I built a Python interface to plot
+              the measurements.
+            </p>
             <a class="link-more" href="/work/spectrometer/">
               Read case study <Icon name="arrow" />
             </a>
@@ -573,6 +577,7 @@ const timeline = [
           <article class="pair-card">
             <MockupFrame
               id="home-kati"
+              aspect="16 / 9"
               kind="hardware"
               dark={true}
               slides={[
@@ -593,16 +598,17 @@ const timeline = [
             <div>
               <h3><a class="showcase__title-link" href="/work/kati/">KATI PeraBots</a></h3>
               <p>
-                Compact competition robot built with Team Data_LABS pairing STM32H743 motion control,
-                ESP32-CAM perception, and FEA-validated topology-optimized chassis plates.
+                I worked on the maze robot with Team Data_LABS. My C and C++ code runs on the STM32H743,
+                which controls the motors. An ESP32-CAM handles vision. Before printing, we checked how the
+                chassis plates would hold up under a 3g load.
               </p>
-              <span class="pair-card__meta">STM32H743 · ESP32-CAM · Embedded C/C++ · FEA TopOpt</span>
             </div>
           </article>
 
           <article class="pair-card">
             <MockupFrame
               id="home-racklift"
+              aspect="16 / 9"
               kind="hardware"
               dark={true}
               slides={[
@@ -621,29 +627,34 @@ const timeline = [
             <div>
               <h3><a class="showcase__title-link" href="/work/racklift/">RackLift 5</a></h3>
               <p>
-                Shelf-climbing warehouse forklift robot refined across 15 iterative CAD stages and 89
-                printable STL parts with collision-verified +240 mm fork reach.
+                Across 15 CAD revisions, we checked that our robot could climb a rack and extend its fork 240 mm
+                without a collision. I helped design the assembly and prepared the PETG parts in OrcaSlicer.
               </p>
-              <span class="pair-card__meta">SLIoT Robotics · 15 CAD stages · 89 STLs · WebGL viewer</span>
             </div>
           </article>
         </div>
 
         <div class="hw-notes">
           <a class="hw-note" href="/work/rodentcam/">
-            <strong>RodentCam (Germany)</strong>
-            <p>Headless Raspberry Pi 4 microSD provisioning and browser hardware diagnostics built with a German university partner.</p>
-            <span>Raspberry Pi 4 · Linux · Web console</span>
+            <strong>RodentCam <Icon name="arrow" /></strong>
+            <p>
+              With a German university partner, we built a browser console so researchers can check a
+              Raspberry Pi 4 in the field without plugging in a monitor.
+            </p>
           </a>
           <a class="hw-note" href="/work/monitor/">
-            <strong>Rust TUI Monitor</strong>
-            <p>Live 12-core CPU bars, memory/swap/disk gauges, 60-second trend chart, and process table rendered in the terminal.</p>
-            <span>Rust · Ratatui · Linux /proc</span>
+            <strong>Rust TUI Monitor <Icon name="arrow" /></strong>
+            <p>
+              I used Ratatui to put a minute of CPU history beside a sortable process list. A spike stays
+              visible while I check which process caused it.
+            </p>
           </a>
           <a class="hw-note" href="/work/instrumentation/">
-            <strong>Chebyshev Filter DAQ</strong>
-            <p>Automated Keysight oscilloscope sweeps and FFT Bode magnitude and phase measurements comparing built boards against theory.</p>
-            <span>Python · SCPI · Bode &amp; FFT</span>
+            <strong>Chebyshev filter <Icon name="arrow" /></strong>
+            <p>
+              I used Python to automate a Keysight oscilloscope sweep from 100 Hz to 100 kHz and compare the
+              filter's measured gain and phase with theory.
+            </p>
           </a>
         </div>
       </div>
@@ -656,7 +667,7 @@ const timeline = [
       <div class="section-head">
         <div>
           <h2>University and civic work</h2>
-          <p>Team leadership, Best Project delivery, and data tools built around real Sri Lankan problems.</p>
+          <p>Projects about access to medicine, flood relief and public data in Sri Lanka.</p>
         </div>
       </div>
 
@@ -676,14 +687,16 @@ const timeline = [
         </div>
         <div class="showcase__body">
           <h3><a class="showcase__title-link" href="/work/suwalink/">SuwaLink</a></h3>
-          <p class="showcase__facts">Best Project Award · Team Lead &amp; Architect · 146/227 commits · 120+ tests</p>
+          <p class="showcase__facts">Team lead and architect, Best Project award</p>
           <p class="showcase__copy">
-            Started from a professor’s frustration calling pharmacies one by one for a scarce
-            prescription. I authored the database schema, flows, and event diagrams in Excalidraw,
-            led the team through 146 commits and 120+ automated tests, and containerized HTTPS
-            delivery with Docker and Caddy. Commercial release is now planned.
+            A professor had to call one pharmacy after another to find a medicine. Our team built SuwaLink
+            so patients can send one request, compare replies and reserve medicine for pickup.
           </p>
-          <p class="showcase__stack">Java · Spring Boot · Liquibase · MySQL · React · TypeScript · Docker · Caddy</p>
+          <p class="showcase__copy">
+            I designed the MySQL schema and mapped each step in Excalidraw. We tracked database changes with
+            Liquibase alongside our Spring Boot code. I deployed the React client and Java backend with
+            Docker and set up HTTPS with Caddy.
+          </p>
           <a class="link-more" href="/work/suwalink/">
             Read case study <Icon name="arrow" />
           </a>
@@ -706,10 +719,9 @@ const timeline = [
           <div>
             <h3><a class="showcase__title-link" href="/work/flood-map/">Sri Lanka Flood Relief Map</a></h3>
             <p>
-              Real-time geospatial incident map built during Sri Lankan flooding to filter verified
-              SOS reports, missing counts, and rescue status across districts.
+              I prototyped a map of flood reports in Sri Lanka. Readers can filter verified SOS calls by
+              severity and check rescue status. I tried the same workflow in Next.js and Laravel.
             </p>
-            <span class="pair-card__meta">Next.js · TypeScript · Geospatial UI</span>
           </div>
         </article>
 
@@ -733,10 +745,9 @@ const timeline = [
           <div>
             <h3><a class="showcase__title-link" href="/work/dengue/">Sri Lankan Statistical Storyboards</a></h3>
             <p>
-              Interactive Streamlit data stories paired with automated Typst reports exploring
-              regional dengue patterns, rainfall anomalies, and wholesale market swings.
+              I used Streamlit to compare rainfall with vegetable prices at Dambulla a month later. A second
+              study examined regional dengue patterns. I automated the written reports with Typst.
             </p>
-            <span class="pair-card__meta">72 commits · Python · Streamlit · Typst</span>
           </div>
         </article>
       </div>

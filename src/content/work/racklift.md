@@ -6,7 +6,7 @@ ownership: Robotics & CAD Team Collaborator
 year: '2026'
 scale: 15 CAD Stages · 89 STL Parts · SLIoT
 stack: Parametric CAD · PETG · OrcaSlicer
-summary: A shelf-climbing robot with a two-stage fork that reaches into a storage rack.
+summary: We checked a shelf-climbing robot's 240 mm fork reach in CAD. I helped design the assembly and prepared PETG parts for printing.
 mockup: hardware
 address: RackLift 5 · Stage 15 WebGL CAD Timeline
 cover: /media/rack.webp

@@ -6,7 +6,7 @@ ownership: Full-Stack Developer
 year: '2025'
 scale: Multilingual Emergency SOS (EN/SI/TA)
 stack: Next.js · TypeScript · SQL · TanStack Query
-summary: A community reporting prototype that separates posting an incident from verifying it.
+summary: My Next.js prototype shows which incident reports in a live community feed still need verification.
 mockup: browser
 address: lifeline · emergency sos intake
 cover: /media/lifeline.webp

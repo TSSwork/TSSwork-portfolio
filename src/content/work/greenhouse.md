@@ -6,7 +6,7 @@ ownership: Primary Engineer · Acting Tech Lead
 year: 2024–2025
 scale: 600+ commits · 190+ migrations · 91 Pest tests
 stack: Laravel · React · TypeScript · MySQL · Redis
-summary: A month after we started, I went to train the farm workers. Their questions changed the next five months of the project.
+summary: I went to train the greenhouse crew a month after we started. Their questions changed the next five months of work, including how we recorded harvest corrections.
 mockup: browser
 address: greenhouse-saas · laravel + react + redis
 cover: /media/greenhouse-landing.webp

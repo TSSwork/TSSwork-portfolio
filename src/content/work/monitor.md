@@ -6,7 +6,7 @@ ownership: Independent Systems Tool
 year: '2026'
 scale: Rust · Ratatui · Live 12-Core Telemetry
 stack: Rust · Ratatui · sysinfo
-summary: A terminal dashboard that puts current resource use and recent history on the same screen.
+summary: A minute of CPU history stays visible beside a sortable process list in this Rust terminal monitor. I used Ratatui to draw the charts.
 mockup: terminal
 address: monitor_rattatui · fedora linux
 cover: /media/monitor.webp

@@ -6,7 +6,7 @@ ownership: Team Lead, Architect & PM
 year: '2025'
 scale: Best Project · 146/227 commits · 120+ tests
 stack: Spring Boot · MySQL · React · Docker
-summary: A professor’s difficulty finding a prescription became our course’s Best Project. We built a way to ask nearby pharmacies what they could supply before making the trip.
+summary: A professor had to call pharmacies one by one to find a medicine. I led the team that built a way to request prices and reserve a pickup. We won Best Project in our course.
 mockup: browser
 address: suwalink.lk · spring boot + react + caddy
 cover: /media/suwa.webp

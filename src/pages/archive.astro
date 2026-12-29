@@ -162,11 +162,10 @@ const archiveJsonLd = [
             <div class="work-card__body">
               <div class="work-card__meta">
                 <span>{data.field}</span>
-                <span>{data.scale || data.ownership || data.year || ''}</span>
+                <span>{data.year}</span>
               </div>
               <h2>{data.title}</h2>
               <p>{data.summary}</p>
-              <div class="work-card__stack">{data.stack}</div>
             </div>
           </a>
         );

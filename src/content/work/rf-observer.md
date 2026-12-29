@@ -6,7 +6,7 @@ ownership: Independent Hardware & Systems Build
 year: 2025–2026
 scale: Custom PCB · Firmware · Rust + .NET 10 Apps
 stack: Embedded C · KiCad · Rust · C# · Avalonia
-summary: I designed a receiver board and two desktop applications to see a 433 MHz signal change in real time.
+summary: I designed a 433 MHz receiver in KiCad and built desktop apps in Rust and C# to plot the pulses as they arrived.
 mockup: hardware
 address: RF Observer · /dev/ttyUSB0 · 433 MHz
 cover: /media/rf.webp

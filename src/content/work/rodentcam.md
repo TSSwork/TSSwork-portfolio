@@ -6,7 +6,7 @@ ownership: Systems & Provisioning Co-Lead
 year: 2025–2026
 scale: German Univ. Partner · Raspberry Pi 4
 stack: Raspberry Pi 4 · Linux · Go
-summary: A way to prepare and check a field camera without a monitor or keyboard attached to the device.
+summary: We built a browser console with a German university partner so researchers can test a Raspberry Pi field camera without attaching a keyboard or monitor.
 mockup: browser
 address: rodentcam.local · raspberry pi 4 diagnostics
 cover: /media/rodentcam.webp

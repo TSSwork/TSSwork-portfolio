@@ -6,7 +6,7 @@ ownership: Honours ML Coursework · UOC
 year: 2025–2026
 scale: Python · Jupyter · Neural Nets, NLP & RNNs
 stack: Python · Jupyter · NLP · RNNs
-summary: A series of notebooks tracing the path from supervised learning to models that process sequences.
+summary: I used Jupyter notebooks to inspect how Python models represent their inputs, including how recurrent networks handle sequences.
 mockup: mat
 address: ml-labs · neural networks & nlp
 cover: /prints/casette.svg

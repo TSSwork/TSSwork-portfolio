@@ -6,7 +6,7 @@ ownership: Systems Engineering
 year: '2025'
 scale: HTTP/1.1 + Gzip from Raw TCP in Rust
 stack: Rust · TCP · HTTP/1.1
-summary: A minimal local server that writes an HTTP response to an incoming TCP connection.
+summary: I wrote a TCP listener in Rust to see what a browser receives. It sends a minimal HTTP/1.1 response and keeps listening after connection errors.
 mockup: terminal
 address: rust-http-server · std::net::TcpListener
 cover: /prints/schematic-http.svg

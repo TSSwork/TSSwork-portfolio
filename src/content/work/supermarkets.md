@@ -6,7 +6,7 @@ ownership: Independent Full-Stack & Systems
 year: '2026'
 scale: Go · Typesense · PostgreSQL · Podman
 stack: Go · Playwright · Podman
-summary: A containerized price tracker for Sri Lankan supermarkets.
+summary: I used Playwright to collect prices from Sri Lankan supermarkets. My Go service converts pack sizes so shoppers can compare prices per kilogram or litre.
 mockup: browser
 address: mila.lk · go + typesense + podman
 cover: /media/supermarkets.webp

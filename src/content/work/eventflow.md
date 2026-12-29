@@ -6,7 +6,7 @@ ownership: Backend Systems Build
 year: '2025'
 scale: NestJS Monorepo · Apache Kafka · Docker
 stack: NestJS · KafkaJS · Docker
-summary: A small experiment in sending messages between a NestJS gateway and an authentication service.
+summary: I ran a Kafka broker in Docker to trace messages between a NestJS gateway and an authentication service.
 mockup: mat
 address: eventflow · kafka microservices
 cover: /prints/schematic-eventflow.svg

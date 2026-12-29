@@ -6,7 +6,7 @@ ownership: Hardware, CAD & Software Lead
 year: '2026'
 scale: 50 commits · 11 Printable STLs · SIMP TopOpt
 stack: Python · Arduino · Parametric CAD · AS5600
-summary: A modular physics instrument with a printable body, an angle sensor and a browser viewer that lets you take the assembly apart.
+summary: I designed 11 parts that fit together without glue and wrote Arduino firmware to read the instrument's angle sensor and photocells.
 mockup: hardware
 address: Mini-Spectrometer · FreeCAD + Arduino + Python
 cover: /media/spectro.webp

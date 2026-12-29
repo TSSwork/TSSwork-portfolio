@@ -6,7 +6,7 @@ ownership: Full-Stack Developer
 year: '2025'
 scale: Next.js · Hospitality & Booking
 stack: Next.js · TypeScript · Tailwind CSS
-summary: A lakeside hospitality site that gives visitors room to explore the property through photography.
+summary: I gave the lakeside hotel's photo collection its own page in Next.js so visitors can explore the rooms and river deck without loading every photo on arrival.
 mockup: mat
 address: lake-life-kantha · ambalangoda
 cover: /media/lake.webp

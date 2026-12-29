@@ -6,7 +6,7 @@ ownership: Sole Full-Stack Developer
 year: 2024–2025
 scale: 126 commits · 25 migrations · 30 controllers
 stack: Laravel · React · TypeScript · MySQL
-summary: A multi-store marketplace with separate tools for shoppers and branch staff.
+summary: I connected a React storefront to Laravel so shoppers can filter by price and save products. Branch staff manage listings and attendance separately.
 mockup: browser
 address: momo.lk · multi-store marketplace
 cover: /prints/greenhouse.svg

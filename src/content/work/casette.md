@@ -6,7 +6,7 @@ ownership: AI Architect & Full-Stack Lead
 year: 2025–2026
 scale: 274 commits · 85 automated tests
 stack: Laravel · PostgreSQL · pgvector · Ollama
-summary: A support assistant in English, Sinhala and Tamil, built around two limits I could measure directly — prompt size and memory on a shared server.
+summary: I used pgvector to select passages for a support assistant that answers in English, Sinhala and Tamil. Local embeddings kept costs down on a shared server.
 mockup: browser
 address: chatbot.momo.lk · trilingual rag + mcp
 cover: /media/casette-landing.webp

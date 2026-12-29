@@ -59,6 +59,15 @@
 }
 .dark-chapter .frame__bar:has(.tab-sweep) > button { color: var(--dark-text); }
 
+/* The same moving clip draws a rule below the paired projects' media. */
+.pair-card .frame__tab:is(.is-active, :hover) { background: none; }
+.pair-card .frame__bar:not(:has(.tab-sweep)) .is-active,
+.pair-card .frame__bar .tab-sweep {
+  background: linear-gradient(var(--text), var(--text)) bottom / 100% 2px no-repeat;
+}
+.pair-card .frame__bar .tab-sweep > span { display: none; }
+.pair-card .frame__bar:has(.tab-sweep) > button { color: var(--text); }
+
 .showcase__media .frame:focus-within {
   clip-path: none !important;
 }
@@ -90,13 +99,6 @@
   font-size: clamp(26px, 2.6vw, 38px);
   font-weight: 400;
   letter-spacing: 0.005em;
-}
-
-.editions .showcase__copy strong {
-  display: block;
-  margin-bottom: .4em;
-  font-weight: 600;
-  color: var(--text);
 }
 
 .editions {
@@ -316,7 +318,7 @@ html.perf-low .scene__perch {
     transition: transform 300ms var(--ease);
   }
 
-  .work-card:hover .work-card__thumb img {
+  .work-card:hover .work-card__thumb:not(.work-card__thumb--contain) img {
     transform: scale(1.045);
   }
 

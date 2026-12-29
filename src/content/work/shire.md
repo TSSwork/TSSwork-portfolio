@@ -6,7 +6,7 @@ ownership: Backend Architect · Think Tank Technologies
 year: '2025'
 scale: 129 commits · Fastify → NestJS Migration
 stack: NestJS · TypeScript · WebRTC · React
-summary: A virtual office where walking an avatar toward a colleague brings them into a conversation.
+summary: Walking up to a colleague in our virtual office starts a conversation. I moved the backend to NestJS as we added calls and a shared whiteboard.
 mockup: browser
 address: shire · 2d multiplayer virtual office
 cover: /media/shire.webp

@@ -6,7 +6,7 @@ ownership: Physics Instrumentation Lab
 year: '2026'
 scale: Keysight SCPI · Chebyshev Bode & FFT
 stack: Python · SCPI · Keysight instruments
-summary: Two views of a second-order Chebyshev filter, from a single pulse to a sweep across three decades of frequency.
+summary: I used Python to measure how a Chebyshev filter responds to a pulse and to a frequency sweep from 100 Hz to 100 kHz.
 mockup: hardware
 address: ph3039 · chebyshev bode & daq sweep
 cover: /media/cheb-bode.webp

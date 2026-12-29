@@ -6,7 +6,7 @@ ownership: Sole Full-Stack Developer
 year: '2025'
 scale: 82 commits · Google OAuth + Live FX
 stack: Laravel · React · Google OAuth
-summary: A directory for students comparing university programmes across countries and currencies.
+summary: Students can start with a subject or a country. I added live currency conversion so they can compare tuition fees across destinations.
 mockup: browser
 address: accelerate · university programme directory
 cover: /prints/suwalink.svg

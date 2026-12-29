@@ -6,7 +6,7 @@ ownership: Full-Stack Developer
 year: '2025'
 scale: ASP.NET Core · EF Core · React
 stack: Java · Spring Boot · SQL · Docker Compose
-summary: A Spring Boot exercise in separating household devices from the accounts that own them.
+summary: I split household devices and user accounts into separate Spring Boot services to study how they share ownership data.
 mockup: mat
 address: home-energy-tracker · asp.net core
 cover: /prints/schematic-energy.svg

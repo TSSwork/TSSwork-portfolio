@@ -6,7 +6,7 @@ ownership: Independent Embedded Build
 year: '2025'
 scale: 14 Animations · C + raylib + SSD1306
 stack: C · raylib · Arduino Uno · SSD1306
-summary: Fourteen animated expressions and effects, mirrored from a desktop window to a tiny OLED display.
+summary: I mirrored 14 animations from a raylib window to a 0.96-inch OLED through an Arduino Uno. A button on the board changes the expression.
 mockup: hardware
 address: oled-robot-face · raylib → arduino ssd1306
 cover: /media/avatar.webp

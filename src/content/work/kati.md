@@ -6,7 +6,7 @@ ownership: Firmware & Mechanical CAD Contributor
 year: '2026'
 scale: STM32H743 + ESP32-CAM · FEA TopOpt Chassis
 stack: STM32H743 · Embedded C/C++
-summary: Our team’s autonomous maze robot put navigation code on a microcontroller.
+summary: I contributed to the C and C++ firmware for our maze robot. An STM32H743 controls the motors while an ESP32-CAM handles vision.
 mockup: hardware
 address: KATI · Design 4 'Pocket' · Team Data_LABS
 cover: /media/kati.webp

@@ -6,7 +6,7 @@ ownership: Independent Linux Utility
 year: '2025'
 scale: Rootless Linux Package Utility
 stack: Bash · Fedora · Linux
-summary: A small command-line tool for installing, updating and removing AppImages in a user account.
+summary: My Bash tool registers AppImages in the Linux desktop launcher and tracks which files to remove on uninstall. It runs without root access.
 mockup: terminal
 address: appimage-manager · bash · fedora/linux
 cover: /media/appimage.webp

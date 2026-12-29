@@ -15,7 +15,7 @@ const headings =
   '.section-head h2, .journey h2, .faq-head h2, .disciplines h2, .showcase__title-link, .cv-col h3, .archive-strip h3';
 const captions = '.showcase__body, .pair-card > div:last-child, .timeline__item';
 const rows = '.ledger__row, .hw-note, .cv-row, .faq-item, .archive-strip';
-const captionParts = ':scope > :is(p, .link-more, .pair-card__meta), :scope > h3:not(:has(a))';
+const captionParts = ':scope > :is(p, .link-more), :scope > h3:not(:has(a))';
 
 let homeCleanup: (() => void) | undefined;
 

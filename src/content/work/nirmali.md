@@ -6,7 +6,7 @@ ownership: Sole Full-Stack Developer
 year: 2024–2025
 scale: 80 commits · Archived-Record PDF Engine
 stack: Laravel · React · PM2
-summary: An invoicing system that can still generate a past invoice when a related record has been archived.
+summary: I changed the Laravel invoice generator so staff can reprint a bill after they archive the customer's record.
 mockup: browser
 address: nirmali-invoicy · billing & pdf engine
 cover: /prints/schematic-energy.svg
