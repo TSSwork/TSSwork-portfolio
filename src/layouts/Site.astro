@@ -7,6 +7,7 @@ import '@fontsource/instrument-sans/latin-600.css';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 import '../styles/motion.css';
+import ImageViewer from '../components/ImageViewer.astro';
 import Icon from '../components/Icon.astro';
 import { buildJsonLd } from '../lib/seo';
 
@@ -305,6 +306,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
         </div>
       </div>
     </footer>
+    <ImageViewer />
 
     <script>
       import { initSiteMotion } from '../scripts/motion';

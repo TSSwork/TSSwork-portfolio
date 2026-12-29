@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog id="viewer" aria-label="Project images" data-lenis-prevent>
+  <form method="dialog">
+    <a target="_blank" rel="noreferrer">Full resolution <Icon name="out" /></a>
+    <button aria-label="Close viewer" autofocus><Icon name="close" size={24} /></button>
+  </form>
+  <div class="viewer-image"></div>
+  <div class="viewer-controls">
+    <button aria-label="Previous image"><Icon name="arrow" size={24} /></button>
+    <p aria-live="polite" aria-atomic="true"></p>
+    <button aria-label="Next image"><Icon name="arrow" size={24} /></button>
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
+  const frame = viewer.querySelector<HTMLElement>('.viewer-image')!;
+  const original = viewer.querySelector('a')!;
+  const caption = viewer.querySelector('p')!;
+  const [previous, next] = viewer.querySelectorAll<HTMLButtonElement>('.viewer-controls button');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let images: HTMLImageElement[] = [];
+  let current = 0;
+
+  function display(step = 0) {
+    current = (current + step + images.length) % images.length;
+    const source = images[current];
+    const image = new Image();
+    image.alt = source.alt;
+    original.href = image.src = source.currentSrc || source.src;
+    frame.replaceChildren(image);
+    caption.textContent = `${current + 1} / ${images.length}  ·  ${source.alt}`;
+    previous.hidden = next.hidden = images.length < 2;
+    if (step && motion.matches) {
+      image.animate([{ opacity: .2, transform: `translateX(${step * 28}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: 230, easing: 'ease-out' });
+    }
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-expand], .case-gallery a').forEach((link) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const group = link.closest('.frame, .case-gallery')!;
+      images = Array.from(group.querySelectorAll('img'));
+      current = images.indexOf(link.querySelector('img')!);
+      display();
+      const box = link.getBoundingClientRect();
+      viewer.showModal();
+      if (motion.matches) {
+        const x = box.left + box.width / 2 - innerWidth / 2;
+        const y = box.top + box.height / 2 - innerHeight / 2;
+        viewer.animate([
+          { transform: `translate(${x}px, ${y}px) scale(${box.width / viewer.clientWidth})`, opacity: .4 },
+          { transform: 'none', opacity: 1 },
+        ], { duration: 320, easing: 'cubic-bezier(.2,.75,.22,1)' });
+      }
+    });
+  });
+
+  previous.addEventListener('click', () => display(-1));
+  next.addEventListener('click', () => display(1));
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') display(1);
+    if (event.key === 'ArrowLeft') display(-1);
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer || event.target === frame) viewer.close();
+  });
+  viewer.addEventListener('close', () => frame.replaceChildren());
+
+  let touchStart: Touch | undefined;
+  viewer.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+  });
+  viewer.addEventListener('touchend', event => {
+    if (!touchStart || images.length === 1) return;
+    const dx = event.changedTouches[0].clientX - touchStart.clientX;
+    const dy = event.changedTouches[0].clientY - touchStart.clientY;
+    if (Math.abs(dx) > Math.max(55, 2 * Math.abs(dy))) display(dx < 0 ? 1 : -1);
+    touchStart = undefined;
+  });
+</script>
+
+<style>
+  :global(html:has(#viewer[open])) { overflow: hidden; }
+  dialog {
+    background: transparent;
+    color: var(--dark-text);
+    width: min(96vw, 1600px);
+    max-width: none;
+    max-height: 100dvh;
+    padding: 0;
+    border: none;
+  }
+  dialog::backdrop { background: rgba(13, 22, 28, .96); }
+  form, .viewer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px;
+    font-size: 14px;
+  }
+  a, button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    gap: 8px;
+    transition: color 180ms var(--ease);
+  }
+  dialog :focus-visible { outline-color: var(--dark-accent); }
+  a:hover, button:hover { color: var(--dark-accent); }
+  .viewer-image :global(img) {
+    margin-inline: auto;
+    max-height: calc(100dvh - 176px);
+    object-fit: contain;
+  }
+  .viewer-controls button:first-child { transform: rotate(180deg); }
+  p { margin-inline: auto; max-width: 75ch; text-align: center; text-wrap: pretty; }
+</style>

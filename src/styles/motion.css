@@ -201,3 +201,38 @@
 
   .work-card:hover h2, .work-card:focus-visible h2 { color: var(--accent); }
 }
+
+[data-expand] {
+  display: block;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+[data-expand]:focus-visible {
+  outline-offset: -4px;
+}
+
+.expand-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--surface);
+  background: #112f40;
+  border-radius: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .expand-icon {
+    opacity: 0;
+    transform: scale(.85);
+    transition: opacity 175ms var(--ease), transform 240ms var(--ease);
+  }
+  [data-expand]:is(:hover, :focus-visible) .expand-icon {
+    opacity: 1;
+    transform: none;
+  }
+}

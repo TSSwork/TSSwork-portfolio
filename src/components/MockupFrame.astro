@@ -50,7 +50,19 @@ const contain = kind === 'hardware' || kind === 'terminal';
             aria-label={slide.alt}
           />
         ) : (
-          <img src={slide.src} alt={slide.alt} loading={idx === 0 && id.startsWith('case-') ? 'eager' : 'lazy'} decoding="async" />
+          <a href={slide.src} data-expand target="_blank" rel="noreferrer" title="Enlarge image">
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              loading={idx === 0 && id.startsWith('case-') ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <span class="expand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14" />
+              </svg>
+            </span>
+          </a>
         )}
       </div>
     ))}
