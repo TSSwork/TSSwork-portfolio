@@ -89,7 +89,7 @@ function sunrise() {
         ease: 'sine.inOut',
       }),
     );
-    onPerfDegrade(() => wingTweens.forEach((tw) => tw.kill()));
+    return onPerfDegrade(() => wingTweens.forEach((tw) => tw.kill()));
   }
 }
 
@@ -153,7 +153,7 @@ function initHome() {
   const media = gsap.matchMedia();
 
   media.add(motion, () => {
-    if (!location.hash && scrollY < 120) sunrise();
+    const stopSunrise = !location.hash && scrollY < 120 ? sunrise() : undefined;
 
     // Pure GPU-composited hero scroll parallax (no SVG re-rasterization; WebP textures + sky layer).
     const heroScroll = gsap
@@ -235,6 +235,7 @@ function initHome() {
       const copy = body.querySelectorAll(captionParts);
       if (!copy.length) return;
       gsap.from(copy, {
+        immediateRender: false,
         y: 16,
         opacity: 0,
         duration: 0.45,
@@ -267,6 +268,7 @@ function initHome() {
 
     const stopAnswers = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-item'), animateAnswer);
     return () => {
+      stopSunrise?.();
       stopOnDegrade();
       stopCoast();
       stopAnswers.forEach((stop) => stop());

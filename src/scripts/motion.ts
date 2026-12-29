@@ -158,14 +158,13 @@ function initScrollChoreography() {
       .toArray<HTMLElement>(selector)
       .filter((el) => el.getBoundingClientRect().top > foldCutoff);
     if (!items.length) return;
-    gsap.set(items, { opacity: 0, y });
     ScrollTrigger.batch(items, {
       start: 'top 96%',
       once: true,
       onEnter: (batch) => {
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
+        gsap.from(batch, {
+          opacity: 0,
+          y,
           duration: 0.48,
           stagger,
           ease: 'power3.out',
@@ -203,10 +202,12 @@ function initScrollChoreography() {
 export function teardownSiteMotion() {
   activeCleanup?.();
   activeCleanup = undefined;
-  ScrollTrigger.getAll().forEach((st) => st.kill());
+  window.clearTimeout(refreshTimer);
 }
 
 export function initSiteMotion() {
+  // Home may already have registered triggers during this same astro:page-load.
+  // Only revert the site context, never the global ScrollTrigger registry.
   teardownSiteMotion();
 
   document.querySelectorAll<HTMLElement>('[role=tablist]').forEach(initTabs);
