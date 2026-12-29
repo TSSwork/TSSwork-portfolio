@@ -57,10 +57,18 @@ media.add(motion, () => {
     .from('.transmission path', { opacity: 0, scale: .55, transformOrigin: 'center', stagger: .08, duration: .25 }, .12)
     .from('.waveform', { drawSVG: '0%', duration: .72 }, .24);
 
-  // On narrow screens the prints are too tall to stack. Unroll them in place.
-  document.querySelectorAll<HTMLElement>('.showcase__media, .pair-card .frame').forEach((frame) => {
-    if (frame.closest('.editions')) return;
-    revealPrint(frame);
+  document.querySelectorAll<HTMLElement>('.showcase__media .frame').forEach(revealPrint);
+
+  // Open each pair from the spine, then let the reader scroll past the captions.
+  document.querySelectorAll<HTMLElement>('.pair-grid').forEach((pair) => {
+    pair.querySelectorAll<HTMLElement>('.pair-card').forEach((card, i) => {
+      const side = i === 0 ? -1 : 1;
+      gsap.from(card, {
+        xPercent: side * 5, y: 66, rotation: side * 3, scale: .93,
+        transformOrigin: i ? 'left bottom' : 'right bottom', ease: 'power1.out',
+        scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 55%', scrub: .32 },
+      });
+    });
   });
 
   // Stop the trace at each date as the reader passes it.
@@ -75,16 +83,41 @@ media.add(motion, () => {
     });
   });
 
-  document.querySelectorAll<HTMLElement>('.section-head h2, .journey h2, .faq-head h2, .disciplines h2').forEach((heading) => {
-    const split = SplitText.create(heading, { type: 'words', tag: 'span', mask: 'words' });
-    gsap.from(split.words, {
-      yPercent: 105, duration: .76, ease: 'power3.out', stagger: .075,
-      scrollTrigger: { trigger: heading, start: 'top 93%', once: true },
-      onComplete: () => split.revert(),
+  document.querySelectorAll<HTMLElement>(
+    '.section-head h2, .journey h2, .faq-head h2, .disciplines h2, .showcase__title-link, .cv-col h3, .archive-strip h3'
+  ).forEach((heading) => {
+    const split = SplitText.create(heading, { type: 'words,chars', tag: 'span', mask: 'words' });
+    gsap.from(split.chars, {
+      yPercent: 112, rotation: 6, duration: .62, ease: 'power3.out',
+      stagger: { amount: Math.min(.48, split.chars.length * .025) },
+      scrollTrigger: { trigger: heading, start: 'top 97%', toggleActions: 'play none none reset' },
     });
   });
 
-  return stopCoast;
+  document.querySelectorAll<HTMLElement>('.showcase__body, .pair-card > div:last-child, .timeline__item').forEach((body) => {
+    const copy = body.querySelectorAll(':scope > :is(p, .link-more, .pair-card__meta), :scope > h3:not(:has(a))');
+    if (!copy.length) return;
+    gsap.from(copy, {
+      y: 22, opacity: 0, duration: .55, stagger: .09, ease: 'power2.out',
+      scrollTrigger: { trigger: body, start: 'top 98%', toggleActions: 'play none none reset' },
+    });
+  });
+
+  // Separate triggers keep the order natural when the grids become a single column.
+  document.querySelectorAll<HTMLElement>('.ledger__row, .hw-note, .cv-row, .faq-item, .archive-strip').forEach((row) => {
+    gsap.from(row, {
+      x: row.matches('.ledger__row') ? -32 : 0,
+      y: row.matches('.ledger__row') ? 0 : 28,
+      opacity: .15, duration: .58, ease: 'power3.out',
+      delay: row.matches('.hw-note') ? Array.from(row.parentElement!.children).indexOf(row) * .1 : 0,
+      scrollTrigger: { trigger: row, start: 'clamp(top 92%)', toggleActions: 'play none none reset' },
+    });
+  });
+  const stopAnswers = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-item'), animateAnswer);
+  return () => {
+    stopCoast();
+    stopAnswers.forEach(stop => stop());
+  };
 });
 
 function revealPrint(frame: HTMLElement) {
@@ -97,18 +130,60 @@ function revealPrint(frame: HTMLElement) {
   });
 }
 
-media.add(motion + ' and (max-width: 980px)', () => {
-  document.querySelectorAll<HTMLElement>('.editions .showcase__media').forEach(revealPrint);
-});
-
 media.add(motion + ' and (min-width: 981px) and (min-height: 730px)', () => {
-  const sheets = gsap.utils.toArray<HTMLElement>('.editions .showcase');
-  sheets.slice(1).forEach((next, i) => {
-    // Measure the incoming sheet while it is still in normal flow.
-    gsap.to(sheets[i].children, {
-      scale: .93, rotation: i ? 1.5 : -1.5, opacity: .25,
-      transformOrigin: '50% 0%', ease: 'none',
-      scrollTrigger: { trigger: next, start: 'top 66%', end: 'top 100px', scrub: true },
+  document.querySelectorAll('.editions').forEach((stack) => {
+    const sheets = stack.querySelectorAll<HTMLElement>('.showcase');
+    sheets.forEach((next, i) => {
+      if (i === 0) return;
+      // The outer sheet stays opaque while the outgoing print recedes.
+      gsap.to(sheets[i - 1].children, {
+        scale: .93, rotation: i % 2 ? -1.5 : 1.5, opacity: .25,
+        transformOrigin: '50% 0%', ease: 'none',
+        scrollTrigger: { trigger: next, start: 'top 66%', end: 'top 100px', scrub: true },
+      });
     });
   });
 });
+
+// Keep native details semantics. Hold the answer open only until its closing
+// animation finishes, and reverse from the current height on a second click.
+function animateAnswer(item: HTMLDetailsElement) {
+  const summary = item.querySelector('summary')!;
+  const text = item.querySelector('p')!;
+  let expanded = item.open;
+  let slide: Animation | undefined;
+  let ink: Animation | undefined;
+
+  function finish() {
+    item.open = expanded;
+    slide?.cancel();
+    ink?.cancel();
+    item.removeAttribute('data-closing');
+    slide = ink = undefined;
+  }
+  function toggle(event: MouseEvent) {
+    event.preventDefault();
+    const start = item.offsetHeight;
+    expanded = !expanded;
+    slide?.cancel();
+    ink?.cancel();
+    item.open = true;
+    item.toggleAttribute('data-closing', !expanded);
+    const end = expanded ? item.offsetHeight : summary.offsetHeight + (item.offsetHeight - item.clientHeight);
+    slide = item.animate([{ height: start + 'px' }, { height: end + 'px' }], {
+      duration: expanded ? 390 : 285, easing: 'cubic-bezier(.22,.8,.26,1)',
+    });
+    ink = text.animate([
+      { opacity: 0, transform: 'translateY(-12px)' },
+      { opacity: 1, transform: 'none' },
+    ], {
+      duration: expanded ? 340 : 180, direction: expanded ? 'normal' : 'reverse', fill: 'both',
+    });
+    slide.onfinish = finish;
+  }
+  summary.addEventListener('click', toggle);
+  return () => {
+    summary.removeEventListener('click', toggle);
+    if (slide) finish();
+  };
+}
