@@ -1,102 +1,155 @@
 import { gsap } from 'gsap';
+import { isPerfDegraded, onPerfDegrade } from './perfGuard';
 
-// All pivots are in the woodblock's 900 × 720 coordinate system.
+// GPU-composited hero interaction: moves whole textured layers (sky, bough WebP, kingfisher layer)
+// instead of re-tessellating 4,423 inline SVG branch paths on the CPU every frame.
 export function animateCoast(hero: HTMLElement) {
-  const follows = [
-    { target: '.sun-drift', x: -42, y: -28, time: 1 },
-    { target: '.cloudbank', x: -65, y: -16, time: .85 },
-    { target: '.kingfisher', pivot: '463 465', turn: 4, time: .52 },
-    { target: '.wing', pivot: '490 270', turn: -6, time: .78 },
-    { target: '.tail', pivot: '566 430', turn: -9, time: .68 },
-    { target: '.branch-crown', pivot: '822 125', turn: 11, time: 1 },
-    { target: '.branch-buds', pivot: '822 235', turn: -14, time: .8 },
-    { target: '.branch-edge', pivot: '853 388', turn: 11, time: .84 },
-    { target: '.branch-sprig', pivot: '261 568', turn: 9, time: .7 },
-    { target: '.branch-flowers', pivot: '161 665', turn: -12, time: 1 },
-    { target: '.branch-leaves', pivot: '851 375', turn: -10, time: .74 },
-  ].map(({ target, pivot, turn, x = 0, y = 0, time }) => {
-    const settings = { duration: time, ease: 'power3.out' };
-    if (pivot && turn) {
-      gsap.set(target, { svgOrigin: pivot });
-      const rotate = gsap.quickTo(target, 'rotation', settings);
-      return (dx: number, dy: number) => rotate(turn * (target === '.kingfisher' ? -dy : dx * .78 + dy * .4));
-    }
-    const moveX = gsap.quickTo(target, 'x', settings);
-    const moveY = gsap.quickTo(target, 'y', settings);
-    return (dx: number, dy: number) => { moveX(dx * x); moveY(dy * y); };
-  });
+  if (isPerfDegraded()) return () => {};
+
+  const sunX = gsap.quickTo('.sun-drift', 'x', { duration: 0.9, ease: 'power3.out' });
+  const sunY = gsap.quickTo('.sun-drift', 'y', { duration: 0.9, ease: 'power3.out' });
+  const cloudX = gsap.quickTo('.cloudbank', 'x', { duration: 0.8, ease: 'power3.out' });
+  const cloudY = gsap.quickTo('.cloudbank', 'y', { duration: 0.8, ease: 'power3.out' });
+  const boughRot = gsap.quickTo('.scene__bough', 'rotation', { duration: 0.85, ease: 'power3.out' });
+  const boughX = gsap.quickTo('.scene__bough', 'x', { duration: 0.85, ease: 'power3.out' });
+  const fisherRot = gsap.quickTo('.scene__fisher-wrap', 'rotation', { duration: 0.55, ease: 'power3.out' });
+  const fisherY = gsap.quickTo('.scene__fisher-wrap', 'y', { duration: 0.55, ease: 'power3.out' });
+
+  gsap.set('.scene__bough', { transformOrigin: '94% 38%' });
+  gsap.set('.scene__fisher-wrap', { transformOrigin: '60% 62%' });
 
   const blink = gsap.to('.eye', {
-    svgOrigin: '369 190', scaleY: .08, duration: .11, repeat: 1, yoyo: true, paused: true,
+    svgOrigin: '369 190',
+    scaleY: 0.08,
+    duration: 0.11,
+    repeat: 1,
+    yoyo: true,
+    paused: true,
   });
 
-  // Each petal starts on a real bloom. Keep the travel in scene coordinates
-  // so rotating a petal doesn't rotate its entire flight path.
+  // 6 lightweight drifting blossom petals (paused automatically when hero scrolls off-screen).
   const starts = [[769, 90], [806, 370], [253, 590], [817, 218], [809, 77], [161, 660]];
   const wind = gsap.timeline({ paused: true });
   gsap.utils.toArray<SVGUseElement>('.petal').forEach((petal, i) => {
     const [x, y] = starts[i % starts.length];
     const low = x < 400;
-    const reach = low ? 255 + 19 * i : -390 - 24 * i;
-    const lift = low ? -128 - i * 8 : 70 + i * 5;
-    const scale = .7 + (i % 4) * .16;
-    wind.set(petal, { x, y, rotation: i * 50, opacity: 0, scale }, 0)
-      .to(petal, {
-        keyframes: [
-          { x: x + reach * .2, y: y + lift * .48, rotation: 140, opacity: 1, duration: .45, ease: 'power1.out' },
-          { x: x + reach * .59, y: y + lift, rotation: 335, scaleX: -scale, duration: .85, ease: 'sine.inOut' },
-          { x: x + reach, y: y + lift + 198, rotation: 550, scaleX: scale, opacity: 0, duration: 1.16, ease: 'power1.in' },
-        ],
-      }, (i * 7 % 12) * .085);
+    const reach = low ? 255 + 24 * i : -380 - 28 * i;
+    const lift = low ? -120 - i * 10 : 68 + i * 6;
+    const scale = 0.72 + (i % 3) * 0.16;
+    wind
+      .set(petal, { x, y, rotation: i * 55, opacity: 0, scale }, 0)
+      .to(
+        petal,
+        {
+          keyframes: [
+            { x: x + reach * 0.22, y: y + lift * 0.48, rotation: 140, opacity: 1, duration: 0.45, ease: 'power1.out' },
+            { x: x + reach * 0.6, y: y + lift, rotation: 330, scaleX: -scale, duration: 0.82, ease: 'sine.inOut' },
+            { x: x + reach, y: y + lift + 190, rotation: 530, scaleX: scale, opacity: 0, duration: 1.1, ease: 'power1.in' },
+          ],
+        },
+        i * 0.16,
+      );
   });
 
-  // Cache hero bounds on enter/resize so pointermove never forces synchronous layout reads.
+  let heroVisible = true;
   let heroRect = hero.getBoundingClientRect();
   const refreshRect = () => {
     heroRect = hero.getBoundingClientRect();
   };
 
-  // Touch browsers send pointerleave immediately after a quick tap. Give the
-  // pose time to register and keep the blink independent of the opening breeze.
-  const settleTouch = gsap.delayedCall(.48, settle).pause();
+  function applyPose(dx: number, dy: number) {
+    sunX(dx * -34);
+    sunY(dy * -22);
+    cloudX(dx * -52);
+    cloudY(dy * -14);
+    boughRot(dx * 1.4 + dy * 0.8);
+    boughX(dx * 8);
+    fisherRot(-dy * 2.2 + dx * 0.9);
+    fisherY(dy * 6);
+  }
+
+  function settle() {
+    applyPose(0, 0);
+  }
+
+  // Throttle pointer updates to at most one per animation frame (zero wasted redundant work).
+  let rafId = 0;
+  let pendingDx = 0;
+  let pendingDy = 0;
+  const settleTouch = gsap.delayedCall(0.48, settle).pause();
+
   function move(event: PointerEvent) {
+    if (!heroVisible || isPerfDegraded()) return;
     const touch = event.pointerType === 'touch';
     if (touch && (event.type !== 'pointerdown' || (event.target as Element).closest('a,button'))) return;
     if (!heroRect.width || !heroRect.height) refreshRect();
-    const dx = (event.clientX - heroRect.left) * 2 / heroRect.width - 1;
-    const dy = (event.clientY - heroRect.top) * 2 / heroRect.height - 1;
-    follows.forEach(follow => follow(dx, dy));
+    pendingDx = ((event.clientX - heroRect.left) * 2) / heroRect.width - 1;
+    pendingDy = ((event.clientY - heroRect.top) * 2) / heroRect.height - 1;
+    if (!rafId) {
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        applyPose(pendingDx, pendingDy);
+      });
+    }
     if (touch) settleTouch.restart(true);
-    if (dx > -.12 || touch) {
+    if (pendingDx > -0.12 || touch) {
       if (touch || !wind.isActive()) blink.restart();
       if (!wind.isActive()) wind.restart();
     }
   }
 
-  function settle() { follows.forEach(follow => follow(0, 0)); }
   function leave(event: PointerEvent) {
     if (event.pointerType !== 'touch') settle();
   }
-  // On short phones the illustration can start below the fold.
-  const opening = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < .35) return;
-    opening.disconnect();
-    if (!wind.isActive()) wind.play(0);
-  }, { threshold: .35 });
+
+  // Pause hero animations completely when scrolled off-screen to preserve 60fps everywhere below.
+  const visObserver = new IntersectionObserver(
+    ([entry]) => {
+      heroVisible = entry.isIntersecting;
+      if (!heroVisible) {
+        wind.pause();
+        blink.pause();
+      }
+    },
+    { threshold: 0.05 },
+  );
+  visObserver.observe(hero);
+
+  const opening = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.35 || isPerfDegraded()) return;
+      opening.disconnect();
+      if (!wind.isActive()) wind.play(0);
+    },
+    { threshold: 0.35 },
+  );
   if (matchMedia('(pointer: coarse)').matches && !location.hash) {
     opening.observe(hero.querySelector('.scene')!);
   }
+
+  const stopOnDegrade = onPerfDegrade(() => {
+    wind.pause(0).kill();
+    blink.pause(0).kill();
+    settle();
+  });
+
   hero.addEventListener('pointerenter', refreshRect, { passive: true });
   hero.addEventListener('pointermove', move, { passive: true });
   hero.addEventListener('pointerdown', move, { passive: true });
   hero.addEventListener('pointerleave', leave, { passive: true });
   window.addEventListener('resize', refreshRect, { passive: true });
+
   return () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    stopOnDegrade();
     hero.removeEventListener('pointerenter', refreshRect);
     hero.removeEventListener('pointermove', move);
     hero.removeEventListener('pointerdown', move);
     hero.removeEventListener('pointerleave', leave);
     window.removeEventListener('resize', refreshRect);
+    visObserver.disconnect();
     opening.disconnect();
+    wind.kill();
+    blink.kill();
   };
 }

@@ -91,15 +91,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Subtle paper grain without yellowing the page */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background: url('/prints/washi.webp');
-  opacity: .055;
+/* Pre-blended warm washi paper tile: exact tactile grain with zero fixed overlay or blend-mode overdraw */
+body {
+  background: var(--bg) url('/prints/washi-paper.webp') repeat;
 }
 
 h1,
@@ -484,24 +478,27 @@ h3 {
   width: clamp(555px, 58vw, 1040px);
   aspect-ratio: 5 / 4;
   pointer-events: none;
+  contain: layout style paint;
 }
 
 .scene img,
 .scene svg,
-.scene__perch {
+.scene__perch,
+.scene__fisher-wrap {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
+.scene__bough,
+.scene__fisher-wrap {
+  will-change: transform;
+}
+
 .scene__fisher {
   transform: scale(.82);
   transform-origin: 73% 65%;
-}
-
-.scene__perch {
-  mask-image: linear-gradient(transparent, black 7%);
 }
 
 .scene__sky {

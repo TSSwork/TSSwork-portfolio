@@ -85,10 +85,6 @@
     border-bottom: 0;
   }
 
-  .editions .showcase > * {
-    will-change: transform, opacity;
-  }
-
   .editions:has(:focus-visible) .showcase {
     position: relative;
     top: auto;
@@ -98,6 +94,19 @@
     transform: none !important;
     opacity: 1 !important;
   }
+}
+
+/* Adaptive 30fps performance guard: strip heavy ambient effects automatically on constrained GPUs */
+html.perf-low .scene__breeze,
+html.perf-low .scene__bough,
+html.perf-low .scene__fisher-wrap,
+html.perf-low .scene__sky,
+html.perf-low .scene__sea,
+html.perf-low .scene__perch {
+  will-change: auto;
+}
+html.perf-low .scene__breeze {
+  display: none;
 }
 
 .scroll-progress {

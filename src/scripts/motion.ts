@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isPerfDegraded, onPerfDegrade, startPerfGuard } from './perfGuard';
 
 gsap.registerPlugin(ScrollTrigger);
 // Required by Lenis + GSAP so frame-time spikes never jump scroll sync.
@@ -219,14 +220,33 @@ export function initSiteMotion() {
 
   const mm = gsap.matchMedia();
   mm.add(preference.media, () => {
-    const lenis = new Lenis({
-      lerp: 0.1,
-      wheelMultiplier: 0.95,
-      smoothWheel: true,
-    });
-    const tick = (t: number) => lenis.raf(t * 1000);
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(tick);
+    startPerfGuard();
+
+    let lenis: Lenis | undefined;
+    let tick: ((t: number) => void) | undefined;
+
+    function destroyLenis() {
+      if (tick) {
+        gsap.ticker.remove(tick);
+        tick = undefined;
+      }
+      lenis?.destroy();
+      lenis = undefined;
+    }
+
+    if (!isPerfDegraded()) {
+      lenis = new Lenis({
+        lerp: 0.12,
+        wheelMultiplier: 0.95,
+        smoothWheel: true,
+      });
+      tick = (t: number) => lenis?.raf(t * 1000);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(tick);
+    }
+
+    // If live FPS ever dips toward 30fps, hand scroll straight to the native GPU compositor thread.
+    const stopPerf = onPerfDegrade(destroyLenis);
 
     initScrollChoreography();
 
@@ -258,18 +278,22 @@ export function initSiteMotion() {
       if (link.hash !== location.hash) history.pushState(null, '', link.hash);
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
-      lenis.resize();
-      lenis.scrollTo(target, {
-        duration: 0.9,
-        immediate: !event.detail,
-        easing: gsap.parseEase('power2.inOut'),
-      });
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(target, {
+          duration: 0.85,
+          immediate: !event.detail,
+          easing: gsap.parseEase('power2.inOut'),
+        });
+      } else {
+        target.scrollIntoView({ behavior: event.detail ? 'smooth' : 'auto' });
+      }
     }
     document.addEventListener('click', navigate);
     return () => {
+      stopPerf();
       document.removeEventListener('click', navigate);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      destroyLenis();
     };
   });
 

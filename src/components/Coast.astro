@@ -1,9 +1,9 @@
 ---
 import { readFileSync } from 'node:fs';
 
-// Keep the original prints addressable and embed their layer groups in this
-// build. Cached standalone images may predate the animation targets.
-const bough = readFileSync('public/prints/bough.svg', 'utf8');
+// Pre-rasterized @2x WebP textures for the 4,423-path bough & 499-path coast eliminate
+// CPU SVG re-tessellation on every animation frame while keeping the lightweight
+// 296-path kingfisher alive for subtle hover tilt and blink.
 const fisher = readFileSync('public/prints/fisher.svg', 'utf8');
 const flock = [[170, 196, 0.94], [86, 262, 0.61], [231, 223, 0.48], [238, 123, 0.48]];
 const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.78], [61, 404, 0.62]];
@@ -36,10 +36,12 @@ const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.7
       ))}
     </g>
   </svg>
-  <img class="scene__sea" src="/prints/coast.svg" alt="" fetchpriority="high" width="900" height="720" />
+  <img class="scene__sea" src="/prints/coast.webp" alt="" fetchpriority="high" decoding="async" width="900" height="720" />
   <div class="scene__perch">
-    <Fragment set:html={bough} />
-    <Fragment set:html={fisher} />
+    <img class="scene__bough" src="/prints/bough.webp" alt="" fetchpriority="high" decoding="async" width="900" height="720" />
+    <div class="scene__fisher-wrap">
+      <Fragment set:html={fisher} />
+    </div>
   </div>
   <svg class="scene__breeze" viewBox="0 0 900 720" aria-hidden="true">
     <defs>
@@ -49,8 +51,8 @@ const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.7
         <path fill="#b33a26" d="M-1 -2L-8 -19L-2 -9L-3 -20L0 -8L6 -16Z" />
       </g>
     </defs>
-    {Array.from({length: 12}, (_, i) => (
-      <use class="petal" href="#blossom" color={['#ffb59b','#ec745f','#ffe0be'][i % 3]} />
+    {Array.from({ length: 6 }, (_, i) => (
+      <use class="petal" href="#blossom" color={['#ffb59b', '#ec745f', '#ffe0be'][i % 3]} />
     ))}
   </svg>
 </div>
