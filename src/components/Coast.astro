@@ -1,0 +1,42 @@
+---
+const flock = [[170, 196, 0.94], [86, 262, 0.61], [231, 223, 0.48], [238, 123, 0.48]];
+const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.78], [61, 404, 0.62]];
+---
+
+<div class="scene" role="img" aria-label="Woodblock coastal illustration of a kingfisher perched on a flowering branch above sailboats.">
+  <svg class="scene__sky" viewBox="0 0 900 720" aria-hidden="true">
+    <defs>
+      <linearGradient id="sunrise" x2="0" y2="1">
+        <stop stop-color="#c73620" />
+        <stop offset="1" stop-color="#e77643" />
+      </linearGradient>
+      <path id="mist" fill="#f6e9cc" d="M-145 2Q-82 0 -68 -3Q-50 -16 -28 -9Q-16 -24 3 -18Q23 -41 44 -25Q51 -18 48 -13Q85 -16 91 -5L154 -2Q98 3 -145 2M-94 9L117 7L59 11Z" />
+    </defs>
+    <circle class="sun" cx="501" cy="267" r="207" fill="url(#sunrise)" />
+    {clouds.map(([x, y, scale]) => (
+      <g transform={`translate(${x} ${y}) scale(${scale})`}>
+        <use class="cloud" href="#mist" />
+      </g>
+    ))}
+    <g class="flock" fill="#112f40">
+      {flock.map(([x, y, scale]) => (
+        <g transform={`translate(${x} ${y}) scale(${scale}) rotate(-12)`}>
+          <path d="M-35 -14Q-10 -12 0 1Q8 -8 32 -6Q9 -4 0 8Q-9 -6 -35 -14Z" />
+        </g>
+      ))}
+    </g>
+  </svg>
+  <img class="scene__sea" src="/prints/coast.svg" alt="" fetchpriority="high" width="900" height="720" />
+  <div class="scene__perch">
+    <img src="/prints/bough.svg" alt="" fetchpriority="high" width="900" height="720" />
+    <img class="scene__fisher" src="/prints/fisher.svg" alt="" fetchpriority="high" width="900" height="720" />
+  </div>
+  <svg class="scene__breeze" viewBox="0 0 900 720" aria-hidden="true">
+    {[[769,124],[828,140],[736,105],[768,146],[861,372],[810,361]].map(([x,y], i) => (
+      <g transform={`translate(${x} ${y}) rotate(${57 * i})`}>
+        <path class="petal" fill={i % 2 ? '#f09b7c' : '#ffd2ad'} stroke="#873d33" stroke-width=".85"
+          d="M0 0C-19 -8 -17 -27 -6 -21L-4 -17C6 -27 9 -13 0 0Z" />
+      </g>
+    ))}
+  </svg>
+</div>

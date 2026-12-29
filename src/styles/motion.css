@@ -1,0 +1,157 @@
+/* Foreground and background use different scales of movement. */
+.dark-chapter {
+  scroll-margin-top: clamp(184px, 20vw, 450px);
+}
+
+.petal {
+  opacity: 0;
+}
+
+.hero h1 > span {
+  padding: .085em .08em 0 0;
+  margin: -.085em -.08em 0 0;
+}
+
+.tab-btn, .frame__tab {
+  position: relative;
+}
+
+.tab-btn.is-active::after, .frame__tab.is-active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.showcase__media:focus-within, .pair-card .frame:focus-within {
+  clip-path: none !important;
+}
+
+.edition-number {
+  font: 500 23px/1 var(--serif);
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.edition-number span {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.editions h3 {
+  font-size: clamp(32px, 3.25vw, 50px);
+  letter-spacing: -.03em;
+}
+
+.editions .showcase__copy strong {
+  display: block;
+  margin-bottom: .4em;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Each article keeps its full space in the document. Release the stack when
+   tabbing through a project so a focused link can never sit under a sheet. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 730px) {
+  .editions {
+    gap: 0;
+  }
+
+  .editions .showcase {
+    position: sticky;
+    top: 88px;
+    background: var(--bg);
+    min-height: min(73svh, 720px);
+    padding-block: 40px 70px;
+    border-top: 1px solid var(--hairline-strong);
+    border-bottom: 0;
+  }
+
+  .editions:has(:focus-visible) .showcase {
+    position: relative;
+    top: auto;
+  }
+
+  .editions:has(:focus-visible) .showcase > * {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header::after {
+      animation: trace linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 250ms var(--ease), content-visibility 250ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    height: auto;
+  }
+
+  .faq-item summary::after {
+    transition: transform 230ms var(--ease);
+  }
+
+  .faq-item[open] summary::after {
+    content: '+';
+    transform: rotate(135deg);
+  }
+}
+
+@keyframes trace {
+  to { transform: scaleX(1); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand img, .hero__actions .btn svg, .cv-row svg {
+    transition: transform 240ms var(--ease);
+  }
+
+  .brand:hover img { transform: rotate(-12deg) scale(1.12); }
+  .cv-row:hover svg { transform: translate(2px, -2px); }
+  .hero__actions .btn:hover { background: var(--accent); }
+  .hero__actions .btn:hover svg { transform: translateY(3px); }
+
+  .site-nav a:not(.nav-btn) {
+    position: relative;
+  }
+  .site-nav a:not(.nav-btn)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms var(--ease);
+  }
+  .site-nav a:not(.nav-btn):hover::after,
+  .site-nav a[aria-current]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}

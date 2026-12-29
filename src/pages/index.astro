@@ -1,5 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
+import Coast from '../components/Coast.astro';
+import RadioHills from '../components/RadioHills.astro';
 import Icon from '../components/Icon.astro';
 import MockupFrame from '../components/MockupFrame.astro';
 import { HOME_FAQS, PERSON_ID, SITE_URL } from '../lib/seo';
@@ -165,38 +167,39 @@ const timeline = [
   ogType="profile"
   jsonLd={homeJsonLd}
 >
+  <script>
+    import '../scripts/home';
+  </script>
+
   <!-- Hero -->
   <section class="hero">
     <div class="wrap hero__inner">
       <div class="hero__copy">
+        <p class="hero__location">
+          <svg width="38" height="16" viewBox="0 0 38 16" aria-hidden="true" fill="currentColor">
+            <path d="M0 9C10 10 11 1 19 1C27 1 25 9 38 6C24 14 23 -1 13 6C9 9 5 10 0 9ZM1 14C12 15 15 4 23 8C31 12 32 12 38 10C28 18 22 6 16 11C9 15 6 15 1 14Z" />
+          </svg>
+          Mount Lavinia, Sri Lanka
+        </p>
         <h1>Teshan<br />Sachintha</h1>
         <p class="hero__subhead">
-          Full-stack, forward-deployed, and applied AI engineer in Mount Lavinia. I ship commercial
-          SaaS, manual RAG and MCP systems, bare-SSH Linux infrastructure, and embedded hardware.
+          I’m a full-stack engineer. I build software with the people who use it, from greenhouse crews
+          to support teams. In the lab, I design circuits and write firmware.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#work">Selected work</a>
-          <a class="btn btn--secondary" href="#cv">Read CVs</a>
+          <a class="btn btn--primary" href="#work">Selected work <Icon name="down" size={18} /></a>
+          <a class="link-more" href="#cv">Read CVs <Icon name="arrow" /></a>
         </div>
       </div>
     </div>
 
-    <div
-      class="scene"
-      role="img"
-      aria-label="Woodblock coastal illustration of a kingfisher perched on a flowering branch above sailboats."
-    >
-      <img src="/prints/dawn.svg" alt="" fetchpriority="high" width="900" height="720" />
-      <img src="/prints/coast.svg" alt="" fetchpriority="high" width="900" height="720" />
-      <img src="/prints/bough.svg" alt="" fetchpriority="high" width="900" height="720" />
-      <img src="/prints/fisher.svg" class="scene__fisher" alt="" fetchpriority="high" width="900" height="720" />
-    </div>
+    <Coast />
   </section>
 
   <!-- Quiet underline discipline switcher -->
   <section class="disciplines" id="capabilities">
     <div class="wrap">
-      <div class="disciplines__bar" data-reveal>
+      <div class="disciplines__bar">
         <h2>Focus areas</h2>
         <div class="tab-rail" role="tablist" aria-label="Engineering focus areas">
           {tracks.map((track, idx) => (
@@ -205,6 +208,8 @@ const timeline = [
               role="tab"
               class:list={['tab-btn', idx === 0 && 'is-active']}
               aria-selected={idx === 0 ? 'true' : 'false'}
+              id={`tab-${track.id}`}
+              tabindex={idx === 0 ? 0 : -1}
               aria-controls={`panel-${track.id}`}
               data-track-tab={track.id}
             >
@@ -218,6 +223,7 @@ const timeline = [
         {tracks.map((track, idx) => (
           <div
             id={`panel-${track.id}`}
+            aria-labelledby={`tab-${track.id}`}
             role="tabpanel"
             class:list={['track-panel', idx === 0 && 'is-active']}
             data-track-panel={track.id}
@@ -259,19 +265,19 @@ const timeline = [
   <!-- Selected production software -->
   <section class="section" id="work">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <div>
           <h2>Selected work</h2>
-          <p>Commercial SaaS, applied AI, and live systems built for paying teams and real users.</p>
+          <p>Three problems I’ve worked on, from answering customers to comparing the cost of groceries.</p>
         </div>
         <a class="link-more" href="/archive/">
           All 33 projects <Icon name="arrow" />
         </a>
       </div>
 
-      <div class="showcase-list">
+      <div class="showcase-list editions">
         <!-- Casette AI — featuring the real Casette AI landing page first! -->
-        <article class="showcase" data-reveal>
+        <article class="showcase">
           <div class="showcase__media">
             <MockupFrame
               id="home-casette"
@@ -296,15 +302,17 @@ const timeline = [
             />
           </div>
           <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">01 <span>/ 03</span></p>
             <h3>
               <a class="showcase__title-link" href="/work/casette/">Casette AI</a>
             </h3>
             <p class="showcase__facts">AI Architect &amp; Full-Stack Lead · 274 commits · 85 automated tests</p>
             <p class="showcase__copy">
-              A trilingual (English, Sinhala, Tamil) WordPress support assistant engineered without
-              paid RAG platforms. Built manual document chunking over PostgreSQL pgvector, hybrid
-              free-first / paid-fallback model routing, an admin Ollama RAM keep-alive switch for
-              shared VPS hosting, Reverb live human handoff, and custom MCP integrations.
+              <strong>How do you keep a support assistant affordable?</strong>
+              Our first constraint was a budget of zero for paid models. I built retrieval on
+              PostgreSQL and pgvector, then added a paid fallback for harder questions.
+              The WordPress assistant answers in English, Sinhala and Tamil, and hands the
+              conversation to a person when it reaches its limits.
             </p>
             <p class="showcase__stack">Laravel · React · TypeScript · PostgreSQL pgvector · Ollama · Reverb · MCP</p>
             <a class="link-more" href="/work/casette/">
@@ -314,7 +322,7 @@ const timeline = [
         </article>
 
         <!-- Greenhouse -->
-        <article class="showcase showcase--flip" data-reveal>
+        <article class="showcase showcase--flip">
           <div class="showcase__media">
             <MockupFrame
               id="home-greenhouse"
@@ -334,15 +342,17 @@ const timeline = [
             />
           </div>
           <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">02 <span>/ 03</span></p>
             <h3>
               <a class="showcase__title-link" href="/work/greenhouse/">Greenhouse</a>
             </h3>
             <p class="showcase__facts">Primary Engineer &amp; Acting Tech Lead · 600+ commits · 190+ migrations · 91 tests</p>
             <p class="showcase__copy">
-              Delivered as a 1-month farm-operations build until I went onsite to train the workers
-              and found the owner’s brief did not match daily floor work. Mediating both sides across
-              multiple sessions turned the project into a 6-month multi-tenant rollout through two
-              UX redesigns, backed by solo bare-SSH Linux deployment and Redis queues.
+              <strong>What happens when the brief misses the work?</strong>
+              One month in, I trained the greenhouse crew. They showed me where the system
+              broke down in their daily routine. I brought the owner and workers together,
+              redesigned the interface twice and took the expanded system through a
+              six-month rollout.
             </p>
             <p class="showcase__stack">Laravel · React · TypeScript · MySQL · Redis · Pest · Bare-SSH DevOps</p>
             <a class="link-more" href="/work/greenhouse/">
@@ -352,7 +362,7 @@ const timeline = [
         </article>
 
         <!-- Mila / Sri Lankan Supermarket Prices -->
-        <article class="showcase" data-reveal>
+        <article class="showcase">
           <div class="showcase__media">
             <MockupFrame
               id="home-mila"
@@ -367,15 +377,16 @@ const timeline = [
             />
           </div>
           <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">03 <span>/ 03</span></p>
             <h3>
               <a class="showcase__title-link" href="/work/supermarkets/">Mila Supermarket Prices</a>
             </h3>
             <p class="showcase__facts">Independent Systems &amp; Full-Stack · 4-container Podman stack</p>
             <p class="showcase__copy">
-              A live grocery price-comparison engine across Sri Lankan supermarket chains with
-              unit-normalized per-kg and per-litre pricing, instant Typesense search, and repeatable
-              Playwright collectors packaged across Go, PostgreSQL 17, Typesense 27, and Caddy in
-              Podman Compose.
+              <strong>Which shop actually has the cheaper pack?</strong>
+              A lower sticker price can hide a smaller pack. I built Mila to compare Sri Lankan
+              supermarket prices by kilogram or litre. Playwright collects listings,
+              Go normalises units and Typesense lets shoppers search across stores.
             </p>
             <p class="showcase__stack">Go · Typesense · PostgreSQL · Playwright · Podman · Caddy · Astro</p>
             <a class="link-more" href="/work/supermarkets/">
@@ -386,7 +397,7 @@ const timeline = [
       </div>
 
       <!-- Solo Commercial Builds -->
-      <div class="solo-block" data-reveal>
+      <div class="solo-block">
         <div class="section-head">
           <div>
             <h2>Solo commercial builds</h2>
@@ -455,10 +466,10 @@ const timeline = [
     </div>
   </section>
 
-  <!-- Hardware, Optics & Robotics — Calm Dark Ink Chapter -->
+  <RadioHills />
   <section class="dark-chapter" id="hardware">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <div>
           <h2>Hardware, optics and robotics</h2>
           <p>
@@ -472,7 +483,7 @@ const timeline = [
       </div>
 
       <div class="showcase-list">
-        <article class="showcase" data-reveal>
+        <article class="showcase">
           <div class="showcase__media">
             <MockupFrame
               id="home-rf"
@@ -512,7 +523,7 @@ const timeline = [
           </div>
         </article>
 
-        <article class="showcase showcase--flip" data-reveal>
+        <article class="showcase showcase--flip">
           <div class="showcase__media">
             <MockupFrame
               id="home-spectro"
@@ -637,14 +648,14 @@ const timeline = [
   <!-- Closing Flagship & Public-Impact Work -->
   <section class="section">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <div>
           <h2>University and civic work</h2>
           <p>Team leadership, Best Project delivery, and data tools built around real Sri Lankan problems.</p>
         </div>
       </div>
 
-      <article class="showcase" data-reveal>
+      <article class="showcase">
         <div class="showcase__media">
           <MockupFrame
             id="home-suwa"
@@ -725,7 +736,7 @@ const timeline = [
         </article>
       </div>
 
-      <div class="archive-strip" data-reveal>
+      <div class="archive-strip">
         <div>
           <h3>Full archive of 33 projects</h3>
           <p>Filter every web platform, AI pipeline, desktop tool, electronics board, and robot by stack.</p>
@@ -755,7 +766,7 @@ const timeline = [
           </svg>
 
           {timeline.map((step) => (
-            <div class="timeline__item" data-reveal>
+            <div class="timeline__item">
               <span class="timeline__dot" aria-hidden="true"></span>
               <div class="timeline__date">{step.date}</div>
               <h3>{step.title}</h3>
@@ -844,30 +855,4 @@ const timeline = [
     </div>
   </section>
 
-  <script>
-    const trackTabs = document.querySelectorAll<HTMLButtonElement>('[data-track-tab]');
-    const trackPanels = document.querySelectorAll<HTMLElement>('[data-track-panel]');
-
-    trackTabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.trackTab;
-        trackTabs.forEach((t) => {
-          const active = t.dataset.trackTab === id;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        trackPanels.forEach((panel) => {
-          const active = panel.dataset.trackPanel === id;
-          if (active) {
-            panel.classList.add('is-active', 'is-entering');
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => panel.classList.remove('is-entering'));
-            });
-          } else {
-            panel.classList.remove('is-active', 'is-entering');
-          }
-        });
-      });
-    });
-  </script>
 </Site>
