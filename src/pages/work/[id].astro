@@ -72,7 +72,25 @@ const stackTags = stack
   .filter(Boolean);
 const publishedDate = parseProjectDate(year);
 const canonicalUrl = `${SITE_URL}/work/${project.id}/`;
-const primaryImage = cover && !cover.endsWith('.svg') ? `${SITE_URL}${cover}` : `${SITE_URL}/share.png`;
+const rasterCover =
+  cover && !cover.endsWith('.svg')
+    ? {
+        path: cover,
+        alt: media.find((m) => `/media/${m.file}.webp` === cover)?.alt || `${title} — ${summary}`,
+      }
+    : media.length > 0
+      ? { path: `/media/${media[0].file}.webp`, alt: media[0].alt }
+      : video?.poster && !video.poster.endsWith('.svg')
+        ? { path: video.poster, alt: video.caption }
+        : { path: '/share.png', alt: `${title} — ${summary}` };
+
+const primaryImageObject = {
+  '@type': 'ImageObject',
+  url: `${SITE_URL}${rasterCover.path}`,
+  contentUrl: `${SITE_URL}${rasterCover.path}`,
+  caption: rasterCover.alt,
+  creator: { '@id': PERSON_ID },
+};
 
 const articleJsonLd: Record<string, unknown>[] = [
   buildBreadcrumb([
@@ -88,7 +106,8 @@ const articleJsonLd: Record<string, unknown>[] = [
     description: summary,
     url: canonicalUrl,
     mainEntityOfPage: canonicalUrl,
-    image: primaryImage,
+    image: primaryImageObject,
+    primaryImageOfPage: primaryImageObject,
     datePublished: publishedDate,
     dateModified: publishedDate,
     articleSection: field,
@@ -101,8 +120,8 @@ const articleJsonLd: Record<string, unknown>[] = [
 ---
 
 <Site
-  card="/share.png"
-  cardAlt={`${title} — ${summary}`}
+  card={rasterCover.path}
+  cardAlt={rasterCover.alt}
   title={title}
   description={summary}
   ogType="article"
@@ -113,17 +132,17 @@ const articleJsonLd: Record<string, unknown>[] = [
 >
   <article class="case-wrap">
     <header class="case-hero">
-      <div class="breadcrumb">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/archive/">Archive</a>
-        <span>/</span>
+        <span aria-hidden="true">/</span>
         <span>{field}</span>
         {year && (
           <>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <span class="tabular">{year}</span>
           </>
         )}
-      </div>
+      </nav>
 
       <h1>{title}</h1>
       <p class="case-hero__lede">{summary}</p>

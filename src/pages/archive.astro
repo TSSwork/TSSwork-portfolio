@@ -38,32 +38,41 @@ const fieldCounts = entries.reduce<Record<string, number>>((acc, item) => {
 
 const fields = Object.keys(fieldCounts).sort();
 
-function getThumb(entry: (typeof entries)[number]): { src: string; contain: boolean } {
+function getThumb(entry: (typeof entries)[number]): { src: string; alt: string; contain: boolean } {
+  const fallbackAlt = `${entry.data.title} — ${entry.data.field} preview`;
   if (entry.data.cover) {
+    const isSvg = entry.data.cover.endsWith('.svg');
+    const matchingMedia = entry.data.media.find((m) => `/media/${m.file}.webp` === entry.data.cover);
     return {
       src: entry.data.cover,
+      alt: isSvg ? '' : matchingMedia?.alt || fallbackAlt,
       contain:
         entry.data.mockup === 'hardware' ||
         entry.data.mockup === 'terminal' ||
-        entry.data.cover.endsWith('.svg'),
+        isSvg,
     };
   }
   if (entry.data.video?.poster) {
-    return { src: entry.data.video.poster, contain: true };
+    return {
+      src: entry.data.video.poster,
+      alt: entry.data.video.caption || fallbackAlt,
+      contain: true,
+    };
   }
   if (entry.data.media.length > 0) {
     return {
       src: `/media/${entry.data.media[0].file}.webp`,
+      alt: entry.data.media[0].alt || fallbackAlt,
       contain: entry.data.mockup === 'hardware' || entry.data.mockup === 'terminal',
     };
   }
   const field = entry.data.field;
-  if (field === 'Systems') return { src: '/prints/schematic-eventflow.svg', contain: true };
-  if (field === 'Desktop & mobile') return { src: '/prints/schematic-mobile.svg', contain: true };
-  if (field === 'AI & data') return { src: '/prints/casette.svg', contain: true };
+  if (field === 'Systems') return { src: '/prints/schematic-eventflow.svg', alt: '', contain: true };
+  if (field === 'Desktop & mobile') return { src: '/prints/schematic-mobile.svg', alt: '', contain: true };
+  if (field === 'AI & data') return { src: '/prints/casette.svg', alt: '', contain: true };
   if (field === 'Electronics' || field === 'Robotics')
-    return { src: '/prints/rf-observer.svg', contain: true };
-  return { src: '/prints/greenhouse.svg', contain: true };
+    return { src: '/prints/rf-observer.svg', alt: '', contain: true };
+  return { src: '/prints/greenhouse.svg', alt: '', contain: true };
 }
 const archiveJsonLd = [
   buildBreadcrumb([
@@ -109,11 +118,11 @@ const archiveJsonLd = [
   <section class="wrap">
     <div class="archive-controls">
       <div class="filter-tabs" role="group" aria-label="Filter by discipline">
-        <button type="button" class="filter-btn is-active" data-field="">
+        <button type="button" class="filter-btn is-active" data-field="" aria-pressed="true">
           All <span>{entries.length}</span>
         </button>
         {fields.map((field) => (
-          <button type="button" class="filter-btn" data-field={field}>
+          <button type="button" class="filter-btn" data-field={field} aria-pressed="false">
             {field} <span>{fieldCounts[field]}</span>
           </button>
         ))}
@@ -147,7 +156,7 @@ const archiveJsonLd = [
             data-search={`${data.title} ${data.field} ${data.role} ${data.stack} ${data.summary} ${data.scale || ''} ${data.ownership || ''}`.toLowerCase()}
           >
             <div class:list={['work-card__thumb', thumb.contain && 'work-card__thumb--contain']}>
-              <img src={thumb.src} alt="" loading="lazy" decoding="async" width="640" height="400" />
+              <img src={thumb.src} alt={thumb.alt} loading="lazy" decoding="async" width="640" height="400" />
             </div>
             <div class="work-card__body">
               <div class="work-card__meta">
@@ -188,7 +197,9 @@ const archiveJsonLd = [
 
     function syncButtons() {
       buttons.forEach((btn) => {
-        btn.classList.toggle('is-active', (btn.dataset.field || '') === activeField);
+        const active = (btn.dataset.field || '') === activeField;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
