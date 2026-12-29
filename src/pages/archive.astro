@@ -232,6 +232,7 @@ const archiveJsonLd = [
       if (activeField) next.set('field', activeField);
       if (term) next.set('q', search.value.trim());
       history.replaceState(null, '', location.pathname + (next.size ? `?${next}` : ''));
+      window.dispatchEvent(new Event('layoutchange'));
     }
 
     // Animate only the results the reader can see. Typing stays immediate.

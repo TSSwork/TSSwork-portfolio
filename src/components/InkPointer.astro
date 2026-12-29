@@ -63,8 +63,9 @@ const glyphs = {
     document.documentElement.classList.remove('ink-active');
   }
 
-  function follow(event: PointerEvent) {
-    if (!enabled.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return hide();
+  function follow(event: MouseEvent) {
+    const isMouse = !('pointerType' in event) || (event as PointerEvent).pointerType === 'mouse';
+    if (!enabled.matches || !isMouse || !(event.target instanceof Element)) return hide();
     const next = shape(event.target);
     if (!next) return hide();
     if (next !== cursor.dataset.shape) {
@@ -82,8 +83,8 @@ const glyphs = {
   document.addEventListener('pointerover', follow, { passive: true });
   document.documentElement.addEventListener('pointerleave', hide);
   document.addEventListener('keydown', hide);
-  document.addEventListener('click', event => {
-    if (event instanceof PointerEvent) follow(event);
+  document.addEventListener('click', (event) => {
+    if (event.detail > 0) follow(event);
   });
   window.addEventListener('blur', hide);
   window.addEventListener('pagehide', hide);
@@ -98,6 +99,7 @@ const glyphs = {
     left: 0;
     top: 0;
     z-index: 100;
+    will-change: transform;
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     :global(html.ink-active body), :global(html.ink-active body *:not(dialog, dialog *)) { cursor: none !important; }
@@ -110,10 +112,11 @@ const glyphs = {
   .nib { width: 25px; left: -2px; top: -2px; transform-origin: 2px 2px; }
   .mark { width: 40px; left: -20px; top: -20px; overflow: visible; }
   .sight, .bloom, .seal, .point {
+    transform-box: fill-box;
     transform-origin: center;
     scale: 0;
     opacity: 0;
-    transition: scale 220ms var(--ease), rotate 320ms var(--ease), opacity 140ms ease;
+    transition: scale 200ms var(--ease), rotate 280ms var(--ease), opacity 130ms ease;
   }
   .sight { stroke: #ffad85; stroke-width: 1.6; rotate: 45deg; }
   .bloom { fill: #f8b39e; stroke: #8e3027; rotate: -80deg; }

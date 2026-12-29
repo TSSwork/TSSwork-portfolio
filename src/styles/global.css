@@ -524,6 +524,11 @@ h3 {
   border-bottom: 1px solid var(--hairline);
 }
 
+.disciplines__bar h2 {
+  flex: none;
+  white-space: nowrap;
+}
+
 .tab-rail {
   display: flex;
   flex-wrap: wrap;

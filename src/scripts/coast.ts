@@ -50,15 +50,21 @@ export function animateCoast(hero: HTMLElement) {
       }, (i * 7 % 12) * .085);
   });
 
+  // Cache hero bounds on enter/resize so pointermove never forces synchronous layout reads.
+  let heroRect = hero.getBoundingClientRect();
+  const refreshRect = () => {
+    heroRect = hero.getBoundingClientRect();
+  };
+
   // Touch browsers send pointerleave immediately after a quick tap. Give the
   // pose time to register and keep the blink independent of the opening breeze.
   const settleTouch = gsap.delayedCall(.48, settle).pause();
   function move(event: PointerEvent) {
     const touch = event.pointerType === 'touch';
     if (touch && (event.type !== 'pointerdown' || (event.target as Element).closest('a,button'))) return;
-    const rect = hero.getBoundingClientRect();
-    const dx = (event.clientX - rect.left) * 2 / rect.width - 1;
-    const dy = (event.clientY - rect.top) * 2 / rect.height - 1;
+    if (!heroRect.width || !heroRect.height) refreshRect();
+    const dx = (event.clientX - heroRect.left) * 2 / heroRect.width - 1;
+    const dy = (event.clientY - heroRect.top) * 2 / heroRect.height - 1;
     follows.forEach(follow => follow(dx, dy));
     if (touch) settleTouch.restart(true);
     if (dx > -.12 || touch) {
@@ -80,13 +86,17 @@ export function animateCoast(hero: HTMLElement) {
   if (matchMedia('(pointer: coarse)').matches && !location.hash) {
     opening.observe(hero.querySelector('.scene')!);
   }
-  hero.addEventListener('pointermove', move);
-  hero.addEventListener('pointerdown', move);
-  hero.addEventListener('pointerleave', leave);
+  hero.addEventListener('pointerenter', refreshRect, { passive: true });
+  hero.addEventListener('pointermove', move, { passive: true });
+  hero.addEventListener('pointerdown', move, { passive: true });
+  hero.addEventListener('pointerleave', leave, { passive: true });
+  window.addEventListener('resize', refreshRect, { passive: true });
   return () => {
+    hero.removeEventListener('pointerenter', refreshRect);
     hero.removeEventListener('pointermove', move);
     hero.removeEventListener('pointerdown', move);
     hero.removeEventListener('pointerleave', leave);
+    window.removeEventListener('resize', refreshRect);
     opening.disconnect();
   };
 }
