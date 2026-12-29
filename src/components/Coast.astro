@@ -1,4 +1,10 @@
 ---
+import { readFileSync } from 'node:fs';
+
+// Keep the original prints addressable and embed their layer groups in this
+// build. Cached standalone images may predate the animation targets.
+const bough = readFileSync('public/prints/bough.svg', 'utf8');
+const fisher = readFileSync('public/prints/fisher.svg', 'utf8');
 const flock = [[170, 196, 0.94], [86, 262, 0.61], [231, 223, 0.48], [238, 123, 0.48]];
 const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.78], [61, 404, 0.62]];
 ---
@@ -32,22 +38,8 @@ const clouds = [[219, 308, 1], [730, 191, 0.85], [612, 343, 1.4], [218, 359, 0.7
   </svg>
   <img class="scene__sea" src="/prints/coast.svg" alt="" fetchpriority="high" width="900" height="720" />
   <div class="scene__perch">
-    <svg viewBox="0 0 900 720" stroke-linejoin="round" aria-hidden="true">
-      <use href="/prints/bough.svg#wood" />
-      {['crown', 'buds', 'edge', 'sprig', 'flowers', 'leaves'].map(id =>
-        <use class={`branch-${id}`} href={`/prints/bough.svg#${id}`} />
-      )}
-    </svg>
-    <svg class="scene__fisher" viewBox="0 0 900 720" stroke-linejoin="round" aria-hidden="true">
-      <use href="/prints/fisher.svg#feet" />
-      <g class="kingfisher">
-        <use class="tail" href="/prints/fisher.svg#tail" />
-        <use href="/prints/fisher.svg#plumage" />
-        <use class="eye" href="/prints/fisher.svg#eye" />
-        <use href="/prints/fisher.svg#breast" />
-        <use class="wing" href="/prints/fisher.svg#wing" />
-      </g>
-    </svg>
+    <Fragment set:html={bough} />
+    <Fragment set:html={fisher} />
   </div>
   <svg class="scene__breeze" viewBox="0 0 900 720" aria-hidden="true">
     <defs>
