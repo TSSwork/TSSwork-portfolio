@@ -1,9 +1,25 @@
 ---
-title: "OLED robot face"
-field: "Electronics"
-role: "Independent developer"
-stack: "C · raylib · Arduino Uno · SSD1306"
-summary: "Fourteen animated expressions and effects, mirrored from a desktop window to a tiny OLED display."
+title: OLED robot face
+field: Electronics
+role: Independent developer
+year: '2025'
+scope: 14 animations on a 0.96-inch display.
+stack:
+  Animation: ["C", "raylib"]
+  Controller: ["Arduino Uno"]
+  Display: ["SSD1306"]
+summary: I mirrored 14 animations from a raylib window to a 0.96-inch OLED through an Arduino Uno. A button on the board changes the expression.
+mockup: hardware
+address: oled-robot-face · raylib → arduino ssd1306
+cover: /media/avatar.webp
+video:
+  src: /media/avatar.mp4
+  poster: /media/avatar.webp
+  caption: Bench recording showing the desktop C/raylib face animations mirrored in real time onto a 0.96-inch SSD1306 OLED via Arduino Uno.
+media:
+- file: avatar
+  label: Bench Preview
+  alt: 0.96-inch SSD1306 OLED displaying expressive robot eyes driven by an Arduino Uno.
 ---
 
 ## How little detail does a face need?

@@ -1,10 +1,20 @@
 ---
-title: "Owlsley"
-field: "Desktop & mobile"
-role: "Web and mobile developer"
-stack: "React Native · Expo · Laravel · Inertia"
-summary: "A mobile companion and web administration interface for client operations."
-flow: ["Laravel service", "Mobile query", "Expo screen"]
+title: Owlsley
+field: Desktop & mobile
+role: Web and mobile developer
+year: 2025–2026
+scope: An administration panel and a mobile app with a shared backend.
+stack:
+  Mobile: ["React Native", "Expo"]
+  Administration: ["Laravel", "Inertia"]
+summary: I connected a React Native app and an Inertia administration panel to the same Laravel backend. Each has its own forms and navigation.
+mockup: mat
+address: owlsley · web + mobile
+cover: /prints/schematic-mobile.svg
+flow:
+- Laravel service
+- Mobile query
+- Expo screen
 ---
 
 ## One service, two working environments

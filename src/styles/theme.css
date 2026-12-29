@@ -1,0 +1,83 @@
+/* The two inks reverse on control surfaces. Signal colors mark small details
+   only. Text links and focus rings use the deeper, high-contrast ink. */
+:root {
+  color-scheme: light;
+  --blue: #b6dfed;
+  --navy: #002941;
+  --raven: #0b0907;
+  --powder: #b3d6ef;
+  --signal: #fd6e6e;
+  --bg: #eaf5f9;
+  --surface: #f7fcfe;
+  --raised: #d3eaf3;
+  --text: var(--navy);
+  --text-secondary: #224b61;
+  --text-muted: #426175;
+  --accent: #0b567a;
+  --accent-hover: #074464;
+  --hairline: rgb(0 41 65 / 13%);
+  --hairline-strong: rgb(0 41 65 / 26%);
+  --dark-bg: var(--navy);
+  --dark-surface: #0c364f;
+  --dark-raised: #16445f;
+  --dark-hairline: rgb(182 223 237 / 16%);
+  --dark-hairline-strong: rgb(182 223 237 / 36%);
+  --dark-text: #e8f6fc;
+  --dark-secondary: #c9e4f2;
+  --dark-muted: #a6c7d9;
+  --dark-accent: var(--blue);
+  --sky: var(--blue);
+  --horizon: #89bfda;
+  --mist: #f4fcff;
+  --disc: #fff9f2;
+  --disc-base: #ffc5b6;
+  --shadow-ink: 0 41 65;
+  --shadow-alpha: .09;
+  --grain: .14;
+  --radius: 11px;
+  --inset: 9px;
+  --outer: calc(var(--radius) + var(--inset));
+  --paper: linear-gradient(rgb(234 245 249 / 94%) 0 100%), url('/prints/washi.webp');
+}
+
+[data-switching-theme] *,
+[data-switching-theme] *::before,
+[data-switching-theme] *::after {
+  transition: none !important;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --signal: #da1616;
+  --bg: var(--raven);
+  --surface: #141719;
+  --raised: #1b2933;
+  --text: var(--powder);
+  --text-secondary: #c4d6e1;
+  --text-muted: #9bafbf;
+  --accent: #8fc8ef;
+  --accent-hover: #d3ebfb;
+  --hairline: rgb(179 214 239 / 15%);
+  --hairline-strong: rgb(179 214 239 / 31%);
+  --dark-bg: #06131e;
+  --dark-surface: #0e202e;
+  --dark-raised: #193143;
+  --dark-text: var(--powder);
+  --dark-accent: #8ec6ed;
+  --sky: #102d44;
+  --horizon: #225374;
+  --mist: #6d96af;
+  --disc: #e1f1fc;
+  --disc-base: #73aaca;
+  --shadow-ink: 3 5 9;
+  --shadow-alpha: .38;
+  --grain: .11;
+  --paper: linear-gradient(rgb(11 9 7 / 98%) 0 100%), url('/prints/washi.webp');
+}
+
+:root {
+  --shadow: 0 2px 3px rgb(var(--shadow-ink) / .05), 0 9px 24px -9px rgb(var(--shadow-ink) / var(--shadow-alpha));
+  --lift: 0 3px 8px rgb(var(--shadow-ink) / .08), 0 16px 34px -10px rgb(var(--shadow-ink) / calc(var(--shadow-alpha) * 1.65));
+  --glass: color-mix(in srgb, var(--surface) 87%, transparent);
+  --control-shadow: 0 2px 4px rgb(var(--shadow-ink) / .1), 0 5px 12px -4px rgb(var(--shadow-ink) / var(--shadow-alpha));
+}

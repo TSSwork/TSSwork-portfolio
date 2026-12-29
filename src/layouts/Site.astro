@@ -1,45 +1,127 @@
 ---
-import '@fontsource/bodoni-moda/latin-500.css';
-import '@fontsource/dm-sans/latin-400.css';
-import '@fontsource/dm-sans/latin-600.css';
+import { readFile } from 'node:fs/promises';
+import { imageMetadata } from 'astro/assets/utils';
+import { ClientRouter } from 'astro:transitions';
 import 'lenis/dist/lenis.css';
+import '../styles/theme.css';
 import '../styles/global.css';
+import '../styles/motion.css';
+import InkPointer from '../components/InkPointer.astro';
+import ImageViewer from '../components/ImageViewer.astro';
 import Icon from '../components/Icon.astro';
+import HeaderActions from '../components/HeaderActions.astro';
+import { cvs } from '../lib/cvs';
+import { buildJsonLd } from '../lib/seo';
+
+export interface Props {
+  title: string;
+  card?: string;
+  cardAlt?: string;
+  description?: string;
+  ogType?: 'website' | 'profile' | 'article';
+  noindex?: boolean;
+  articleSection?: string;
+  articleTags?: string[];
+  jsonLd?: Record<string, unknown>[];
+}
+
 const {
   title,
   card = '/share.png',
-  description = 'Software engineer in Mount Lavinia, Sri Lanka. Selected projects in full-stack software, applied AI and electronics.',
+  cardAlt = 'Teshan Sachintha — Full-Stack, Forward-Deployed, and Applied AI Engineer in Mount Lavinia, Sri Lanka',
+  description = 'M.W. Teshan Sachintha Sampath — Full-stack, forward-deployed, and applied AI engineer in Mount Lavinia, Sri Lanka.',
+  ogType,
+  noindex = false,
+  articleSection,
+  articleTags = [],
+  jsonLd = [],
 } = Astro.props;
+
 const url = new URL(Astro.url.pathname, Astro.site);
+const cardUrl = new URL(card, Astro.site);
+const cardImage = await imageMetadata(await readFile(`public${card}`), card);
 const email = 'teshanss200@gmail.com';
+const isArchive = url.pathname.startsWith('/archive');
+const isWork = url.pathname.startsWith('/work/');
+const resolvedType = ogType ?? (isWork ? 'article' : 'website');
+const fullTitle = `${title} — Teshan Sachintha`;
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {url.pathname === '/' && (
+      <meta name="google-site-verification" content="QhkDcLtJnZqBTV0tPfzH6wsp1witbfj-lYhdJuC1CD8" />
+    )}
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title} — Teshan Sachintha</title>
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/gokure-japan.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/reggae-one.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
-    <meta property="og:title" content={title + ' — Teshan Sachintha'} />
+    <meta name="author" content="M.W. Teshan Sachintha Sampath" />
+    <meta name="robots" content={robotsContent} />
+    <meta name="theme-color" content="#eaf5f9" />
+    <script is:inline>
+      // Apply saved ink before first paint, including a direct visit to a case study.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    </script>
+    {!noindex && <link rel="canonical" href={url} />}
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Teshan Sachintha" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta
-      property="og:type"
-      content={url.pathname.startsWith('/work/') ? 'article' : 'website'}
-    />
+    <meta property="og:type" content={resolvedType} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={new URL(card, Astro.site)} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta property="og:image:width" content={String(cardImage.width)} />
+    <meta property="og:image:height" content={String(cardImage.height)} />
+    {resolvedType === 'article' && (
+      <>
+        <meta property="article:author" content="https://teshanss.pages.dev/" />
+        {articleSection && <meta property="article:section" content={articleSection} />}
+        {articleTags.map((tag) => (
+          <meta property="article:tag" content={tag} />
+        ))}
+      </>
+    )}
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={cardUrl} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+
+    <!-- Identity & Discovery -->
+    <link rel="me" href="https://github.com/TSSwork" />
+    <link rel="me" href="https://www.linkedin.com/in/teshan-sachintha-tsswork" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Project stories"
+      title="Teshan Sachintha — Engineering Case Studies"
       href="/rss.xml"
     />
+
+    <!-- Schema.org Structured Data (SEO / AEO / GEO) -->
+    <script is:inline type="application/ld+json" set:html={structuredData} />
 
     <!-- Google Tag Manager / Analytics -->
     <script is:inline>
@@ -61,105 +143,341 @@ const email = 'teshanss200@gmail.com';
         style="display:none;visibility:hidden"
       ></iframe>
     </noscript>
-    <a class="skip" href="#main">
-      Skip to content
-    </a>
-    <header class="wrap">
-      <a class="brand" href="/" aria-label="Teshan Sachintha home">
-        <img src="/favicon.svg" alt="" width="48" height="48" />
-        Teshan S.
-      </a>
-      <button
-        id="toggle"
-        aria-label="Menu"
-        aria-expanded="false"
-        aria-controls="navigation"
-      >
-        <Icon name="menu" />
-      </button>
-      <nav id="navigation">
-        <a href="/#work">Selected work</a>
-        <a
-          href="/archive/"
-          aria-current={url.pathname === '/archive/' ? 'page' : undefined}
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header" transition:name="masthead">
+      <div class="wrap site-header__inner">
+        <div class="identity">
+          <a class="brand" href="/" aria-label="Teshan Sachintha home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Teshan Sachintha</span>
+          </a>
+
+          <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="moon" d="M20.8 13.6A9 9 0 0 1 10.4 3.2a9 9 0 1 0 10.4 10.4Z" />
+              <g class="daylight"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="site-nav"
         >
-          Archive
-        </a>
-        <a href="/#about">About</a>
-        <a class="contact" href="#contact">
-          Get in touch <Icon name="out" />
-        </a>
-      </nav>
+          <span class="menu-toggle__open"><Icon name="menu" /></span>
+          <span class="menu-toggle__close"><Icon name="close" /></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="/#work">Work</a>
+          <a href="/#hardware">Hardware</a>
+          <a href="/archive/" aria-current={isArchive ? 'page' : undefined}>Archive</a>
+          <a href="/#journey">About</a>
+        </nav>
+        <HeaderActions />
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
     </header>
+
     <main id="main">
       <slot />
     </main>
-    <footer id="contact">
-      <div class="wrap">
-        <h2>Get in touch</h2>
-        <p>Open to remote work worldwide and hybrid roles in Sri Lanka.</p>
-        <div class="mail">
-          <a href={'mailto:' + email}>{email}</a>
-          <button id="copy" aria-label="Copy email address">
-            <Icon name="copy" />
-          </button>
+
+    <footer id="contact" class="site-footer">
+      <div class="wrap site-footer__grid">
+        <div class="site-footer__lead">
+          <div class="site-footer__brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Mount Lavinia, Sri Lanka</span>
+          </div>
+          <h2>Get in touch</h2>
+          <p class="site-footer__note">
+            Available for remote roles internationally and hybrid work in Sri Lanka across
+            full-stack, forward-deployed, and applied AI teams.
+          </p>
+
+          <div class="contact-mail">
+            <a href={`mailto:${email}`} class="contact-mail__link" data-track="email_click">
+              {email}
+            </a>
+          </div>
+          <div class="contact-actions">
+            <a
+              class="btn gmail-action"
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="email_click"
+              data-label="gmail_compose"
+            >
+              <Icon name="gmail" size={18} /> Open Gmail <Icon name="out" />
+            </a>
+            <button
+              id="copy-email"
+              class="btn copy-btn"
+              type="button"
+              data-email={email}
+              aria-label="Copy email address"
+            >
+              <span class="copy-btn__content">
+                <Icon name="copy" />
+                <Icon name="check" />
+                <span class="copy-btn__label">Copy</span>
+              </span>
+            </button>
+          </div>
+          <p class="copy-status" role="status" aria-live="polite" id="copy-feedback"></p>
         </div>
-        <span role="status" id="feedback"></span>
-        <div class="links">
-          <a href="https://github.com/TSSwork">
-            GitHub <Icon name="out" />
-          </a>
-          <a href="https://www.linkedin.com/in/teshan-sachintha-tsswork">
-            LinkedIn <Icon name="out" />
-          </a>
-          <a href="/rss.xml">RSS</a>
-          <a href="#main">Back to top</a>
+
+        <div class="site-footer__cols">
+          <div class="footer-col">
+            <h3>Profiles</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/TSSwork"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="outbound_click"
+                  data-label="github"
+                >
+                  <Icon name="github" size={19} /> GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/teshan-sachintha-tsswork"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="outbound_click"
+                  data-label="linkedin"
+                >
+                  <Icon name="linkedin" size={19} /> LinkedIn
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>CVs</h3>
+            <ul>
+              {cvs.map(({ role, href, label }) => (
+                <li>
+                  <a href={href} target="_blank" rel="noreferrer" data-track="cv_download" data-label={label}>
+                    <Icon name="file" size={17} /> {role}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap site-footer__bottom">
+        <span>M.W. Teshan Sachintha Sampath</span>
+        <div class="site-footer__util">
+          <a href="/archive/">Archive</a>
+          <a href="/sitemap.xml">Sitemap</a>
+          <a href="/rss.xml"><Icon name="rss" size={14} /> RSS</a>
+          <a href="#main">Top <Icon name="up" size={14} /></a>
         </div>
       </div>
     </footer>
+    <ImageViewer />
+    <div transition:persist="ink-pointer">
+      <InkPointer />
+    </div>
+
     <script>
-      const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
-      const menu = (open: boolean) =>
-        toggle.setAttribute('aria-expanded', String(open));
-      toggle.onclick = () =>
-        menu(toggle.getAttribute('aria-expanded') !== 'true');
-      document.querySelector('nav')!.onclick = () => menu(false);
-      document.addEventListener('click', (event) => {
-        if (event.target instanceof Element && !event.target.closest('header'))
-          menu(false);
+      import { watchProjectImages } from '../scripts/mediaLoading';
+      import { initSiteMotion, teardownSiteMotion } from '../scripts/motion';
+
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      function setTheme(doc: Document, theme: string) {
+        // Switch text and background together, even during a button hover.
+        if (doc === document && doc.documentElement.dataset.theme !== theme) {
+          doc.documentElement.setAttribute('data-switching-theme', '');
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            doc.documentElement.removeAttribute('data-switching-theme');
+          }));
+        }
+        doc.documentElement.dataset.theme = theme;
+        const dark = theme === 'dark';
+        doc.querySelector('#theme-toggle')?.setAttribute('aria-pressed', String(dark));
+        doc.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0b0907' : '#eaf5f9');
+      }
+      setTheme(document, document.documentElement.dataset.theme!);
+      document.addEventListener('astro:before-swap', (event) => {
+        const swap = event as Event & { newDocument: Document };
+        setTheme(swap.newDocument, document.documentElement.dataset.theme!);
       });
-      document.addEventListener('keydown', (event) => {
-        if (
-          event.key === 'Escape' &&
-          toggle.getAttribute('aria-expanded') === 'true'
-        ) {
-          menu(false);
+      systemTheme.addEventListener('change', () => {
+        try { if (localStorage.getItem('theme')) return; } catch {}
+        setTheme(document, systemTheme.matches ? 'dark' : 'light');
+      });
+      function toggleTheme() {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(document, theme);
+        try { localStorage.setItem('theme', theme); } catch {}
+      }
+
+      let reveal: ViewTransition | undefined;
+      function stopReveal() {
+        if (!reveal) return;
+        reveal.skipTransition();
+        reveal = undefined;
+        const root = document.documentElement;
+        root.removeAttribute('data-theme-reveal');
+        root.style.removeProperty('--reveal-origin');
+        root.style.removeProperty('--reveal-radius');
+      }
+
+      document.addEventListener('astro:before-preparation', stopReveal);
+      document.addEventListener('click', (event) => {
+        const button = event.target instanceof Element && event.target.closest('#theme-toggle');
+        if (!button) return;
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          toggleTheme();
+          return;
+        }
+
+        stopReveal();
+        const rect = button.getBoundingClientRect();
+        const x = event.detail ? event.clientX : rect.left + rect.width / 2;
+        const y = event.detail ? event.clientY : rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const root = document.documentElement;
+        root.style.setProperty('--reveal-origin', `${x}px ${y}px`);
+        root.style.setProperty('--reveal-radius', `${Math.ceil(radius)}px`);
+        root.setAttribute('data-theme-reveal', '');
+
+        const transition = document.startViewTransition(toggleTheme);
+        reveal = transition;
+        // A second click or navigation can cancel the snapshot before it's ready.
+        transition.ready.catch(() => {});
+        transition.finished.then(() => {
+          if (transition === reveal) stopReveal();
+        });
+      });
+
+      const pushEvent = (event: string, payload: Record<string, string> = {}) => {
+        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event, ...payload });
+      };
+
+      // Tag the active project preview for shared-element ClientRouter morphing (Chrome + Firefox).
+      let lastWorkPath = '';
+      function tagProjectForTransition(doc: Document, path: string) {
+        doc.querySelectorAll<HTMLElement>('[data-vt-project]').forEach((el) => {
+          el.style.removeProperty('view-transition-name');
+          el.removeAttribute('data-vt-project');
+        });
+        if (!path.startsWith('/work/')) return;
+        const link = doc.querySelector(`main a[href="${CSS.escape(path)}"]`);
+        const stage = link
+          ?.closest('.work-card, .showcase, .pair-card')
+          ?.querySelector<HTMLElement>('.work-card__thumb, .frame__stage');
+        if (stage) {
+          stage.style.viewTransitionName = 'project';
+          stage.setAttribute('data-vt-project', '1');
+        }
+      }
+
+      document.addEventListener('astro:before-preparation', (event: Event) => {
+        const nav = event as Event & { from?: URL; to?: URL };
+        const fromPath = nav.from?.pathname || location.pathname;
+        const toPath = nav.to?.pathname || '';
+        if (toPath.startsWith('/work/')) {
+          lastWorkPath = toPath;
+          tagProjectForTransition(document, toPath);
+        } else if (fromPath.startsWith('/work/')) {
+          lastWorkPath = fromPath;
+        } else {
+          lastWorkPath = '';
+        }
+      });
+
+      document.addEventListener('astro:before-swap', (event: Event) => {
+        teardownSiteMotion();
+        const swap = event as Event & { newDocument?: Document; to?: URL };
+        if (swap.newDocument && lastWorkPath && !(swap.to?.pathname || '').startsWith('/work/')) {
+          tagProjectForTransition(swap.newDocument, lastWorkPath);
+        }
+      });
+
+      // Global delegated click / keyboard handlers (registered once across ClientRouter navigations).
+      document.addEventListener('click', (e) => {
+        if (!(e.target instanceof Element)) return;
+        const tracked = e.target.closest<HTMLElement>('[data-track]');
+        if (tracked) {
+          pushEvent(tracked.dataset.track || 'interaction', {
+            label: tracked.dataset.label || tracked.textContent?.trim() || '',
+            href: tracked.getAttribute('href') || '',
+          });
+        }
+        const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+        if (e.target.closest('#menu-toggle') && toggle) {
+          toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+          return;
+        }
+        if (toggle?.getAttribute('aria-expanded') === 'true') {
+          if (!e.target.closest('#site-nav') || e.target.closest('#site-nav a')) {
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+        if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+          toggle.setAttribute('aria-expanded', 'false');
           toggle.focus();
         }
       });
-      const feedback = document.querySelector('#feedback')!;
-      document.querySelector<HTMLButtonElement>('#copy')!.onclick =
-        async () => {
-          try {
-            await navigator.clipboard.writeText(
-              document.querySelector('.mail a')!.textContent!,
-            );
-            feedback.textContent = 'Email address copied.';
-          } catch {
-            feedback.textContent =
-              'Select the address above to copy it manually.';
-          }
-        };
-      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-      if (motion.matches) {
-        const { default: Lenis } = await import('lenis');
-        if (motion.matches) {
-          const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.14 });
-          motion.addEventListener('change', () => lenis.destroy(), {
-            once: true,
-          });
+
+      let copyTimer: number | undefined;
+      document.addEventListener('click', async (e) => {
+        if (!(e.target instanceof Element)) return;
+        const copyBtn = e.target.closest<HTMLButtonElement>('#copy-email');
+        if (!copyBtn) return;
+        const copyFeedback = document.querySelector<HTMLElement>('#copy-feedback');
+        const email = copyBtn.dataset.email || '';
+        const label = copyBtn.querySelector<HTMLElement>('.copy-btn__label');
+        try {
+          await navigator.clipboard.writeText(email);
+          pushEvent('email_copy', { label: 'footer_email' });
+          if (label) label.textContent = 'Copied';
+          copyBtn.classList.add('is-copied');
+          if (copyFeedback) copyFeedback.textContent = 'Email copied to clipboard';
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            if (label) label.textContent = 'Copy';
+            copyBtn.classList.remove('is-copied');
+            if (copyFeedback) copyFeedback.textContent = '';
+          }, 2200);
+        } catch {
+          if (copyFeedback) copyFeedback.textContent = 'Select the address above to copy';
         }
-      }
+      });
+
+      // The first astro:page-load waits for eager images, including the case study cover.
+      watchProjectImages();
+      document.addEventListener('astro:after-swap', watchProjectImages);
+
+      document.addEventListener('astro:page-load', () => {
+        document.querySelectorAll<HTMLElement>('[data-vt-project]').forEach((el) => {
+          el.style.removeProperty('view-transition-name');
+          el.removeAttribute('data-vt-project');
+        });
+        initSiteMotion();
+      });
     </script>
   </body>
 </html>

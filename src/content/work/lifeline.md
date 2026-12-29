@@ -1,10 +1,27 @@
 ---
-title: "Lifeline"
-field: "Web platforms"
-role: "Disaster response prototype"
-stack: "Next.js · TypeScript · SQL · TanStack Query"
-summary: "A community reporting prototype that separates posting an incident from verifying it."
-flow: ["Community report", "Verification", "Updated feed"]
+title: Lifeline
+field: Web platforms
+role: Full-stack developer
+year: '2025'
+scope: Incident reports in English, Sinhala and Tamil.
+stack:
+  Frontend: ["Next.js", "TypeScript"]
+  Storage: ["SQL"]
+  Data fetching: ["TanStack Query"]
+summary: My Next.js prototype shows which incident reports in a live community feed still need verification.
+mockup: browser
+address: lifeline · emergency sos intake
+cover: /media/lifeline.webp
+flow:
+- Community report
+- Verification
+- Updated feed
+highlights:
+- Built multilingual (English/Sinhala/Tamil) disaster intake with automatic geolocation and graceful manual district fallback.
+media:
+- file: lifeline
+  label: SOS Intake
+  alt: Lifeline multilingual emergency SOS intake form with district fallback, feed, and live map navigation.
 ---
 
 ## A fast report has limits

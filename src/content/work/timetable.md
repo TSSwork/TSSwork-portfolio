@@ -1,10 +1,28 @@
 ---
-title: "Exam timetable clashes"
-field: "Web platforms"
-role: "University scheduling project"
-stack: "Express · React · SQL · Docker Compose"
-summary: "A timetable checker for overlapping examinations, unsuitable rooms and exams scheduled close together."
-flow: ["Check exam periods", "Compare room capacity", "Flag tight schedules"]
+title: Exam timetable clashes
+field: Web platforms
+role: Full-stack developer
+year: '2025'
+scope: Checks for exam overlaps, room capacity and gaps between exams.
+stack:
+  Backend: ["Express"]
+  Frontend: ["React"]
+  Storage: ["SQL"]
+  Environment: ["Docker Compose"]
+summary: My Express backend checks for exam clashes, rooms that are too small and exams too close together. The React interface shows each conflict.
+mockup: browser
+address: uniadmin-pro · exam clash resolver
+cover: /media/timetable.webp
+flow:
+- Check exam periods
+- Compare room capacity
+- Flag tight schedules
+highlights:
+- Separated direct time overlaps, room-capacity shortfalls, and tight same-day student exam gaps into actionable planner flags.
+media:
+- file: timetable
+  label: Admin Gateway
+  alt: UniAdmin Pro Exam Clash Resolver web application login and scheduling gateway.
 ---
 
 ## When two times don’t overlap

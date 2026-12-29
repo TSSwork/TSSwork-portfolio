@@ -1,10 +1,20 @@
 ---
-title: "Neural networks and language"
-field: "AI & data"
-role: "PH 3022 coursework · University of Colombo"
-stack: "Python · Jupyter · NLP · RNNs"
-summary: "A series of notebooks tracing the path from supervised learning to models that process sequences."
-flow: ["Prepare features", "Train a network", "Inspect predictions"]
+title: Neural networks and language
+field: AI & data
+role: PH 3022 coursework, University of Colombo
+year: 2025–2026
+scope: Supervised learning, language processing and recurrent networks.
+stack:
+  Notebooks: ["Python", "Jupyter"]
+  Course topics: ["NLP", "RNNs"]
+summary: I used Jupyter notebooks to inspect how Python models represent their inputs, including how recurrent networks handle sequences.
+mockup: mat
+address: ml-labs · neural networks & nlp
+cover: /prints/casette.svg
+flow:
+- Prepare features
+- Train a network
+- Inspect predictions
 ---
 
 ## What changes when order matters?

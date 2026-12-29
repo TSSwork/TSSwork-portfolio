@@ -1,10 +1,20 @@
 ---
-title: "Lake Life Kantha"
-field: "Web platforms"
-role: "Hospitality website developer"
-stack: "Next.js · TypeScript · Tailwind CSS"
-summary: "A lakeside hospitality site that gives visitors room to explore the property through photography."
-media: [{"file": "lake", "alt": "A view from the river deck, from the property gallery."}]
+title: Lake Life Kantha
+field: Web platforms
+role: Hospitality website developer
+year: '2025'
+scope: Property pages and a dedicated photo gallery.
+stack:
+  Frontend: ["Next.js", "TypeScript"]
+  Styling: ["Tailwind CSS"]
+summary: I gave the lakeside hotel's photo collection its own page in Next.js so visitors can explore the rooms and river deck without loading every photo on arrival.
+mockup: mat
+address: lake-life-kantha · ambalangoda
+cover: /media/lake.webp
+media:
+- file: lake
+  label: Lagoon Deck
+  alt: Evening waterfront deck at Lake Life Kantha in Ambalangoda, Sri Lanka.
 ---
 
 ## What a guest needs to see

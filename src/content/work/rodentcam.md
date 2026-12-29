@@ -1,10 +1,29 @@
 ---
-title: "RodentCam"
-field: "Electronics"
-role: "University research collaboration · SENTINEL-RAT"
-stack: "Raspberry Pi 4 · Linux · Go"
-summary: "A way to prepare and check a field camera without a monitor or keyboard attached to the device."
-media: [{"file": "rodentcam", "alt": "The local interface for choosing between hardware diagnostics and the camera dashboard, shown without a connected device."}]
+title: RodentCam
+field: Electronics
+role: Systems and provisioning co-lead, SENTINEL-RAT
+year: 2025–2026
+scope: Setup and diagnostics for a field camera with a German university partner.
+stack:
+  Hardware: ["Raspberry Pi 4"]
+  System: ["Linux"]
+  Software: ["Go"]
+summary: We built a browser console with a German university partner so researchers can test a Raspberry Pi field camera without attaching a keyboard or monitor.
+mockup: browser
+address: rodentcam.local · raspberry pi 4 diagnostics
+cover: /media/rodentcam.webp
+flow:
+- Headless microSD flash
+- Pi 4 field boot
+- Browser sensor diagnostics
+- Automated upload queue
+highlights:
+- Co-engineered headless Raspberry Pi 4 provisioning and microSD imaging with classmates and a German university partner (final hardware awaiting shipment).
+- Unified camera, GPS, SMS, temperature, AudioMoth, and Pi health checks behind one local browser portal.
+media:
+- file: rodentcam
+  label: Diagnostics Portal
+  alt: RodentCam Raspberry Pi 4 browser hub uniting the hardware diagnosis console and recorder dashboard.
 ---
 
 ## Before the hardware arrives

@@ -1,10 +1,30 @@
 ---
-title: "Sri Lankan supermarket prices"
-field: "AI & data"
-role: "Independent developer"
-stack: "Go · Playwright · Podman"
-summary: "A containerized price tracker for Sri Lankan supermarkets."
-flow: ["Load a product page", "Read the displayed price", "Collect the result"]
+title: Sri Lankan supermarket prices
+field: AI & data
+role: Independent developer
+year: '2026'
+scope: Four containers for collection, storage, search and web access.
+stack:
+  Collection: ["Playwright"]
+  Backend: ["Go", "PostgreSQL"]
+  Search: ["Typesense"]
+  Deployment: ["Podman", "Caddy"]
+summary: I used Playwright to collect prices from Sri Lankan supermarkets. My Go service converts pack sizes so shoppers can compare prices per kilogram or litre.
+mockup: browser
+address: mila.lk · go + typesense + podman
+cover: /media/supermarkets.webp
+flow:
+- Playwright price crawl
+- Unit normalization (kg/L)
+- Typesense + Postgres index
+- Live comparison UI
+highlights:
+- Packaged a 4-container Podman Compose stack running Go backend API, PostgreSQL 17, Typesense 27 search, and Caddy reverse proxy.
+- Normalized pack weights into fair per-kg and per-litre comparisons across Sri Lankan supermarket retailers.
+media:
+- file: supermarkets
+  label: Price Compare
+  alt: Mila Sri Lankan supermarket price comparison interface showing cross-store savings and per-kg/litre normalization.
 ---
 
 ## Getting the price a shopper sees

@@ -1,10 +1,28 @@
 ---
-title: "ZenPOS Desktop"
-field: "Desktop & mobile"
-role: "Primary desktop developer · Think Tank Technologies"
-stack: "C# · .NET 8 · Avalonia · Laravel"
-summary: "A retailer already had our web application. Direct receipt printing was holding up adoption."
-flow: ["Sale in the Laravel API", "Avalonia desktop client", "Printed receipt"]
+title: ZenPOS Desktop
+field: Desktop & mobile
+role: Primary desktop developer, Think Tank Technologies
+year: '2025'
+scope: 62 commits. Direct receipt printing over ESC/POS.
+stack:
+  Desktop: ["C#", ".NET 8", "Avalonia"]
+  Sales API: ["Laravel", "Sanctum"]
+summary: A retailer needed to print receipts directly at the till. I built an Avalonia desktop client that uses the existing Laravel sales API.
+mockup: desktop
+address: ZenPOS.Desktop · C# .NET 8 · Avalonia UI
+cover: /media/zenpos-ui.webp
+flow:
+- Sanctum /api/v1 sync
+- Avalonia M3 desktop till
+- Direct USB thermal receipt
+highlights:
+- Unblocked stalled retail adoption when web browser print dialogs could not directly control store receipt printers.
+- Reused the existing Laravel Sanctum /api/v1 backend so business logic stayed in one place while desktop handled local hardware.
+- Also diagnosed and repaired a broken CI/CD deployment pipeline on the companion retail web SaaS.
+media:
+- file: zenpos-ui
+  label: POS Terminal
+  alt: ZenPOS Desktop Avalonia M3 Expressive checkout view reconstructed faithfully from PosView.axaml and Colors.axaml.
 ---
 
 ## The last step at the till

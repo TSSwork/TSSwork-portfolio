@@ -1,10 +1,21 @@
 ---
-title: "An HTTP server in Rust"
-field: "Systems"
-role: "CodeCrafters learning exercise"
-stack: "Rust · TCP · HTTP/1.1"
-summary: "A minimal local server that writes an HTTP response to an incoming TCP connection."
-flow: ["Accept a connection", "Write the status line", "Terminate the headers"]
+title: An HTTP server in Rust
+field: Systems
+role: Systems programming, CodeCrafters exercise
+year: '2025'
+scope: A local HTTP/1.1 server built on a TCP listener.
+stack:
+  Server: ["Rust"]
+  Transport: ["TCP"]
+  Protocol: ["HTTP/1.1"]
+summary: I wrote a TCP listener in Rust to see what a browser receives. It sends a minimal HTTP/1.1 response and keeps listening after connection errors.
+mockup: terminal
+address: rust-http-server · std::net::TcpListener
+cover: /prints/schematic-http.svg
+flow:
+- Accept a connection
+- Write the status line
+- Terminate the headers
 ---
 
 ## Starting below a framework

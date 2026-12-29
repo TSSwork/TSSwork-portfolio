@@ -1,10 +1,33 @@
 ---
-title: "RackLift 5"
-field: "Robotics"
-role: "Team member · University of Colombo"
-stack: "Parametric CAD · PETG · OrcaSlicer"
-summary: "A shelf-climbing robot with a two-stage fork that reaches into a storage rack."
-media: [{"file":"rack","alt":"RackLift 5 CAD model with the fork assembly extended."}]
+title: RackLift 5
+field: Robotics
+role: CAD and fabrication team member, University of Colombo
+year: '2026'
+scope: 15 CAD revisions and 89 printable parts for SLIoT.
+stack:
+  Design: ["Parametric CAD"]
+  Print setup: ["OrcaSlicer"]
+  Material: ["PETG"]
+  Viewer: ["WebGL"]
+summary: We checked a shelf-climbing robot's 240 mm fork reach in CAD. I helped design the assembly and prepared PETG parts for printing.
+mockup: hardware
+address: RackLift 5 · Stage 15 WebGL CAD Timeline
+cover: /media/rack.webp
+flow:
+- 15 iterative CAD stages
+- Collision verification (+240 mm)
+- Interactive WebGL review
+- Hardware build
+highlights:
+- Verified zero collisions across Home, +240 mm fork reach, ±90° dual-leg swivels, and Bay 0 → Bay 1 rail traverse.
+- Built an interactive WebGL CAD timeline browser covering all 15 builds and 89 printable STL parts.
+media:
+- file: rack
+  label: CAD Timeline
+  alt: RackLift 5 interactive 15-stage WebGL timeline inspecting dual swivel climbing legs and 2-stage forklift carriage.
+- file: rack-render
+  label: Clean Render
+  alt: Close-up 3D render of RackLift 5 vertical rail column and telescopic forklift compartment.
 ---
 
 ## Reaching a shelf

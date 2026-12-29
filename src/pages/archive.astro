@@ -1,88 +1,278 @@
 ---
 import Site from '../layouts/Site.astro';
+import Passage from '../components/Passage.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
-const entries = (await getCollection('work')).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title),
-);
-const fields = [...new Set(entries.map((p) => p.data.field))].sort();
+import { buildBreadcrumb, PERSON_ID, SITE_URL } from '../lib/seo';
+
+const priority = [
+  'casette',
+  'greenhouse',
+  'suwalink',
+  'rf-observer',
+  'zenpos',
+  'location-stocker',
+  'supermarkets',
+  'spectrometer',
+  'kati',
+  'racklift',
+  'rodentcam',
+  'shire',
+  'momo',
+  'flood-map',
+  'dengue',
+];
+
+const entries = (await getCollection('work')).sort((a, b) => {
+  const ai = priority.indexOf(a.id);
+  const bi = priority.indexOf(b.id);
+  if (ai !== -1 && bi !== -1) return ai - bi;
+  if (ai !== -1) return -1;
+  if (bi !== -1) return 1;
+  return a.data.title.localeCompare(b.data.title);
+});
+
+const fieldCounts = entries.reduce<Record<string, number>>((acc, item) => {
+  acc[item.data.field] = (acc[item.data.field] || 0) + 1;
+  return acc;
+}, {});
+
+const fields = Object.keys(fieldCounts).sort();
+
+function getThumb(entry: (typeof entries)[number]): { src: string; alt: string; contain: boolean } {
+  const fallbackAlt = `${entry.data.title} — ${entry.data.field} preview`;
+  if (entry.data.cover) {
+    const isSvg = entry.data.cover.endsWith('.svg');
+    const matchingMedia = entry.data.media.find((m) => `/media/${m.file}.webp` === entry.data.cover);
+    return {
+      src: entry.data.cover,
+      alt: isSvg ? '' : matchingMedia?.alt || fallbackAlt,
+      contain:
+        entry.data.mockup === 'hardware' ||
+        entry.data.mockup === 'terminal' ||
+        isSvg,
+    };
+  }
+  if (entry.data.video?.poster) {
+    return {
+      src: entry.data.video.poster,
+      alt: entry.data.video.caption || fallbackAlt,
+      contain: true,
+    };
+  }
+  if (entry.data.media.length > 0) {
+    return {
+      src: `/media/${entry.data.media[0].file}.webp`,
+      alt: entry.data.media[0].alt || fallbackAlt,
+      contain: entry.data.mockup === 'hardware' || entry.data.mockup === 'terminal',
+    };
+  }
+  const field = entry.data.field;
+  if (field === 'Systems') return { src: '/prints/schematic-eventflow.svg', alt: '', contain: true };
+  if (field === 'Desktop & mobile') return { src: '/prints/schematic-mobile.svg', alt: '', contain: true };
+  if (field === 'AI & data') return { src: '/prints/casette.svg', alt: '', contain: true };
+  if (field === 'Electronics' || field === 'Robotics')
+    return { src: '/prints/rf-observer.svg', alt: '', contain: true };
+  return { src: '/prints/greenhouse.svg', alt: '', contain: true };
+}
+const archiveJsonLd = [
+  buildBreadcrumb([
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Archive', url: `${SITE_URL}/archive/` },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/archive/#collection`,
+    url: `${SITE_URL}/archive/`,
+    name: 'Project Archive — Teshan Sachintha',
+    description:
+      'Complete archive of 33 full-stack SaaS, applied AI/RAG, systems, electronics, and robotics projects built by M.W. Teshan Sachintha Sampath.',
+    author: { '@id': PERSON_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: entries.length,
+      itemListElement: entries.map((entry, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: entry.data.title,
+        description: entry.data.summary,
+        url: `${SITE_URL}/work/${entry.id}/`,
+      })),
+    },
+  },
+];
 ---
 
 <Site
-  title="Project archive"
-  description="Browse Teshan Sachintha’s software, electronics, robotics, and applied AI projects."
+  title="Archive"
+  description="Browse all 33 software, applied AI, DevOps, electronics, and robotics projects by Teshan Sachintha."
+  jsonLd={archiveJsonLd}
 >
-  <section class="wrap section">
-    <h1>Project archive</h1>
-    <div class="filters" hidden>
-      <input
-        aria-label="Search projects"
-        type="search"
-        placeholder="Search by project or technology…"
-        autocomplete="off"
-      />
-      <select aria-label="Field">
-        <option value="">All fields</option>
-        {fields.map((field) => (
-          <option>{field}</option>
-        ))}
-      </select>
-      <button>Clear filters</button>
+  <section class="wrap archive-head">
+    <div>
+      <h1>Project archive</h1>
+      <p>Browse my {entries.length} projects by discipline, or search for a tool, problem or project name.</p>
     </div>
-    <p id="count" role="status">
-      {entries.length} projects
-    </p>
-    {entries.map(({ data, id }) => (
-      <a class="row" data-field={data.field} href={'/work/' + id + '/'}>
-        <span>
-          <strong>{data.title}</strong>
-          <small class="label">{data.field}</small>
-        </span>
-        <span>
-          {data.summary}
-          <small>{data.stack}</small>
-        </span>
-        <Icon name="out" />
-      </a>
-    ))}
+    <Passage />
   </section>
+
+  <section class="wrap">
+    <div class="archive-controls">
+      <div class="filter-tabs" role="group" aria-label="Filter by discipline">
+        <button type="button" class="filter-btn is-active" data-field="" aria-pressed="true">
+          All <span>{entries.length}</span>
+        </button>
+        {fields.map((field) => (
+          <button type="button" class="filter-btn" data-field={field} aria-pressed="false">
+            {field} <span>{fieldCounts[field]}</span>
+          </button>
+        ))}
+      </div>
+
+      <label class="search-field">
+        <Icon name="search" />
+        <input
+          id="archive-search"
+          type="search"
+          aria-label="Search projects"
+          placeholder="Search projects"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+
+    <p class="archive-status" id="archive-status" role="status" aria-live="polite">
+      Showing {entries.length} of {entries.length} projects
+    </p>
+
+    <div class="archive-grid" id="archive-grid">
+      {entries.map((entry) => {
+        const { id, data } = entry;
+        const thumb = getThumb(entry);
+        return (
+          <a
+            class="work-card"
+            href={`/work/${id}/`}
+            data-field={data.field}
+            data-search={`${data.title} ${data.field} ${data.role} ${Object.values(data.stack).flat().join(' ')} ${data.summary} ${data.scope}`.toLowerCase()}
+          >
+            <div class:list={['work-card__thumb', thumb.contain && 'work-card__thumb--contain']}>
+              <img src={thumb.src} alt={thumb.alt} loading="lazy" decoding="async" width="640" height="400" />
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span>{data.field}</span>
+                <span>{data.year}</span>
+              </div>
+              <h2>{data.title}</h2>
+              <p>{data.summary}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="empty-state" id="archive-empty" hidden>
+      <img src="/prints/adrift.svg" alt="" width="220" height="176" />
+      <h3>No matching projects</h3>
+      <p>Try another technology name or reset the active filter.</p>
+      <button type="button" class="btn btn--primary" id="archive-reset">
+        Reset filters
+      </button>
+    </div>
+  </section>
+
   <script>
-    const filters = document.querySelector<HTMLElement>('.filters')!;
-    filters.hidden = false;
-    const search = filters.querySelector('input')!;
-    const field = filters.querySelector('select')!;
-    const rows = document.querySelectorAll<HTMLElement>('.row');
-    const query = new URLSearchParams(location.search);
-    search.value = query.get('q') || '';
-    field.value = query.get('field') || '';
-    function update() {
-      let count = 0;
-      const term = search.value.trim().toLowerCase();
-      for (const row of rows) {
-        row.hidden =
-          Boolean(field.value && field.value !== row.dataset.field) ||
-          !row.textContent!.toLowerCase().includes(term);
-        if (!row.hidden) count++;
+    import { slideHighlight, revealContent } from '../scripts/tabMotion';
+
+    function initArchive() {
+      const grid = document.querySelector<HTMLElement>('#archive-grid');
+      if (!grid || grid.dataset.bound) return;
+      grid.dataset.bound = '1';
+
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+      const search = document.querySelector<HTMLInputElement>('#archive-search')!;
+      const cards = document.querySelectorAll<HTMLElement>('.work-card');
+      const status = document.querySelector<HTMLElement>('#archive-status')!;
+      const empty = document.querySelector<HTMLElement>('#archive-empty')!;
+      const resetBtn = document.querySelector<HTMLButtonElement>('#archive-reset')!;
+
+      const params = new URLSearchParams(location.search);
+      let activeField = buttons.find((button) => button.dataset.field === params.get('field'))?.dataset.field || '';
+      search.value = params.get('q') || '';
+
+      function syncButtons() {
+        const index = buttons.findIndex((btn) => btn.dataset.field === activeField);
+        document
+          .querySelector<SVGElement>('.sail')
+          ?.style.setProperty('--position', `${155 + index * 47}px`);
+        buttons.forEach((btn) => {
+          const active = (btn.dataset.field || '') === activeField;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
       }
-      document.querySelector('#count')!.textContent = count
-        ? count + (count === 1 ? ' project' : ' projects')
-        : 'No matching projects. Try a different term or clear the filters.';
-      const params = new URLSearchParams();
-      if (term) params.set('q', search.value);
-      if (field.value) params.set('field', field.value);
-      history.replaceState(
-        null,
-        '',
-        location.pathname + (params.size ? '?' + params : ''),
-      );
+
+      function applyFilters() {
+        const term = search.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchField = !activeField || card.dataset.field === activeField;
+          const matchTerm = !term || (card.dataset.search || '').includes(term);
+          const show = matchField && matchTerm;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+
+        grid!.hidden = visible === 0;
+        empty.hidden = visible > 0;
+        status.textContent = visible
+          ? `Showing ${visible} of ${cards.length} ${visible === 1 ? 'project' : 'projects'}${activeField ? ` in ${activeField}` : ''}`
+          : `No matches for "${search.value.trim() || activeField}"`;
+
+        const next = new URLSearchParams();
+        if (activeField) next.set('field', activeField);
+        if (term) next.set('q', search.value.trim());
+        history.replaceState(null, '', location.pathname + (next.size ? `?${next}` : ''));
+        window.dispatchEvent(new Event('layoutchange'));
+      }
+
+      function changeField(button: HTMLButtonElement) {
+        const previous = buttons.find((btn) => btn.classList.contains('is-active'))!;
+        const direction = Math.sign(buttons.indexOf(button) - buttons.indexOf(previous));
+        slideHighlight(previous, button);
+        activeField = button.dataset.field || '';
+        syncButtons();
+        applyFilters();
+
+        // All results, including cards retained from the last category, enter
+        // in reading order. Keep offscreen results on their scroll triggers.
+        const visible = Array.from(cards).filter((card) => {
+          if (card.hidden) return false;
+          const rect = card.getBoundingClientRect();
+          return rect.top < innerHeight && rect.bottom > 0;
+        });
+        revealContent(empty.hidden ? visible : [empty], direction);
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!button.classList.contains('is-active')) changeField(button);
+        });
+      });
+
+      search.addEventListener('input', applyFilters);
+      resetBtn.addEventListener('click', () => {
+        search.value = '';
+        changeField(buttons[0]);
+        search.focus();
+      });
+
+      syncButtons();
+      applyFilters();
     }
-    filters.addEventListener('input', update);
-    filters.querySelector('button')!.onclick = () => {
-      search.value = '';
-      field.value = '';
-      update();
-      search.focus();
-    };
-    update();
+
+    document.addEventListener('astro:page-load', initArchive);
   </script>
 </Site>

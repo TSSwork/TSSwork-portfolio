@@ -1,0 +1,377 @@
+/* Foreground and background use different scales of movement. */
+.dark-chapter {
+  scroll-margin-top: clamp(184px, 20vw, 450px);
+}
+
+.petal {
+  opacity: 0;
+}
+
+.hero h1 > span,
+.disciplines h2 > span,
+.section-head h2 > span,
+.journey h2 > span,
+.faq-head h2 > span,
+.showcase__title-link > span,
+.cv-col h3 > span,
+.archive-strip h3 > span {
+  padding: .16em .14em .12em .04em;
+  margin: -.16em -.14em -.12em -.04em;
+}
+
+.tab-rail, .frame__bar, .filter-tabs {
+  position: relative;
+}
+
+/* Hand off both colors in one frame when the moving layer disappears. */
+:is(.tab-btn, .frame__tab, .filter-btn).is-active { transition: none; }
+.tab-btn.is-active {
+  background: var(--text);
+  box-shadow: var(--control-shadow);
+}
+.frame__tab.is-active { background: var(--raised); box-shadow: var(--control-shadow); }
+
+/* Match the live flex/grid layout, including wrapped rows and numeric counts. */
+.tab-sweep {
+  position: absolute;
+  inset: 0;
+  display: inherit;
+  flex-wrap: inherit;
+  grid-template-columns: inherit;
+  gap: inherit;
+  padding: inherit;
+  pointer-events: none;
+  user-select: none;
+  background: var(--text);
+  text-align: center;
+}
+.tab-sweep > span { align-content: center; }
+:is(.filter-tabs, .tab-rail) .tab-sweep > span { color: var(--surface); }
+.frame__bar .tab-sweep { background: var(--raised); }
+.frame__bar .tab-sweep > span { color: var(--text); }
+
+:is(.filter-tabs, .tab-rail, .frame__bar):has(.tab-sweep) > button {
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+  transition: none;
+}
+.dark-chapter .frame__bar:has(.tab-sweep) > button { color: var(--dark-text); }
+
+.showcase__media .frame:focus-within {
+  clip-path: none !important;
+}
+
+.edition-number {
+  font: 700 20px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.edition-number span {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dark-chapter .editions {
+  --accent: var(--dark-accent);
+  --text-muted: var(--dark-muted);
+  --bg: var(--dark-bg);
+  --paper: none;
+  --hairline-strong: var(--dark-hairline-strong);
+}
+
+.editions h3 {
+  font-family: var(--title);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.editions {
+  gap: clamp(48px, 7vw, 80px);
+}
+
+.editions .showcase {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Each article keeps its full space in the document. Release the stack when
+   tabbing through a project so a focused link can never sit under a sheet. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 660px) {
+  .editions {
+    gap: 0;
+  }
+
+  .editions .showcase {
+    position: sticky;
+    top: 88px;
+    min-height: min(70svh, 680px);
+    padding-block: 36px 56px;
+  }
+
+  /* Feather the incoming paper over the outgoing print, including its shadow. */
+  .editions .showcase + .showcase::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -64px -32px 0;
+    background: var(--paper), var(--bg);
+    mask-image: linear-gradient(transparent, black 96px);
+    pointer-events: none;
+  }
+
+  .editions:has(:focus-visible) .showcase {
+    position: relative;
+    top: auto;
+  }
+
+  .editions:has(:focus-visible) .showcase::before {
+    content: none;
+  }
+
+  .editions:has(:focus-visible) .showcase > * {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Adaptive 30fps performance guard: strip heavy ambient effects automatically on constrained GPUs */
+html.perf-low .scene__breeze,
+html.perf-low .scene__bough,
+html.perf-low .scene__fisher-wrap,
+html.perf-low .scene__sky,
+html.perf-low .scene__sea,
+html.perf-low .scene__perch {
+  will-change: auto;
+}
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.scene__sky,
+.scene__sea,
+.scene__perch {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item {
+    overflow: clip;
+    position: relative;
+  }
+  .faq-item summary:focus-visible { outline-offset: -2px; }
+  .faq-item::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 360ms var(--ease);
+  }
+  .faq-item[open]:not([data-closing])::before { transform: scaleX(1); }
+  .faq-item summary::after {
+    content: '+';
+    top: 15px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    border-radius: 50%;
+    transition: transform 300ms var(--ease), color 200ms, background-color 200ms;
+  }
+  .faq-item[open] summary::after { content: '+'; }
+  .faq-item[open]:not([data-closing]) summary::after {
+    background-color: var(--accent);
+    color: var(--surface);
+    transform: rotate(135deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-mark, .hero__actions .btn svg, .cv-row svg {
+    transition: transform 240ms var(--ease);
+  }
+
+  .brand:hover .brand-mark { transform: rotate(-12deg) scale(1.12); }
+  .cv-row:hover svg { transform: translate(2px, -2px); }
+  .hero__actions .btn--primary:hover { background: var(--accent); }
+  .hero__actions .btn--primary:hover svg { transform: translateY(3px); }
+
+  .site-nav a {
+    position: relative;
+  }
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms var(--ease);
+  }
+  .site-nav a:hover::after,
+  .site-nav a[aria-current]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Astro ClientRouter View Transitions — 100% GPU-composited across Chrome, Firefox 144+, and Safari. */
+@media (prefers-reduced-motion: no-preference) {
+  .case-stage .frame__stage { view-transition-name: project; }
+
+  ::view-transition-group(project) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+  }
+
+  ::view-transition-group(masthead) {
+    animation-duration: 240ms;
+    z-index: 3;
+  }
+
+  ::view-transition-image-pair(project) {
+    isolation: isolate;
+    overflow: clip;
+    border-radius: var(--radius);
+  }
+
+  ::view-transition-old(root) {
+    animation: page-leave 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Capture the header and project image in the same circle as the page.
+   Astro's named groups and page slides still apply to ordinary navigation. */
+:root[data-theme-reveal] * {
+  view-transition-name: none !important;
+}
+:root[data-theme-reveal]::view-transition {
+  pointer-events: none;
+}
+:root[data-theme-reveal]::view-transition-old(root),
+:root[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-reveal]::view-transition-new(root) {
+    animation: reveal-theme 460ms cubic-bezier(.38, 0, .25, 1) both;
+  }
+}
+
+@keyframes reveal-theme {
+  from { clip-path: circle(0px at var(--reveal-origin)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+}
+
+@keyframes page-leave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card__thumb img {
+    transition: transform 300ms var(--ease);
+  }
+
+  .work-card:hover .work-card__thumb:not(.work-card__thumb--contain) img {
+    transform: scale(1.045);
+  }
+
+  .work-card:hover h2, .work-card:focus-visible h2 { color: var(--accent); }
+}
+
+[data-expand] {
+  display: block;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+[data-expand]:focus-visible {
+  outline-offset: -4px;
+}
+
+.expand-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--blue);
+  background: var(--navy);
+  box-shadow: var(--control-shadow);
+  border-radius: var(--radius);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .expand-icon {
+    opacity: 0;
+    transform: scale(.85);
+    transition: opacity 175ms var(--ease), transform 240ms var(--ease);
+  }
+  [data-expand]:is(:hover, :focus-visible) .expand-icon {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.showcase__title-link {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.showcase__body, .pair-card, .showcase__media {
+  min-width: 0;
+}
+.showcase__title-link:focus-visible span,
+.showcase__body .link-more:focus-visible,
+:is(.faq-item, .cv-row, .ledger__row, .hw-note, .archive-strip):focus-within {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .hw-note, .ledger__title {
+    transition: translate 240ms var(--ease), color 180ms, box-shadow 220ms var(--ease);
+  }
+  .hw-note:hover {
+    translate: 0 -6px;
+  }
+  .ledger__row:hover .ledger__title { translate: 6px; }
+}

@@ -1,10 +1,26 @@
 ---
-title: "Flood Map"
-field: "Web platforms"
-role: "Geospatial prototypes"
-stack: "Next.js · Prisma · Laravel · React"
-summary: "Two implementations of a map for exploring flood information."
-flow: ["Stored observations", "Location query", "Map display"]
+title: Flood Map
+field: Web platforms
+role: Full-stack contributor
+year: '2025'
+scope: Two map prototypes with four levels of urgency.
+stack:
+  First prototype: ["Next.js", "Prisma"]
+  Second prototype: ["Laravel", "React"]
+summary: I prototyped a flood relief map in Next.js and Laravel. The map lets readers filter verified SOS reports by severity and check rescue status.
+mockup: browser
+address: flood-relief · next.js emergency map
+cover: /media/flood-map.webp
+flow:
+- Citizen SOS report
+- Location verification
+- Clustered severity map
+highlights:
+- Mapped verified Sri Lankan flood emergency SOS reports with critical/high/medium/low filtering and live status tallies.
+media:
+- file: flood-map
+  label: Incident Map
+  alt: Sri Lanka Flood Relief live emergency map displaying verified SOS locations, missing counts, and severity filters.
 ---
 
 ## One question, two application stacks

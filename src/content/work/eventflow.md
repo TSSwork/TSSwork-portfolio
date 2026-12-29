@@ -1,10 +1,21 @@
 ---
-title: "EventFlow"
-field: "Systems"
-role: "Microservices experiment"
-stack: "NestJS · KafkaJS · Docker"
-summary: "A small experiment in sending messages between a NestJS gateway and an authentication service."
-flow: ["API gateway", "Kafka broker", "Authentication service"]
+title: EventFlow
+field: Systems
+role: Backend developer
+year: '2025'
+scope: One gateway and an authentication service connected through Kafka.
+stack:
+  Services: ["NestJS"]
+  Messaging: ["KafkaJS"]
+  Environment: ["Docker"]
+summary: I ran a Kafka broker in Docker to trace messages between a NestJS gateway and an authentication service.
+mockup: mat
+address: eventflow · kafka microservices
+cover: /prints/schematic-eventflow.svg
+flow:
+- API gateway
+- Kafka broker
+- Authentication service
 ---
 
 ## Moving a call across a process boundary

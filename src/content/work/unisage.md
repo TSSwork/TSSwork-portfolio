@@ -1,10 +1,21 @@
 ---
-title: "UNISAGE"
-field: "AI & data"
-role: "Programme data and web development"
-stack: "Python · Scrapy · Laravel · React"
-summary: "A university programme directory backed by a pipeline that turns course pages into structured records."
-flow: ["Programme pages", "Scrapy extraction", "Searchable records"]
+title: UNISAGE
+field: AI & data
+role: Programme data and web development
+year: '2025'
+scope: A course collector and a searchable programme directory.
+stack:
+  Collection: ["Python", "Scrapy"]
+  Backend: ["Laravel"]
+  Frontend: ["React"]
+summary: I used Scrapy to collect university programme details. A Laravel API lets the React directory search those records.
+mockup: mat
+address: unisage · scrapy + laravel directory
+cover: /prints/suwalink.svg
+flow:
+- Programme pages
+- Scrapy extraction
+- Searchable records
 ---
 
 ## Making a programme searchable

@@ -2,19 +2,30 @@
 import Site from '../layouts/Site.astro';
 ---
 
-<Site title="Page not found">
-  <section class="wrap section split">
-    <div>
-      <h1>404</h1>
-      <p>There’s no page at this address.</p>
-      <br />
-      <a class="ink" href="/archive/">
-        Find a project
-      </a>
+<Site title="Page not found" description="There is no page at this address." noindex={true}>
+  <section class="wrap not-found">
+    <div class="not-found__grid">
+      <div>
+        <p class="not-found__code tabular">Error 404</p>
+        <h1>Page not found</h1>
+        <p>
+          There is nothing at this address. Return to the flagship work or browse all 33 projects
+          in the archive.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/">Return home</a>
+          <a class="btn btn--secondary" href="/archive/">Browse archive</a>
+        </div>
+      </div>
+
+      <div class="not-found__art">
+        <img
+          src="/prints/adrift.svg"
+          alt="Woodblock illustration of a lone paper boat drifting past a coastal headland."
+          width="900"
+          height="720"
+        />
+      </div>
     </div>
-    <img
-      src="/prints/adrift.svg"
-      alt="A lone paper boat sailing past the headland."
-    />
   </section>
 </Site>

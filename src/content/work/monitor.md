@@ -1,10 +1,27 @@
 ---
-title: "Rust system monitor"
-field: "Desktop & mobile"
-role: "Independent developer"
-stack: "Rust · Ratatui · sysinfo"
-summary: "A terminal dashboard that puts current resource use and recent history on the same screen."
-flow: ["Sample the machine", "Keep recent readings", "Draw gauges and traces"]
+title: Rust system monitor
+field: Desktop & mobile
+role: Independent developer
+year: '2026'
+scope: 12 CPU cores and a rolling minute of measurements.
+stack:
+  Language: ["Rust"]
+  Display: ["Ratatui"]
+  Measurements: ["sysinfo"]
+summary: A minute of CPU history stays visible beside a sortable process list in this Rust terminal monitor. I used Ratatui to draw the charts.
+mockup: terminal
+address: monitor_rattatui · fedora linux
+cover: /media/monitor.webp
+flow:
+- Sample the machine
+- Keep recent readings
+- Draw gauges and traces
+highlights:
+- Renders per-core CPU bars, memory/swap/disk gauges, 60-second trend charts, and sortable Linux processes at native terminal speed.
+media:
+- file: monitor
+  label: Live TUI
+  alt: Live Ratatui terminal UI displaying 12-core CPU bars, RAM/SWAP/Disk gauges, 60-second history chart, and process list.
 ---
 
 ## Reading a spike

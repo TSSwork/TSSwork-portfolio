@@ -1,10 +1,20 @@
 ---
-title: "CashPal"
-field: "Desktop & mobile"
-role: "Mobile developer"
-stack: "React Native · Expo · Kotlin"
-summary: "A personal expense tracker built around the small, repeated task of recording spending."
-flow: ["Record spending", "Save an expense", "Review entries"]
+title: CashPal
+field: Desktop & mobile
+role: Mobile developer
+year: '2025'
+scope: A signed Android APK.
+stack:
+  Mobile: ["React Native", "Expo"]
+  Android: ["Kotlin"]
+summary: I built a React Native expense tracker and used Expo to package it for Android. Users can record a payment and review their spending in the same app.
+mockup: mat
+address: cashpal · offline sms expense parser
+cover: /prints/schematic-mobile.svg
+flow:
+- Record spending
+- Save an expense
+- Review entries
 ---
 
 ## A phone-first record

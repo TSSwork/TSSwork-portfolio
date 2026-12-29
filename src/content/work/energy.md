@@ -1,10 +1,21 @@
 ---
-title: "Home Energy Tracker"
-field: "Systems"
-role: "Backend architecture experiment"
-stack: "Java · Spring Boot · SQL · Docker Compose"
-summary: "A Spring Boot exercise in separating household devices from the accounts that own them."
-flow: ["User service", "Account relationship", "Device service"]
+title: Home Energy Tracker
+field: Systems
+role: Backend developer
+year: '2025'
+scope: Separate user and device services.
+stack:
+  Services: ["Java", "Spring Boot"]
+  Database: ["MySQL"]
+  Environment: ["Docker Compose"]
+summary: I used Spring Boot to explore how an energy tracker links household devices to the accounts that own them.
+mockup: mat
+address: home-energy-tracker · Spring Boot
+cover: /prints/schematic-energy.svg
+flow:
+- User service
+- Account relationship
+- Device service
 ---
 
 ## Drawing a boundary

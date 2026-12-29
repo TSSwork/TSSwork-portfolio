@@ -1,10 +1,23 @@
 ---
-title: "Nirmali Invoicy"
-field: "Web platforms"
-role: "Sole full-stack developer · Think Tank Technologies"
-stack: "Laravel · React · PM2"
-summary: "An invoicing system that can still generate a past invoice when a related record has been archived."
-flow: ["Open a past invoice", "Look up archived records", "Regenerate the document"]
+title: Nirmali Invoicy
+field: Web platforms
+role: Sole full-stack developer, Think Tank Technologies
+year: 2024–2025
+scope: 80 commits. PDF invoices remain available for archived records.
+stack:
+  Backend: ["Laravel"]
+  Frontend: ["React"]
+  Process manager: ["PM2"]
+summary: I changed the Laravel invoice generator so staff can reprint a bill after they archive the customer's record.
+mockup: browser
+address: nirmali-invoicy · billing & pdf engine
+cover: /prints/schematic-energy.svg
+flow:
+- Open a past invoice
+- Look up archived records
+- Regenerate the document
+highlights:
+- Fixed historical invoice regeneration by resolving soft-deleted customer/product lookups without cluttering active billing forms.
 ---
 
 ## The awkward case in billing

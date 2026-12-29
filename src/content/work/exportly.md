@@ -1,10 +1,23 @@
 ---
-title: "Exportly"
-field: "Web platforms"
-role: "Sole full-stack developer · Think Tank Technologies"
-stack: "Laravel · React · DomPDF"
-summary: "A business-to-business export marketplace connecting product certificates, seller conversations and orders."
-flow: ["Ask a seller", "Compare quantity prices", "Order and generate PDF"]
+title: Exportly
+field: Web platforms
+role: Sole full-stack developer, Think Tank Technologies
+year: 2024–2025
+scope: 70 commits, 49 migrations and 42 controllers.
+stack:
+  Backend: ["Laravel"]
+  Frontend: ["React"]
+  Invoices: ["DomPDF"]
+summary: Buyers can ask about certificates or quantity discounts before placing an order. I kept those conversations independent of invoices in Laravel.
+mockup: browser
+address: exportly · b2b export marketplace
+cover: /prints/schematic-eventflow.svg
+flow:
+- Ask a seller
+- Compare quantity prices
+- Order and generate PDF
+highlights:
+- Engineered pre-order seller enquiry threads, export certificate records, tiered quantity pricing, support tickets, and DomPDF invoices.
 ---
 
 ## Before there’s an invoice

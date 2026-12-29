@@ -1,111 +1,245 @@
 ---
-import Icon from '../../components/Icon.astro';
 import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import MockupFrame from '../../components/MockupFrame.astro';
+import type { Slide } from '../../components/MockupFrame.astro';
 import { getCollection, render } from 'astro:content';
+import { buildBreadcrumb, PERSON_ID, SITE_URL, WEBSITE_ID } from '../../lib/seo';
+
 export async function getStaticPaths() {
   const projects = (await getCollection('work')).sort((a, b) =>
     a.data.title.localeCompare(b.data.title),
   );
   return projects.map((project, i) => ({
     params: { id: project.id },
-    props: { project, next: projects[(i + 1) % projects.length] },
+    props: {
+      project,
+      prev: projects[(i - 1 + projects.length) % projects.length],
+      next: projects[(i + 1) % projects.length],
+    },
   }));
 }
-const { project, next } = Astro.props;
+
+const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, role, stack, field, media, flow } = project.data;
-const print = ['greenhouse', 'casette', 'rf-observer', 'suwalink'].includes(
-  project.id,
-);
+const {
+  title,
+  summary,
+  role,
+  stack,
+  field,
+  year,
+  scope,
+  mockup,
+  cover,
+  video,
+  repo,
+  highlights,
+  media,
+  flow,
+} = project.data;
+
+const slides: Slide[] = [];
+if (video) {
+  slides.push({
+    label: 'Video',
+    type: 'video',
+    src: video.src,
+    poster: video.poster,
+    alt: video.caption,
+  });
+}
+media.forEach((item, idx) => {
+  slides.push({
+    label: item.label || (media.length === 1 && !video ? 'Preview' : `View ${idx + 1}`),
+    src: `/media/${item.file}.webp`,
+    alt: item.alt,
+  });
+});
+if (slides.length === 0 && cover) {
+  slides.push({
+    label: cover.endsWith('.svg') ? 'Architecture' : 'Preview',
+    src: cover,
+    alt: `${title} overview`,
+  });
+}
+
+const darkFrame = mockup === 'hardware' || mockup === 'terminal' || project.id === 'location-stocker';
+const stackTags = Object.values(stack).flat();
+const canonicalUrl = `${SITE_URL}/work/${project.id}/`;
+const rasterCover =
+  cover && !cover.endsWith('.svg')
+    ? {
+        path: cover,
+        alt: media.find((m) => `/media/${m.file}.webp` === cover)?.alt || `${title} — ${summary}`,
+      }
+    : media.length > 0
+      ? { path: `/media/${media[0].file}.webp`, alt: media[0].alt }
+      : video?.poster && !video.poster.endsWith('.svg')
+        ? { path: video.poster, alt: video.caption }
+        : undefined;
+
+// The generic share card is a social fallback, not the subject of the article.
+const articleImage = rasterCover?.path ?? cover;
+const primaryImageObject = articleImage && {
+  '@type': 'ImageObject',
+  url: `${SITE_URL}${articleImage}`,
+  contentUrl: `${SITE_URL}${articleImage}`,
+  caption: rasterCover?.alt ?? `${title} overview`,
+  '@id': `${canonicalUrl}#image`,
+};
+
+const articleJsonLd: Record<string, unknown>[] = [
+  buildBreadcrumb([
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Archive', url: `${SITE_URL}/archive/` },
+    { name: title, url: canonicalUrl },
+  ]),
+  {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+    url: canonicalUrl,
+    name: title,
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': `${canonicalUrl}#article` },
+    primaryImageOfPage: primaryImageObject,
+  },
+  {
+    '@type': 'TechArticle',
+    '@id': `${canonicalUrl}#article`,
+    headline: title,
+    name: title,
+    description: summary,
+    url: canonicalUrl,
+    mainEntityOfPage: { '@id': canonicalUrl },
+    inLanguage: 'en',
+    image: primaryImageObject && { '@id': primaryImageObject['@id'] },
+    articleSection: field,
+    keywords: [field, ...stackTags],
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    ...(repo ? { isBasedOn: repo } : {}),
+  },
+];
 ---
 
 <Site
-  card={print ? '/prints/' + project.id + '.png' : undefined}
+  card={rasterCover?.path}
+  cardAlt={rasterCover?.alt}
   title={title}
   description={summary}
+  ogType="article"
+  articleSection={field}
+  articleTags={stackTags}
+  jsonLd={articleJsonLd}
 >
-  <article class="wrap section">
-    <a class="label" href="/archive/">
-      Project archive
-    </a>{' '}
-    / {field}
-    <h1>{title}</h1>
-    <p class="lede">{summary}</p>
-    <p>
-      <strong>{role}</strong>
-      <br />
-      {stack}
-    </p>
-    {print && (
-      <img
-        src={'/prints/' + project.id + '.svg'}
-        width="760"
-        height="440"
-        alt=""
-      />
+  <article class="case-wrap">
+    <header class="case-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/archive/">Archive</a>
+        <span aria-hidden="true">/</span>
+        <span>{field}</span>
+        {year && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span class="tabular">{year}</span>
+          </>
+        )}
+      </nav>
+
+      <h1>{title}</h1>
+      <p class="case-hero__lede">{summary}</p>
+
+      <dl class="spec-grid">
+        <div class="spec-cell">
+          <dt>Role</dt>
+          <dd>{role}</dd>
+        </div>
+        <div class="spec-cell">
+          <dt>Scope</dt>
+          <dd>{scope}</dd>
+        </div>
+      </dl>
+      <dl class="tech-groups" aria-label="Technology by purpose">
+        {Object.entries(stack).map(([purpose, tools]) => (
+          <div class="spec-cell">
+            <dt>{purpose}</dt>
+            <dd class="tag-links">
+              {tools.map((tool, index) => (
+                <><a href={`/archive/?q=${encodeURIComponent(tool)}`}>{tool}</a>{index < tools.length - 1 && ', '}</>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {repo && (
+        <div style="margin-top: 20px;">
+          <a class="link-more" href={repo} target="_blank" rel="noreferrer">
+            Repository <Icon name="out" />
+          </a>
+        </div>
+      )}
+    </header>
+
+    {slides.length > 0 && (
+      <div class="case-stage">
+        <MockupFrame
+          id={`case-${project.id}`}
+          kind={mockup}
+          dark={darkFrame}
+          slides={slides}
+          aspect="16 / 10"
+        />
+        <p class="case-caption">
+          {video ? video.caption : media[0]?.alt || `Visual overview of ${title}`}
+        </p>
+      </div>
     )}
-    {project.id === 'spectrometer' && (
-      <figure>
-        <video
-          controls
-          playsinline
-          muted
-          preload="none"
-          poster="/media/spectro.webp"
-          width="1280"
-          height="800"
-          aria-label="Exploded assembly of the spectrometer"
-          src="/media/assembly.mp4"
-        ></video>
-        <figcaption>
-          The CAD viewer separates the printed components around the optical arm
-          and brings them back into alignment. Silent screen recording.
-        </figcaption>
-      </figure>
-    )}
-    {project.id === 'avatar' && (
-      <figure>
-        <video
-          controls
-          playsinline
-          muted
-          preload="none"
-          poster="/media/avatar.webp"
-          width="960"
-          height="540"
-          aria-label="Robot face animation mirrored on an Arduino display"
-          src="/media/avatar.mp4"
-        ></video>
-        <figcaption>
-          The Arduino display mirrors the changing face on the computer. Silent
-          excerpt from the original bench demonstration.
-        </figcaption>
-      </figure>
-    )}
-    {flow && (
-      <ol class="flow" aria-label="Project workflow">
+
+    {flow && flow.length > 0 && (
+      <ol class="flow-strip" aria-label="System flow">
         {flow.map((step, i) => (
           <li>
-            {i > 0 && <Icon />}
+            {i > 0 && <Icon name="arrow" />}
             <span>{step}</span>
           </li>
         ))}
       </ol>
     )}
-    <div class="story">
+
+    <div class="case-story">
       <Content />
     </div>
-    {media.map(({ file, alt }) => (
-      <figure>
-        <a href={'/media/' + file + '.webp'}>
-          <img loading="lazy" src={'/media/' + file + '.webp'} alt={alt} />
-        </a>
-        <figcaption>{alt}</figcaption>
-      </figure>
-    ))}
-    <div class="next">
-      <a href="/archive/">All projects</a>
-      <a href={'/work/' + next.id + '/'}>Next · {next.data.title} →</a>
-    </div>
+
+    {highlights.length > 0 && (
+      <aside class="case-highlights">
+        <h2>Outcomes</h2>
+        <ul>
+          {highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    {media.length > 1 && (
+      <section class="case-gallery" aria-label="Full captures">
+        {media.map(({ file, alt }) => (
+          <figure>
+            <a href={`/media/${file}.webp`} target="_blank" rel="noreferrer" title="Open full size">
+              <img src={`/media/${file}.webp`} alt={alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{alt}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <nav class="case-nav" aria-label="Project navigation">
+      <a href={`/work/${prev.id}/`}>← {prev.data.title}</a>
+      <a href="/archive/">All 33 projects</a>
+      <a href={`/work/${next.id}/`}>{next.data.title} →</a>
+    </nav>
   </article>
 </Site>

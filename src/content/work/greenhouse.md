@@ -1,10 +1,34 @@
 ---
-title: "Greenhouse"
-field: "Web platforms"
-role: "Primary engineer · Think Tank Technologies"
-stack: "Laravel · React · TypeScript · MySQL · Redis"
-summary: "A month after we started, I went to train the farm workers. Their questions changed the next five months of the project."
-media: [{"file": "green_house", "alt": "The crop setup screen running locally with three sample crops."}]
+title: Greenhouse
+field: Web platforms
+role: Primary engineer and acting tech lead, Think Tank Technologies
+year: 2024–2025
+scope: Over 600 commits, 190 database migrations and 91 Pest tests.
+stack:
+  Backend: ["Laravel"]
+  Database: ["MySQL"]
+  Frontend: ["React", "TypeScript"]
+  Queues: ["Redis"]
+summary: I went to train the greenhouse crew a month after we started. Their questions changed the next five months of work, including how we recorded harvest corrections.
+mockup: browser
+address: greenhouse-saas · laravel + react + redis
+cover: /media/greenhouse-landing.webp
+flow:
+- Onsite worker training
+- Owner–worker mediation
+- 2× UX redesign
+- Bare-SSH production rollout
+highlights:
+- Expanded an initial 1-month farm build into a 6-month multi-tenant production platform after uncovering real worker habits during onsite training.
+- Mediated directly between the business owner and floor workers across multiple alignment sessions, redesigning the UX twice for non-technical daily use.
+- Engineered 190+ database migrations, 91 automated Pest tests, Redis background queues, and bare-SSH Linux server hardening with TLS.
+media:
+- file: greenhouse-landing
+  label: Platform
+  alt: Greenhouse Labs agricultural SaaS landing page.
+- file: green_house
+  label: Crop Setup
+  alt: Greenhouse multi-step crop setup table listing Tomato, Bell pepper, and Cucumber harvest schedules.
 ---
 
 ## What the first brief missed

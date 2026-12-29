@@ -1,10 +1,30 @@
 ---
-title: "Location Stocker"
-field: "Web platforms"
-role: "Sole full-stack developer · Think Tank Technologies"
-stack: "Laravel · React · MySQL · Redis"
-summary: "Film and photography teams can take a batch of location photos through to a PDF lookbook for a client."
-media: [{"file": "location", "alt": "The local Location Stocker landing page offers separate routes to locations and lookbooks."}]
+title: Location Stocker
+field: Web platforms
+role: Sole full-stack developer, Think Tank Technologies
+year: 2024–2025
+scope: 417 commits, 51 migrations and 39 controllers.
+stack:
+  Backend: ["Laravel"]
+  Database: ["MySQL"]
+  Frontend: ["React"]
+  Queues: ["Redis"]
+summary: Film scouts can upload 100 photos at once, filter locations by city and send clients a PDF shortlist. I built the React interface and Laravel backend.
+mockup: browser
+address: locationstocker.com · laravel + react + redis
+cover: /media/location.webp
+flow:
+- 100-file batch ingest
+- Geo-filter archive
+- Assemble lookbook
+- Export client PDF
+highlights:
+- 'Owned the entire product solo: React UI, 51 database migrations, 39 Laravel controllers, Redis queues, and bare-SSH production deployment.'
+- Supported 100-file photo batches, country/state/city geographic search, team invitations, guided user tours, and client PDF lookbook exports.
+media:
+- file: location
+  label: Landing
+  alt: Location Stocker dark cinematic landing page offering routes to Locations and Look Book PDF tools.
 ---
 
 ## From a gallery to a shortlist

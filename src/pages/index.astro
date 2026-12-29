@@ -1,144 +1,874 @@
 ---
 import Site from '../layouts/Site.astro';
+import Coast from '../components/Coast.astro';
+import RadioHills from '../components/RadioHills.astro';
 import Icon from '../components/Icon.astro';
-import { getCollection } from 'astro:content';
-const projects = await getCollection('work');
-const picks = ['greenhouse', 'casette', 'rf-observer', 'suwalink'].map((id) =>
-  projects.find((p) => p.id === id)!,
-);
+import MockupFrame from '../components/MockupFrame.astro';
+import { HOME_FAQS, PERSON_ID, SITE_URL } from '../lib/seo';
+
+const homeJsonLd = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${SITE_URL}/#profile`,
+    url: `${SITE_URL}/`,
+    name: 'Teshan Sachintha — Full-Stack, Forward-Deployed & Applied AI Engineer',
+    mainEntity: { '@id': PERSON_ID },
+  },
+  {
+    '@type': 'ItemList',
+    name: 'Selected engineering projects by Teshan Sachintha',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Casette AI', url: `${SITE_URL}/work/casette/` },
+      { '@type': 'ListItem', position: 2, name: 'Greenhouse', url: `${SITE_URL}/work/greenhouse/` },
+      { '@type': 'ListItem', position: 3, name: 'Mila Supermarket Prices', url: `${SITE_URL}/work/supermarkets/` },
+      { '@type': 'ListItem', position: 4, name: 'ZenPOS Desktop', url: `${SITE_URL}/work/zenpos/` },
+      { '@type': 'ListItem', position: 5, name: 'Location Stocker', url: `${SITE_URL}/work/location-stocker/` },
+      { '@type': 'ListItem', position: 6, name: 'RF Observer', url: `${SITE_URL}/work/rf-observer/` },
+      { '@type': 'ListItem', position: 7, name: 'Modular Mini-Spectrometer', url: `${SITE_URL}/work/spectrometer/` },
+      { '@type': 'ListItem', position: 8, name: 'SuwaLink', url: `${SITE_URL}/work/suwalink/` },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+
+const soloLedger = [
+  {
+    id: 'shire',
+    title: 'SPACE-V2 / SHIRE',
+    desc: 'Walking up to a colleague in the virtual office starts a call. I moved the backend from Fastify to NestJS.',
+    metric: '129 commits · Lead',
+  },
+  {
+    id: 'momo',
+    title: 'MoMo Marketplace',
+    desc: 'Shoppers can filter products by price and save a wishlist. Branch managers can invite staff and track attendance.',
+    metric: '126 commits · Sole dev',
+  },
+  {
+    id: 'accelerate',
+    title: 'Accelerate',
+    desc: 'Students can compare programmes by subject and see tuition fees in the same currency.',
+    metric: '82 commits · Sole dev',
+  },
+  {
+    id: 'nirmali',
+    title: 'Nirmali Invoicy',
+    desc: 'Staff can reprint old invoices even after they archive a customer record.',
+    metric: '80 commits · Sole dev',
+  },
+  {
+    id: 'exportly',
+    title: 'Exportly',
+    desc: 'Buyers can ask sellers about certificates and volume discounts before they place an order.',
+    metric: '70 commits · Sole dev',
+  },
+];
+
+const tracks = [
+  {
+    id: 'fullstack',
+    label: 'Full-Stack',
+    summary:
+      'Backend-strong full-stack engineer owning schemas, REST and WebSocket APIs, React/TypeScript interfaces, and bare-SSH Linux deployments across commercial startup products.',
+    points: [
+      'Greenhouse farm SaaS: 600+ commits, 190+ migrations, and 91 Pest tests in Laravel, React/TS, MySQL, and Redis.',
+      'Sole full-stack developer on five shipped products: Location Stocker (417), MoMo (126), Accelerate (82), Nirmali (80), and Exportly (70).',
+      'Built ZenPOS C#/.NET 8 Avalonia desktop client (62 commits) against the existing Laravel /api/v1 backend and repaired web CI/CD.',
+      'SuwaLink Best Project winner: 146 of 227 commits, 120+ tests, Excalidraw architecture, Spring Boot, React, and Docker/Caddy.',
+    ],
+    tools:
+      'PHP (Laravel, Reverb, Pest), React, TypeScript, Java (Spring Boot, Liquibase), C# (.NET 8/10, Avalonia), Node.js (NestJS), Go, Rust, PostgreSQL, MySQL, Redis.',
+    cvLabel: 'Full-Stack CV',
+    cvHref: '/cv/01-Full-Stack-Engineer.pdf',
+  },
+  {
+    id: 'fde',
+    label: 'Forward-Deployed',
+    summary:
+      'Works directly with founders, sales teams, and frontline staff—uncovering workflow gaps during training, pushing back with technical evidence, and shipping practical workarounds.',
+    points: [
+      'Led onsite farm-worker training on Greenhouse; mediated owner–staff gaps and redesigned the UX twice across a 6-month rollout.',
+      'Unblocked stalled retail adoption by shipping ZenPOS desktop when browser print sandboxes could not drive receipt printers directly.',
+      'Supported technical pre-sales and client discovery across products while mentoring Node.js interns and administering the GitHub org.',
+      'Co-built headless Raspberry Pi 4 field provisioning and browser diagnostics for RodentCam with a German university research partner.',
+    ],
+    tools:
+      'Client discovery, onsite user training, stakeholder mediation, technical pre-sales, hardware workarounds, production triage, GitHub organization administration, intern mentoring.',
+    cvLabel: 'Forward-Deployed CV',
+    cvHref: '/cv/02-Forward-Deployed-Engineer.pdf',
+  },
+  {
+    id: 'ai',
+    label: 'Applied AI',
+    summary:
+      'Engineers retrieval pipelines, hybrid LLM routers, local embeddings, and custom MCP integrations built to stay reliable within tight token budgets and shared-VPS RAM limits.',
+    points: [
+      'Architected Casette AI (274 commits, 85 tests): manual RAG over PostgreSQL pgvector with compact token budgeting tuned for free-tier models.',
+      'Built hybrid free-first / paid-fallback model routing and an admin Ollama keep-alive RAM toggle so embeddings never starve web workers.',
+      'Shipped English, Sinhala, and Tamil support, Reverb WebSocket live human handoff, WordPress embed widget, and custom MCP integrations.',
+      'Extended university ML coursework (neural networks, NLP, RNNs, Python) to TinyML on-device audio keyword spotting on Seeed XIAO.',
+    ],
+    tools:
+      'Manual RAG, PostgreSQL pgvector, Ollama local embeddings, hybrid LLM routing, custom MCP servers, Laravel Reverb, TinyML (Edge Impulse), Python, Streamlit.',
+    cvLabel: 'Applied AI CV',
+    cvHref: '/cv/03-Applied-AI-Engineer.pdf',
+  },
+  {
+    id: 'edge',
+    label: 'Hardware & DevOps',
+    summary:
+      'Handles company production infrastructure solo from bare SSH alongside University of Colombo Honours work spanning custom KiCad PCBs, AVR/STM32 firmware, and 3D-printed robotics.',
+    points: [
+      'Configured production servers across company projects from bare SSH: Linux hardening, Caddy/Nginx TLS, Docker, Podman, queues, and GitHub Actions CI/CD.',
+      'Designed custom ATmega328P 433 MHz RF/IMU PCB in KiCad with bare-metal clock/I/O timing and native Rust (egui) and C# (.NET 10) desktop telemetry apps.',
+      'Engineered a topology-optimized 3D-printed Mini-Spectrometer (50 commits) and collaborated on KATI (STM32H743) and RackLift 5 climbing forklift robotics.',
+      'Packaged Mila (Go, PostgreSQL 17, Typesense 27, Playwright, Caddy) into a repeatable multi-container Podman Compose stack.',
+    ],
+    tools:
+      'Bare-SSH Linux VPS, Docker, Podman, Caddy, Nginx, SSL/TLS, GitHub Actions, Cloudflare, Azure, Embedded C (AVR, STM32, ESP32), Raspberry Pi 4, KiCad PCB, FreeCAD / Fusion 360.',
+    cvLabel: 'Full-Stack & DevOps CV',
+    cvHref: '/cv/01-Full-Stack-Engineer.pdf',
+  },
+];
+
+const timeline = [
+  {
+    date: 'Jul 2023',
+    title: 'University of Colombo and Think Tank Internship',
+    body: 'Entered Physical Sciences at the University of Colombo while joining Think Tank Technologies as a Software Engineering Intern building Laravel APIs, migrations, and React/TypeScript views.',
+  },
+  {
+    date: 'Jan 2024',
+    title: 'Associate Software Engineer and Acting Technical Lead',
+    body: 'Promoted to full-time Associate Software Engineer (remote and weekend hybrid during semesters). Took over bare-SSH Linux servers, Caddy/Nginx TLS, Docker deployments, GitHub org admin, and intern mentoring.',
+  },
+  {
+    date: '2024 – 2025',
+    title: 'Five solo commercial builds, ZenPOS, and Greenhouse',
+    body: 'Delivered Location Stocker (417 commits), MoMo, Accelerate, Nirmali, and Exportly end-to-end alone; led Greenhouse through onsite worker training and two UX redesigns (600+ commits); built ZenPOS desktop; won Best Project leading SuwaLink.',
+  },
+  {
+    date: '2026 – Present',
+    title: 'BSc (Hons) Electronics & IT, Applied AI, and Edge Hardware',
+    body: 'Selected by credit standing into the 4-year Honours specialization in Electronics & IT (Dept. of Physics). Built Casette AI (manual RAG, routing, custom MCPs), RF Observer PCB and telemetry apps, RodentCam with a German university partner, KATI, and Mila.',
+  },
+];
 ---
 
-<Site title="Software engineer">
+<Site
+  title="Full-Stack, Forward-Deployed & Applied AI Engineer"
+  ogType="profile"
+  jsonLd={homeJsonLd}
+>
+  <script>
+    import '../scripts/home';
+  </script>
+
+  <!-- Hero -->
   <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="hero__location">
+          <svg width="38" height="16" viewBox="0 0 38 16" aria-hidden="true" fill="currentColor">
+            <path d="M0 9C10 10 11 1 19 1C27 1 25 9 38 6C24 14 23 -1 13 6C9 9 5 10 0 9ZM1 14C12 15 15 4 23 8C31 12 32 12 38 10C28 18 22 6 16 11C9 15 6 15 1 14Z" />
+          </svg>
+          Mount Lavinia, Sri Lanka
+        </p>
+        <h1>Teshan<br />Sachintha</h1>
+        <p class="hero__subhead">
+          I ship production SaaS, applied AI, and edge hardware end-to-end—from customer discovery
+          and backend architecture to bare-SSH Linux deploys. Bring a messy workflow or a tight
+          budget, and you get software teams actually adopt.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">Selected work <Icon name="down" size={18} /></a>
+          <a class="link-more" href="#cv"><Icon name="file" size={18} /> Read CVs</a>
+        </div>
+      </div>
+    </div>
+
+    <Coast />
+  </section>
+
+  <!-- Focus areas -->
+  <section class="disciplines" id="capabilities">
     <div class="wrap">
-      <div class="intro">
-        <p class="place">
-          <Icon name="pin" /> Mount Lavinia, Sri Lanka
-        </p>
-        <h1>
-          Teshan
-          <br />
-          Sachintha<span>.</span>
-        </h1>
-        <p class="bio">
-          I’m a software engineer building full-stack applications, applied AI
-          systems and embedded hardware.
-        </p>
-        <div class="actions">
-          <a class="ink" href="#work">
-            Explore work <Icon name="down" />
+      <div class="disciplines__bar">
+        <h2>Focus areas</h2>
+        <div class="tab-rail" role="tablist" aria-label="Engineering focus areas">
+          {tracks.map((track, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['tab-btn', idx === 0 && 'is-active']}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              id={`tab-${track.id}`}
+              tabindex={idx === 0 ? 0 : -1}
+              aria-controls={`panel-${track.id}`}
+              data-track-tab={track.id}
+            >
+              {track.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        {tracks.map((track, idx) => (
+          <div
+            id={`panel-${track.id}`}
+            aria-labelledby={`tab-${track.id}`}
+            role="tabpanel"
+            class:list={['track-panel', idx === 0 && 'is-active']}
+            data-track-panel={track.id}
+          >
+            <div class="track-panel__main">
+              <p>{track.summary}</p>
+              <ul class="track-list">
+                {track.points.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="track-panel__side">
+              <div class="side-group">
+                <h3><Icon name="tools" size={17} /> Toolkit</h3>
+                <p class="side-tools">{track.tools}</p>
+              </div>
+              <div class="side-cv">
+                <a
+                  class="btn btn--primary cv-action"
+                  href={track.cvHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="cv_download"
+                  data-label={track.id}
+                >
+                  <Icon name="file" size={20} />
+                  View {track.cvLabel}
+                  <Icon name="out" size={18} />
+                </a>
+                <span>PDF · 2 pages</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected production software -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Selected work</h2>
+          <p>Three problems I’ve worked on, from answering customers to comparing the cost of groceries.</p>
+        </div>
+        <a class="link-more" href="/archive/">
+          All 33 projects <Icon name="arrow" />
+        </a>
+      </div>
+
+      <div class="showcase-list editions">
+        <!-- Casette AI — featuring the real Casette AI landing page first! -->
+        <article class="showcase">
+          <div class="showcase__media">
+            <MockupFrame
+              id="home-casette"
+              kind="browser"
+              slides={[
+                {
+                  label: 'Landing page',
+                  src: '/media/casette-landing.webp',
+                  alt: 'Casette by MoMo AI chatbot landing page — An AI Chatbot for WordPress That Knows Its Limits.',
+                },
+                {
+                  label: 'Widget studio',
+                  src: '/media/widget.webp',
+                  alt: 'Casette AI live WordPress chat widget studio showing theme, avatar, and live conversation preview.',
+                },
+                {
+                  label: 'Knowledge base',
+                  src: '/media/knowledge.webp',
+                  alt: 'Casette AI RAG knowledge panel syncing 41 WordPress pages and PDFs into PostgreSQL pgvector.',
+                },
+              ]}
+            />
+          </div>
+          <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">01 <span>/ 03</span></p>
+            <h3>
+              <a class="showcase__title-link" href="/work/casette/">Casette AI</a>
+            </h3>
+            <p class="showcase__facts">Full-stack lead and AI architect, 85 automated tests</p>
+            <p class="showcase__copy">
+              We had no budget for paid models. I ran Ollama on a shared server to turn each client's
+              documents into embeddings. With pgvector, I could send the model just the passages it needed.
+            </p>
+            <p class="showcase__copy">
+              I later reserved paid models for harder questions. The WordPress assistant handles English,
+              Sinhala and Tamil, and can pass a conversation to a person.
+            </p>
+            <a class="link-more" href="/work/casette/">
+              Read case study <Icon name="arrow" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Greenhouse -->
+        <article class="showcase showcase--flip">
+          <div class="showcase__media">
+            <MockupFrame
+              id="home-greenhouse"
+              kind="browser"
+              slides={[
+                {
+                  label: 'Platform',
+                  src: '/media/greenhouse-landing.webp',
+                  alt: 'Greenhouse Labs agricultural SaaS landing page.',
+                },
+                {
+                  label: 'Crop setup',
+                  src: '/media/green_house.webp',
+                  alt: 'Greenhouse crop setup table listing Tomato, Bell pepper, and Cucumber harvest schedules.',
+                },
+              ]}
+            />
+          </div>
+          <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">02 <span>/ 03</span></p>
+            <h3>
+              <a class="showcase__title-link" href="/work/greenhouse/">Greenhouse</a>
+            </h3>
+            <p class="showcase__facts">Primary engineer and acting tech lead, six-month rollout</p>
+            <p class="showcase__copy">
+              A month into the project, I trained the greenhouse crew. They showed me where the screens missed
+              steps in their daily work. I brought the owner and crew together and redesigned the interface
+              twice.
+            </p>
+            <p class="showcase__copy">
+              When a worker corrects a harvest quantity, the Laravel app now keeps the original figure in
+              MySQL. Staff can see what changed.
+            </p>
+            <a class="link-more" href="/work/greenhouse/">
+              Read case study <Icon name="arrow" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Mila / Sri Lankan Supermarket Prices -->
+        <article class="showcase">
+          <div class="showcase__media">
+            <MockupFrame
+              id="home-mila"
+              kind="browser"
+              slides={[
+                {
+                  label: 'Price comparison',
+                  src: '/media/supermarkets.webp',
+                  alt: 'Mila Sri Lankan supermarket price comparison interface with cross-store savings and per-kg normalization.',
+                },
+              ]}
+            />
+          </div>
+          <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">03 <span>/ 03</span></p>
+            <h3>
+              <a class="showcase__title-link" href="/work/supermarkets/">Mila Supermarket Prices</a>
+            </h3>
+            <p class="showcase__facts">Independent project, four Podman containers</p>
+            <p class="showcase__copy">
+              A lower shelf price can hide a smaller pack. I built Mila so shoppers in Sri Lanka can compare
+              prices by kilogram or litre across supermarkets.
+            </p>
+            <p class="showcase__copy">
+              Playwright collects the listings shoppers see. My Go service converts pack sizes to common units
+              before shoppers search the catalogue with Typesense.
+            </p>
+            <a class="link-more" href="/work/supermarkets/">
+              Read case study <Icon name="arrow" />
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Solo Commercial Builds -->
+      <div class="solo-block">
+        <div class="section-head">
+          <div>
+            <h2>Commercial software</h2>
+            <p>
+              At Think Tank Technologies, I worked directly with clients and managed the servers that ran
+              their software.
+            </p>
+          </div>
+        </div>
+
+        <div class="pair-grid">
+          <article class="pair-card">
+            <MockupFrame
+              id="home-zenpos"
+              kind="desktop"
+              slides={[
+                {
+                  label: 'POS terminal',
+                  src: '/media/zenpos-ui.webp',
+                  alt: 'ZenPOS Desktop Avalonia checkout screen reconstructed faithfully from PosView.axaml.',
+                },
+              ]}
+            />
+            <div>
+              <h3><a class="showcase__title-link" href="/work/zenpos/">ZenPOS Desktop</a></h3>
+              <p>
+                A retailer needed the till to print receipts directly. I built a C# desktop client with Avalonia
+                so it could control the printer and keep using the team's existing Laravel sales API.
+              </p>
+            </div>
+          </article>
+
+          <article class="pair-card">
+            <MockupFrame
+              id="home-location"
+              kind="browser"
+              slides={[
+                {
+                  label: 'Catalog',
+                  src: '/media/location.webp',
+                  alt: 'Location Stocker dark landing page for film scouts and lookbook creation.',
+                },
+              ]}
+            />
+            <div>
+              <h3><a class="showcase__title-link" href="/work/location-stocker/">Location Stocker</a></h3>
+              <p>
+                I built the React interface and Laravel backend for a location library. Film crews can upload
+                100 photos at a time, narrow the search by city and send a PDF shortlist to a client.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="ledger">
+          {soloLedger.map((item) => (
+            <a class="ledger__row" href={`/work/${item.id}/`}>
+              <span class="ledger__title">{item.title}</span>
+              <span class="ledger__desc">{item.desc}</span>
+              <span class="ledger__metric">{item.metric}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <RadioHills />
+  <section class="dark-chapter" id="hardware">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Hardware and robotics</h2>
+          <p>
+            I study Electronics &amp; IT at the University of Colombo. These are the instruments I built and the robots I worked on with classmates.
+          </p>
+        </div>
+        <a class="link-more" href="/archive/?field=Electronics">
+          Hardware projects <Icon name="arrow" />
+        </a>
+      </div>
+
+      <div class="showcase-list editions">
+        <article class="showcase">
+          <div class="showcase__media">
+            <MockupFrame
+              id="home-rf"
+              kind="hardware"
+              dark={true}
+              slides={[
+                {
+                  label: 'Telemetry UI',
+                  src: '/media/rf.webp',
+                  alt: 'RF Observer desktop app plotting live 433 MHz pulse durations in microseconds beside an IMU polar compass.',
+                },
+                {
+                  label: 'Assembled PCB',
+                  src: '/media/pcb.webp',
+                  alt: 'Hand-assembled ATmega328P RF receiver PCB inside its 3D-printed enclosure with 433 MHz antenna.',
+                },
+                {
+                  label: 'KiCad 3D',
+                  src: '/media/board.webp',
+                  alt: 'KiCad 3D render of the custom single-sided ATmega328P receiver PCB.',
+                },
+              ]}
+            />
+          </div>
+          <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">01 <span>/ 02</span></p>
+            <h3><a class="showcase__title-link" href="/work/rf-observer/">RF Observer</a></h3>
+            <p class="showcase__facts">Independent university project</p>
+            <p class="showcase__copy">
+              I wanted to see a 433 MHz signal as it changed. I designed the receiver board in KiCad and wrote
+              C firmware to time each pulse on an ATmega328P with little memory to spare.
+            </p>
+            <p class="showcase__copy">
+              I sent the readings over USB to two desktop apps I built, one in Rust with egui and the other in
+              C# with Avalonia.
+            </p>
+            <a class="link-more" href="/work/rf-observer/">
+              Read case study <Icon name="arrow" />
+            </a>
+          </div>
+        </article>
+
+        <article class="showcase showcase--flip">
+          <div class="showcase__media">
+            <MockupFrame
+              id="home-spectro"
+              kind="hardware"
+              dark={true}
+              slides={[
+                {
+                  label: 'CAD assembly',
+                  type: 'video',
+                  src: '/media/assembly.mp4',
+                  poster: '/media/spectro.webp',
+                  alt: 'Exploded 3D CAD assembly animation of the topology-optimized mini-spectrometer.',
+                },
+                {
+                  label: 'Bench build',
+                  src: '/media/spectro-bench.webp',
+                  alt: 'Physical 3D-printed mini-spectrometer baseplate, white geared prism table, glass prism, and Arduino Uno.',
+                },
+              ]}
+            />
+          </div>
+          <div class="showcase__body">
+            <p class="edition-number" aria-hidden="true">02 <span>/ 02</span></p>
+            <h3>
+              <a class="showcase__title-link" href="/work/spectrometer/">Modular Mini-Spectrometer</a>
+            </h3>
+            <p class="showcase__facts">Instrument design and software</p>
+            <p class="showcase__copy">
+              I used topology optimization to cut the baseplate weight by 24.1% while keeping the optical axis
+              34 mm above the base. All 11 parts print without supports and fit together without glue.
+            </p>
+            <p class="showcase__copy">
+              My Arduino firmware reads the angle encoder and photocells. I built a Python interface to plot
+              the measurements.
+            </p>
+            <a class="link-more" href="/work/spectrometer/">
+              Read case study <Icon name="arrow" />
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="hw-subgrid">
+        <div class="pair-grid">
+          <article class="pair-card">
+            <MockupFrame
+              id="home-kati"
+              aspect="16 / 9"
+              kind="hardware"
+              dark={true}
+              slides={[
+                {
+                  label: '3D turntable',
+                  type: 'video',
+                  src: '/media/kati-turntable.mp4',
+                  poster: '/media/kati.webp',
+                  alt: '360-degree CAD turntable of KATI competition robot with articulated gripper and ESP32-CAM.',
+                },
+                {
+                  label: 'FEA stress',
+                  src: '/media/kati-fea.webp',
+                  alt: 'Von Mises FEA stress comparison validating topology-optimized KATI chassis plates.',
+                },
+              ]}
+            />
+            <div>
+              <h3><a class="showcase__title-link" href="/work/kati/">KATI PeraBots</a></h3>
+              <p>
+                I worked on the maze robot with Team Data_LABS. My C and C++ code runs on the STM32H743,
+                which controls the motors. An ESP32-CAM handles vision. Before printing, we checked how the
+                chassis plates would hold up under a 3g load.
+              </p>
+            </div>
+          </article>
+
+          <article class="pair-card">
+            <MockupFrame
+              id="home-racklift"
+              aspect="16 / 9"
+              kind="hardware"
+              dark={true}
+              slides={[
+                {
+                  label: 'CAD timeline',
+                  src: '/media/rack.webp',
+                  alt: 'RackLift 5 interactive 15-stage WebGL CAD timeline showing dual swivel climbing legs and 2-stage forklift.',
+                },
+                {
+                  label: '3D render',
+                  src: '/media/rack-render.webp',
+                  alt: 'Close-up 3D render of RackLift 5 vertical rail column and telescopic forklift carriage.',
+                },
+              ]}
+            />
+            <div>
+              <h3><a class="showcase__title-link" href="/work/racklift/">RackLift 5</a></h3>
+              <p>
+                Across 15 CAD revisions, we checked that our robot could climb a rack and extend its fork 240 mm
+                without a collision. I helped design the assembly and prepared the PETG parts in OrcaSlicer.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="hw-notes">
+          <a class="hw-note" href="/work/rodentcam/">
+            <strong>RodentCam <Icon name="arrow" /></strong>
+            <p>
+              With a German university partner, we built a browser console so researchers can check a
+              Raspberry Pi 4 in the field without plugging in a monitor.
+            </p>
           </a>
-          <a class="line" href="#cv">
-            View CVs <Icon name="file" />
+          <a class="hw-note" href="/work/monitor/">
+            <strong>Rust TUI Monitor <Icon name="arrow" /></strong>
+            <p>
+              I used Ratatui to put a minute of CPU history beside a sortable process list. A spike stays
+              visible while I check which process caused it.
+            </p>
+          </a>
+          <a class="hw-note" href="/work/instrumentation/">
+            <strong>Chebyshev filter <Icon name="arrow" /></strong>
+            <p>
+              I used Python to automate a Keysight oscilloscope sweep from 100 Hz to 100 kHz and compare the
+              filter's measured gain and phase with theory.
+            </p>
           </a>
         </div>
       </div>
     </div>
-    <div
-      class="scene"
-      role="img"
-      aria-label="A kingfisher watches two sails from a flowering branch above the coast."
-    >
-      {['dawn', 'coast', 'bough', 'fisher'].map((layer) => (
-        <img
-          src={'/prints/' + layer + '.svg'}
-          class={layer}
-          alt=""
-          fetchpriority="high"
-          width="900"
-          height="720"
-        />
-      ))}
-    </div>
   </section>
-  <section class="wrap section" id="work">
-    <div class="heading">
-      <h2>Selected work</h2>
-      <a class="line" href="/archive/">
-        All projects <Icon />
-      </a>
-    </div>
-    {picks.map(({ id, data }) => (
-      <a class="feature" href={'/work/' + id + '/'}>
-        <div class="cover">
-          <img
-            src={'/prints/' + id + '.svg'}
-            width="760"
-            height="440"
-            loading="lazy"
-            alt=""
+
+  <!-- Closing Flagship & Public-Impact Work -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>University and civic work</h2>
+          <p>Projects about access to medicine, flood relief and public data in Sri Lanka.</p>
+        </div>
+      </div>
+
+      <article class="showcase">
+        <div class="showcase__media">
+          <MockupFrame
+            id="home-suwa"
+            kind="browser"
+            slides={[
+              {
+                label: 'Patient search',
+                src: '/media/suwa.webp',
+                alt: 'SuwaLink Sri Lankan medicine search and prescription upload platform.',
+              },
+            ]}
           />
         </div>
-        <div>
-          <p class="label">{data.field}</p>
-          <h3>
-            {data.title} <Icon name="out" />
-          </h3>
-          <p>{data.summary}</p>
-          <small>{data.stack}</small>
+        <div class="showcase__body">
+          <h3><a class="showcase__title-link" href="/work/suwalink/">SuwaLink</a></h3>
+          <p class="showcase__facts">Team lead and architect, Best Project award</p>
+          <p class="showcase__copy">
+            A professor had to call one pharmacy after another to find a medicine. Our team built SuwaLink
+            so patients can send one request, compare replies and reserve medicine for pickup.
+          </p>
+          <p class="showcase__copy">
+            I designed the MySQL schema and mapped each step in Excalidraw. We tracked database changes with
+            Liquibase alongside our Spring Boot code. I deployed the React client and Java backend with
+            Docker and set up HTTPS with Caddy.
+          </p>
+          <a class="link-more" href="/work/suwalink/">
+            Read case study <Icon name="arrow" />
+          </a>
         </div>
-      </a>
-    ))}
-    <a href="/archive/" class="ink">
-      Explore the archive <Icon />
-    </a>
-  </section>
-  <section id="about" class="wrap section split">
-    <h2>About me</h2>
-    <div>
-      <p>
-        I’m M.W. Teshan Sachintha Sampath. I work at Think Tank Technologies and
-        study Electronics and Information Technology at the University of
-        Colombo.
-      </p>
-      <p>
-        I joined Think Tank as an intern in July 2023 and became an Associate
-        Software Engineer in January 2024. These days I help clients work out
-        what they need, design databases, build React interfaces and run the
-        Linux servers behind them.
-      </p>
-      <p>
-        I also mentor interns in server-side Node.js, review their pull requests
-        and manage their GitHub repositories. At university, my Honours work
-        takes me from software into electronics, from a radio receiver I
-        designed to a shelf-climbing robot I’m building with classmates.
-      </p>
-      <h3 id="cv">Curriculum vitae</h3>
-      {['Full-Stack', 'Forward-Deployed', 'Applied-AI'].map((role, i) => (
-        <a class="cv" href={'/cv/0' + (i + 1) + '-' + role + '-Engineer.pdf'}>
-          {role.replaceAll('-', ' ')} Engineer{' '}
-          <small>
-            PDF <Icon name="out" />
-          </small>
-        </a>
-      ))}
+      </article>
+
+      <div class="pair-grid" style="margin-top: 64px; margin-bottom: 0;">
+        <article class="pair-card">
+          <MockupFrame
+            id="home-flood"
+            kind="browser"
+            slides={[
+              {
+                label: 'Live map',
+                src: '/media/flood-map.webp',
+                alt: 'Sri Lanka Flood Relief emergency map displaying verified SOS reports and severity filters.',
+              },
+            ]}
+          />
+          <div>
+            <h3><a class="showcase__title-link" href="/work/flood-map/">Sri Lanka Flood Relief Map</a></h3>
+            <p>
+              I prototyped a map of flood reports in Sri Lanka. Readers can filter verified SOS calls by
+              severity and check rescue status. I tried the same workflow in Next.js and Laravel.
+            </p>
+          </div>
+        </article>
+
+        <article class="pair-card">
+          <MockupFrame
+            id="home-stat"
+            kind="browser"
+            slides={[
+              {
+                label: 'Price & rain',
+                src: '/media/stat-rain-1.webp',
+                alt: 'Interactive Sri Lankan rainfall and Dambulla wholesale vegetable price storyboard dashboard.',
+              },
+              {
+                label: 'Lag correlation',
+                src: '/media/stat-rain-2.webp',
+                alt: 'Scatter plot and correlation chart comparing 1-month lagged rainfall against wholesale vegetable price swings.',
+              },
+            ]}
+          />
+          <div>
+            <h3><a class="showcase__title-link" href="/work/dengue/">Sri Lankan Statistical Storyboards</a></h3>
+            <p>
+              I used Streamlit to compare rainfall with vegetable prices at Dambulla a month later. A second
+              study examined regional dengue patterns. I automated the written reports with Typst.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="archive-strip">
+        <div>
+          <h3>Full archive of 33 projects</h3>
+          <p>Filter every web platform, AI pipeline, desktop tool, electronics board, and robot by stack.</p>
+        </div>
+        <a class="btn btn--primary" href="/archive/">Browse archive</a>
+      </div>
     </div>
   </section>
-  <script>
-    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
-        import('gsap'),
-        import('gsap/ScrollTrigger'),
-      ]);
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-        const scrollTrigger = {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        };
-        gsap.to('.dawn', { yPercent: 12, ease: 'none', scrollTrigger });
-        gsap.to('.coast', { yPercent: 5, ease: 'none', scrollTrigger });
-        gsap.utils.toArray<HTMLElement>('.cover img').forEach((img) => {
-          gsap.from(img, {
-            scale: 1.06,
-            duration: 1.4,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: img, once: true, start: 'top 95%' },
-          });
-        });
-      });
-    }
-  </script>
+
+  <!-- Background Timeline & Role CVs -->
+  <section class="journey" id="journey">
+    <div class="wrap journey__grid">
+      <div>
+        <h2>Background</h2>
+
+        <div class="timeline">
+          <svg class="timeline__svg" viewBox="0 0 12 400" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 0 V400" stroke="var(--hairline)" stroke-width="1.5" fill="none" />
+            <path
+              id="timeline-ink-path"
+              d="M6 0 V400"
+              stroke="var(--signal)"
+              stroke-width="2"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+
+          {timeline.map((step) => (
+            <div class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__date">{step.date}</div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="cv-col" id="cv">
+        <h3>Curriculum vitae</h3>
+        <p>Three focused 2-page PDFs written around the same real work history.</p>
+
+        <div class="cv-list">
+          <a
+            class="cv-row"
+            href="/cv/01-Full-Stack-Engineer.pdf"
+            target="_blank"
+            rel="noreferrer"
+            data-track="cv_download"
+            data-label="full-stack"
+          >
+            <div>
+              <strong>Full-Stack Software Engineer</strong>
+              <span>Backend APIs, React/TS interfaces, solo SaaS ownership, bare-SSH DevOps</span>
+            </div>
+            <span class="cv-row__pdf">PDF <Icon name="out" /></span>
+          </a>
+
+          <a
+            class="cv-row"
+            href="/cv/02-Forward-Deployed-Engineer.pdf"
+            target="_blank"
+            rel="noreferrer"
+            data-track="cv_download"
+            data-label="forward-deployed"
+          >
+            <div>
+              <strong>Forward-Deployed Engineer</strong>
+              <span>Onsite training, stakeholder mediation, pre-sales, hardware workarounds</span>
+            </div>
+            <span class="cv-row__pdf">PDF <Icon name="out" /></span>
+          </a>
+
+          <a
+            class="cv-row"
+            href="/cv/03-Applied-AI-Engineer.pdf"
+            target="_blank"
+            rel="noreferrer"
+            data-track="cv_download"
+            data-label="applied-ai"
+          >
+            <div>
+              <strong>Applied AI Engineer</strong>
+              <span>Manual pgvector RAG, free/paid routing, Ollama RAM control, MCP, TinyML</span>
+            </div>
+            <span class="cv-row__pdf">PDF <Icon name="out" /></span>
+          </a>
+        </div>
+
+        <p class="edu-note">
+          <strong>University of Colombo</strong> — BSc (Hons) in Electronics &amp; Information
+          Technology, Department of Physics, Faculty of Science (Jul 2023 – Present). Selected from
+          the 3-year Physical Sciences stream into the 4-year Honours specialization by credit
+          standing.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Quiet AEO Questions & Answers -->
+  <section class="faq-section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <h2>Common questions</h2>
+        <p>Direct answers on availability, production ownership, AI architecture, and CVs.</p>
+      </div>
+      <div class="faq-list">
+        {HOME_FAQS.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
 </Site>
