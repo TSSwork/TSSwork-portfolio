@@ -179,6 +179,7 @@ svg {
 }
 
 #theme-toggle {
+  -webkit-tap-highlight-color: transparent;
   display: grid;
   place-items: center;
   width: 40px;

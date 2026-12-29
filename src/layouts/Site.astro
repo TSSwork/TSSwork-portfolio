@@ -317,11 +317,49 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd));
         try { if (localStorage.getItem('theme')) return; } catch {}
         setTheme(document, systemTheme.matches ? 'dark' : 'light');
       });
-      document.addEventListener('click', (event) => {
-        if (!(event.target instanceof Element) || !event.target.closest('#theme-toggle')) return;
+      function toggleTheme() {
         const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         setTheme(document, theme);
         try { localStorage.setItem('theme', theme); } catch {}
+      }
+
+      let reveal: ViewTransition | undefined;
+      function stopReveal() {
+        if (!reveal) return;
+        reveal.skipTransition();
+        reveal = undefined;
+        const root = document.documentElement;
+        root.removeAttribute('data-theme-reveal');
+        root.style.removeProperty('--reveal-origin');
+        root.style.removeProperty('--reveal-radius');
+      }
+
+      document.addEventListener('astro:before-preparation', stopReveal);
+      document.addEventListener('click', (event) => {
+        const button = event.target instanceof Element && event.target.closest('#theme-toggle');
+        if (!button) return;
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          toggleTheme();
+          return;
+        }
+
+        stopReveal();
+        const rect = button.getBoundingClientRect();
+        const x = event.detail ? event.clientX : rect.left + rect.width / 2;
+        const y = event.detail ? event.clientY : rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const root = document.documentElement;
+        root.style.setProperty('--reveal-origin', `${x}px ${y}px`);
+        root.style.setProperty('--reveal-radius', `${Math.ceil(radius)}px`);
+        root.setAttribute('data-theme-reveal', '');
+
+        const transition = document.startViewTransition(toggleTheme);
+        reveal = transition;
+        // A second click or navigation can cancel the snapshot before it's ready.
+        transition.ready.catch(() => {});
+        transition.finished.then(() => {
+          if (transition === reveal) stopReveal();
+        });
       });
 
       const pushEvent = (event: string, payload: Record<string, string> = {}) => {
