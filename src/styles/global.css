@@ -999,9 +999,9 @@ h3 {
 
 .ledger__row {
   display: grid;
-  grid-template-columns: minmax(180px, 0.9fr) minmax(240px, 1.6fr) auto;
+  grid-template-columns: minmax(180px, .7fr) minmax(240px, 1.8fr) auto;
   gap: 12px 28px;
-  align-items: baseline;
+  align-items: center;
   padding-block: 16px;
   border-bottom: 1px solid var(--hairline);
   transition: background-color 150ms var(--ease);
@@ -1021,10 +1021,19 @@ h3 {
   color: var(--text-secondary);
 }
 
-.ledger__metric {
+.ledger__role {
+  display: block;
   font-size: 13px;
   color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
+}
+
+.ledger__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--signal-ink);
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1383,19 +1392,27 @@ h3 {
   border-radius: var(--outer);
   background: var(--bg);
   box-shadow: var(--shadow);
-  transition: box-shadow .3s var(--ease);
 }
 
-@keyframes milestone {
-  0% { transform: translateY(10px) scale(.96); }
-  58% { transform: translateY(-5px) scale(1.015); }
-  82% { transform: translateY(2px) scale(.998); }
-  100% { transform: none; }
-}
-
-.htimeline-card.is-reached {
-  animation: milestone .58s var(--ease);
-  box-shadow: var(--lift);
+@media screen and (prefers-reduced-motion: no-preference) {
+  .is-scrubbed .htimeline-card {
+    opacity: 0;
+    transform: translateY(16px) scale(.91);
+    transform-origin: bottom center;
+    pointer-events: none;
+    transition: opacity .14s ease-in, transform .22s ease-in;
+  }
+  .is-scrubbed .htimeline-card--edu {
+    transform: translateY(-16px) scale(.91);
+    transform-origin: top center;
+  }
+  .is-scrubbed .htimeline-card.is-reached {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    box-shadow: var(--lift);
+    transition: opacity .16s ease-out, transform .52s cubic-bezier(.2,1.56,.36,1);
+  }
 }
 
 .htimeline-card__meta {
@@ -1472,7 +1489,10 @@ h3 {
     width: 11px; height: 11px; border-radius: 50%; background: var(--accent);
   }
   .htimeline-card--work::before { background: var(--signal); }
-  .is-scrubbed .htimeline-card:not(.is-reached)::before { background: var(--text-muted); }
+  .is-scrubbed .htimeline-card:not(.is-reached) {
+    transform-origin: left 25px;
+    transform: translateX(-12px) scale(.92);
+  }
 }
 
 /* ==========================================================================

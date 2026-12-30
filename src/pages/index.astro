@@ -50,32 +50,32 @@ const soloLedger = [
   {
     id: 'shire',
     title: 'SPACE-V2 / SHIRE',
-    desc: 'Walking up to a colleague in the virtual office starts a call. I moved the backend from Fastify to NestJS.',
-    metric: '129 commits · Lead',
+    desc: 'In this virtual office, walking up to a teammate starts a video call. I led the move to NestJS.',
+    role: 'Lead engineer',
   },
   {
     id: 'momo',
     title: 'MoMo Marketplace',
-    desc: 'Shoppers can filter products by price and save a wishlist. Branch managers can invite staff and track attendance.',
-    metric: '126 commits · Sole dev',
+    desc: 'I built the storefront where shoppers save products and the tools each branch uses to list them.',
+    role: 'Sole full-stack developer',
   },
   {
     id: 'accelerate',
     title: 'Accelerate',
-    desc: 'Students can compare programmes by subject and see tuition fees in the same currency.',
-    metric: '82 commits · Sole dev',
+    desc: 'I added live exchange rates so students can compare tuition fees across countries.',
+    role: 'Sole full-stack developer',
   },
   {
     id: 'nirmali',
     title: 'Nirmali Invoicy',
-    desc: 'Staff can reprint old invoices even after they archive a customer record.',
-    metric: '80 commits · Sole dev',
+    desc: 'I made it possible to reprint invoices after a customer’s record is archived.',
+    role: 'Sole full-stack developer',
   },
   {
     id: 'exportly',
     title: 'Exportly',
-    desc: 'Buyers can ask sellers about certificates and volume discounts before they place an order.',
-    metric: '70 commits · Sole dev',
+    desc: 'I added direct enquiries so wholesale buyers can confirm bulk prices before placing an order.',
+    role: 'Sole full-stack developer',
   },
 ];
 
@@ -581,9 +581,12 @@ const educationTimeline = [
         <div class="ledger">
           {soloLedger.map((item) => (
             <a class="ledger__row" href={`/work/${item.id}/`}>
-              <span class="ledger__title">{item.title}</span>
+              <span>
+                <span class="ledger__title">{item.title}</span>
+                <span class="ledger__role">{item.role}</span>
+              </span>
               <span class="ledger__desc">{item.desc}</span>
-              <span class="ledger__metric">{item.metric}</span>
+              <span class="ledger__link">Case study <Icon name="arrow" size={16} /></span>
             </a>
           ))}
         </div>
