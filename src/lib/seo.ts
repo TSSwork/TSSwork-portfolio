@@ -69,26 +69,94 @@ export const WEBSITE_NODE = {
   publisher: { '@id': PERSON_ID },
 };
 
-export const HOME_FAQS = [
+export interface HomeFaq {
+  q: string;
+  a: string;
+  lead?: string;
+  bullets?: { label: string; text: string }[];
+  links?: { label: string; href: string; external?: boolean; download?: string }[];
+}
+
+export const HOME_FAQS: HomeFaq[] = [
   {
-    q: 'What roles is Teshan Sachintha available for?',
-    a: 'Teshan is open to Full-Stack Software Engineer, Forward-Deployed Engineer, and Applied AI Engineer roles—working remotely for international teams or hybrid in Sri Lanka (UTC+5:30).',
+    q: 'What roles are you looking for?',
+    a: 'Full-Stack Software Engineer, Forward-Deployed Engineer, and Applied AI Engineer roles. I am available remotely for international teams or hybrid in Sri Lanka (UTC+5:30).',
+    bullets: [
+      {
+        label: 'Target roles',
+        text: 'Full-Stack Software Engineer, Forward-Deployed Engineer, and Applied AI Engineer.',
+      },
+      {
+        label: 'Availability',
+        text: 'Remote for international teams or hybrid in Sri Lanka (UTC+5:30).',
+      },
+    ],
   },
   {
-    q: 'What production systems has Teshan owned end-to-end?',
-    a: 'At Think Tank Technologies, Teshan acted as primary engineer on Greenhouse (600+ commits, 190+ migrations, 91 tests) and Casette AI (274 commits, 85 tests), built the ZenPOS C#/.NET 8 Avalonia desktop client, and delivered five commercial products solo: Location Stocker (417 commits), MoMo Marketplace, Accelerate, Nirmali Invoicy, and Exportly.',
+    q: 'What have you built end-to-end?',
+    a: 'At Think Tank Technologies, I was the primary engineer on Greenhouse (a farm operations platform) and Casette AI (a multilingual WordPress support chatbot), and I built the ZenPOS desktop receipt-printing client in C#/.NET 8. I also delivered five commercial products solo, including MoMo Marketplace and Location Stocker.',
+    lead: 'At Think Tank Technologies, I owned production products from schema to deployment:',
+    bullets: [
+      {
+        label: 'Greenhouse',
+        text: 'Farm operations SaaS built for growers and onsite crews, reshaped directly from worker training.',
+      },
+      {
+        label: 'Casette AI',
+        text: 'Multilingual AI support chatbot platform for WordPress and web teams.',
+      },
+      {
+        label: 'ZenPOS Desktop',
+        text: 'Native C#/.NET 8 Avalonia POS app built for direct receipt-printer control.',
+      },
+      {
+        label: 'Five solo builds',
+        text: 'MoMo (multi-branch marketplace), Location Stocker (inventory tracking), Accelerate (study-abroad comparison), Nirmali Invoicy (invoicing), and Exportly (B2B export trade).',
+      },
+    ],
   },
   {
-    q: 'How does Teshan approach applied AI, RAG, and MCP systems?',
-    a: 'On Casette AI, Teshan built manual document chunking and PostgreSQL pgvector retrieval without paid RAG SaaS wrappers, paired with hybrid free-first/paid-fallback LLM routing, an admin Ollama RAM keep-alive switch for shared VPS hosting, Reverb live human handoff, and custom Model Context Protocol (MCP) integrations.',
+    q: 'What’s your experience with applied AI?',
+    a: 'On Casette AI, I built the retrieval pipeline myself using PostgreSQL and pgvector, with LLM routing that tries free models before paid ones. I also added live human handoff and custom MCP integrations.',
+    bullets: [
+      {
+        label: 'Manual RAG pipeline',
+        text: 'Built document chunking and retrieval from scratch on Casette AI using PostgreSQL and pgvector.',
+      },
+      {
+        label: 'Cost-aware model routing',
+        text: 'Tries free-tier models first and switches to paid APIs only when needed, alongside local Ollama embeddings tuned for shared VPS memory.',
+      },
+      {
+        label: 'Live handoff & MCP',
+        text: 'Added real-time human agent handoff over WebSockets and custom MCP integrations for client workflows.',
+      },
+    ],
   },
   {
-    q: 'What DevOps, cloud, and hardware experience does Teshan bring?',
-    a: 'Teshan manages company production Linux servers solo starting from bare SSH—handling hardening, Caddy/Nginx SSL/TLS, Docker, Podman, Redis queues, and GitHub Actions CI/CD—alongside BSc (Hons) Electronics & IT work at the University of Colombo spanning KiCad PCBs (ATmega328P RF Observer), STM32/ESP32 robotics, Raspberry Pi 4 (RodentCam), and 3D-printed optics.',
+    q: 'Do you handle DevOps and hardware?',
+    a: 'Yes. I manage production Linux servers end-to-end, from initial SSH hardening to Docker and CI/CD. My BSc (Hons) work in Electronics & IT at the University of Colombo includes KiCad PCB design, STM32/ESP32 robotics, and Raspberry Pi projects.',
+    bullets: [
+      {
+        label: 'Production Linux & DevOps',
+        text: 'I manage Linux servers from initial SSH hardening and TLS to Docker, Podman, and GitHub Actions CI/CD.',
+      },
+      {
+        label: 'Hardware & robotics',
+        text: 'My BSc (Hons) Electronics & IT work at the University of Colombo covers KiCad PCB design, STM32/ESP32 robotics, and Raspberry Pi field hardware.',
+      },
+    ],
   },
   {
-    q: 'Where can hiring teams download Teshan’s CV or get in touch?',
-    a: 'Teshan’s 2-page PDF CV (covering full-stack software engineering, applied AI, and forward-deployed delivery) is directly downloadable from the hero or header, and he can be reached at teshanss200@gmail.com, github.com/TSSwork, or linkedin.com/in/teshan-sachintha-tsswork.',
+    q: 'How can I get your CV or contact you?',
+    a: 'Download my CV from the top of the page, email me at teshanss200@gmail.com, or find me on GitHub (github.com/TSSwork) and LinkedIn (linkedin.com/in/teshan-sachintha-tsswork).',
+    lead: 'Grab my 2-page PDF CV from the top of the page, or reach me directly:',
+    links: [
+      { label: 'Download CV', href: '/cv/Teshan-Sachintha-CV.pdf', download: 'Teshan-Sachintha-CV.pdf' },
+      { label: 'teshanss200@gmail.com', href: 'mailto:teshanss200@gmail.com' },
+      { label: 'GitHub', href: 'https://github.com/TSSwork', external: true },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/teshan-sachintha-tsswork', external: true },
+    ],
   },
 ];
 

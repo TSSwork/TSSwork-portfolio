@@ -176,37 +176,8 @@ html.perf-low .scene__perch {
 @media (prefers-reduced-motion: no-preference) {
   .faq-item {
     overflow: clip;
-    position: relative;
   }
   .faq-item summary:focus-visible { outline-offset: -2px; }
-  .faq-item::before {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 360ms var(--ease);
-  }
-  .faq-item[open]:not([data-closing])::before { transform: scaleX(1); }
-  .faq-item summary::after {
-    content: '+';
-    top: 15px;
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    line-height: 1;
-    border-radius: 50%;
-    transition: transform 300ms var(--ease), color 200ms, background-color 200ms;
-  }
-  .faq-item[open] summary::after { content: '+'; }
-  .faq-item[open]:not([data-closing]) summary::after {
-    background-color: var(--accent);
-    color: var(--surface);
-    transform: rotate(135deg);
-  }
 }
 
 @media (hover: hover) and (pointer: fine) {

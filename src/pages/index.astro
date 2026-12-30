@@ -971,13 +971,39 @@ const timeline = [
     <div class="wrap faq-grid">
       <div class="faq-head">
         <h2>Common questions</h2>
-        <p>Direct answers on availability, production ownership, AI architecture, and CV.</p>
+        <p>Quick answers on what I’m looking for, what I’ve shipped, and how to reach me.</p>
       </div>
       <div class="faq-list">
         {HOME_FAQS.map((item, idx) => (
           <details class="faq-item" open={idx === 0}>
             <summary>{item.q}</summary>
-            <p>{item.a}</p>
+            <div class="faq-answer">
+              {item.lead && <p class="faq-answer__lead">{item.lead}</p>}
+              {item.bullets && (
+                <ul class="faq-points">
+                  {item.bullets.map((b) => (
+                    <li>
+                      <strong>{b.label}</strong> — {b.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {item.links && (
+                <div class="faq-links">
+                  {item.links.map((l) => (
+                    <a
+                      href={l.href}
+                      download={l.download}
+                      target={l.external ? '_blank' : undefined}
+                      rel={l.external ? 'noreferrer' : undefined}
+                    >
+                      {l.label}
+                      {l.external && <Icon name="out" size={13} />}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
           </details>
         ))}
       </div>

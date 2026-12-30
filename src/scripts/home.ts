@@ -14,7 +14,7 @@ const motion = '(prefers-reduced-motion: no-preference)';
 const headings =
   '.section-head h2, .journey h2, .faq-head h2, .disciplines h2, .showcase__title-link, .timeline-col__head h3, .gh-block__intro h3, .archive-strip h3';
 const captions = '.showcase__body, .pair-card > div:last-child, .timeline__item';
-const rows = '.ledger__row, .hw-note, .gh-card, .faq-item, .archive-strip';
+const rows = '.ledger__row, .hw-note, .gh-card, .archive-strip';
 const captionParts = ':scope > :is(p, .link-more), :scope > h3:not(:has(a))';
 
 let homeCleanup: (() => void) | undefined;
@@ -95,17 +95,18 @@ function sunrise() {
 
 function animateAnswer(item: HTMLDetailsElement) {
   const summary = item.querySelector('summary')!;
-  const text = item.querySelector('p')!;
+  const body = item.querySelector<HTMLElement>('.faq-answer');
+  if (!body) return () => {};
   let expanded = item.open;
   let slide: Animation | undefined;
-  let ink: Animation | undefined;
+  let fade: Animation | undefined;
 
   function finish() {
     item.open = expanded;
     slide?.cancel();
-    ink?.cancel();
+    fade?.cancel();
     item.removeAttribute('data-closing');
-    slide = ink = undefined;
+    slide = fade = undefined;
     scheduleRefresh();
   }
   function toggle(event: MouseEvent) {
@@ -113,27 +114,21 @@ function animateAnswer(item: HTMLDetailsElement) {
     const start = item.offsetHeight;
     expanded = !expanded;
     slide?.cancel();
-    ink?.cancel();
+    fade?.cancel();
     item.open = true;
     item.toggleAttribute('data-closing', !expanded);
     const end = expanded
       ? item.offsetHeight
       : summary.offsetHeight + (item.offsetHeight - item.clientHeight);
     slide = item.animate([{ height: start + 'px' }, { height: end + 'px' }], {
-      duration: expanded ? 320 : 230,
+      duration: expanded ? 210 : 170,
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
     });
-    ink = text.animate(
-      [
-        { opacity: 0, transform: 'translateY(-10px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      {
-        duration: expanded ? 280 : 150,
-        direction: expanded ? 'normal' : 'reverse',
-        fill: 'both',
-      },
-    );
+    fade = body.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: expanded ? 170 : 110,
+      direction: expanded ? 'normal' : 'reverse',
+      fill: 'both',
+    });
     slide.onfinish = finish;
   }
   summary.addEventListener('click', toggle);
