@@ -72,7 +72,7 @@ function sunrise() {
   }
 
   tl.from(
-    '.hero__subhead, .hero__actions',
+    '.hero__subhead, .hero__actions, .hero__profiles',
     { opacity: 0, y: 16, duration: 0.52, stagger: 0.08, clearProps: 'transform,opacity' },
     0.34,
   );

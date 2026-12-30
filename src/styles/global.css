@@ -469,6 +469,54 @@ h3 {
 .hero__location svg { color: var(--signal); }
 .hero__actions .btn--primary { box-shadow: var(--lift); }
 .hero__actions .link-more { background: color-mix(in srgb, var(--surface) 58%, transparent); }
+.hero__profiles {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.hero__profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding-block: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  transition: color 150ms var(--ease);
+}
+.hero__profile-link span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  transition: text-decoration-color 150ms var(--ease);
+}
+.hero__profile-out {
+  opacity: 0.72;
+  transition: transform 150ms var(--ease), opacity 150ms var(--ease);
+}
+.hero__profile-sep {
+  color: var(--hairline-strong);
+  font-size: 13px;
+  user-select: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero__cv:hover svg {
+    transform: translateY(1.5px);
+  }
+  .hero__profile-link:hover {
+    color: var(--accent-hover);
+  }
+  .hero__profile-link:hover span {
+    text-decoration-color: currentColor;
+  }
+  .hero__profile-link:hover .hero__profile-out {
+    opacity: 1;
+    transform: translate(1.5px, -1.5px);
+  }
+}
 @media (max-width: 420px) {
   .hero__actions :is(.btn, .link-more) { padding-inline: 12px; gap: 7px; }
 }

@@ -176,13 +176,46 @@ const timeline = [
         </p>
         <h1>Teshan<br />Sachintha</h1>
         <p class="hero__subhead">
-          I ship production SaaS, applied AI, and edge hardware end-to-end—from customer discovery
-          and backend architecture to bare-SSH Linux deploys. Bring a messy workflow or a tight
-          budget, and you get software teams actually adopt.
+          I design and ship SaaS, applied AI and edge hardware, from first customer call to production server.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#work">Selected work <Icon name="down" size={18} /></a>
-          <a class="link-more" href="#cv"><Icon name="file" size={18} /> Read CV</a>
+          <a
+            class="link-more hero__cv"
+            href={cv.href}
+            download={cv.filename}
+            data-track="cv_download"
+            data-label="hero"
+          >
+            <Icon name="download" size={18} /> Download CV
+          </a>
+        </div>
+        <div class="hero__profiles" aria-label="External profiles">
+          <a
+            class="hero__profile-link"
+            href="https://www.linkedin.com/in/teshan-sachintha-tsswork"
+            target="_blank"
+            rel="noreferrer"
+            data-track="outbound_click"
+            data-label="hero_linkedin"
+          >
+            <Icon name="linkedin" size={18} />
+            <span>LinkedIn</span>
+            <Icon name="out" size={14} class="hero__profile-out" />
+          </a>
+          <span class="hero__profile-sep" aria-hidden="true">/</span>
+          <a
+            class="hero__profile-link"
+            href="https://github.com/TSSwork"
+            target="_blank"
+            rel="noreferrer"
+            data-track="outbound_click"
+            data-label="hero_github"
+          >
+            <Icon name="github" size={18} />
+            <span>GitHub</span>
+            <Icon name="out" size={14} class="hero__profile-out" />
+          </a>
         </div>
       </div>
     </div>
