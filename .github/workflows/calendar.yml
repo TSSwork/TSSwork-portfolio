@@ -1,0 +1,51 @@
+name: Refresh GitHub calendar
+
+on:
+  schedule:
+    - cron: '23 19 * * *' # 00:53 in Sri Lanka
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-calendar
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'TSSwork/TSSwork-portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and validate daily counts
+        env:
+          ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
+        run: |
+          node --experimental-strip-types --input-type=module <<'JS'
+          import { writeFile } from 'node:fs/promises';
+          import { getCalendar } from './src/lib/contributions.ts';
+          const { start, values } = await getCalendar(process.env.ACTIVITY_TOKEN);
+          await writeFile('calendar.json', JSON.stringify({ start, values }) + '\n');
+          JS
+      - name: Publish only the calendar, without a Pages build
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w calendar.json)
+          tree=$(printf '100644 blob %s\tcalendar.json\n' "$blob" | git mktree)
+          parent=()
+          existing=$(git ls-remote origin refs/heads/portfolio-calendar)
+          if [[ -n "$existing" ]]; then
+            git fetch --depth=1 origin refs/heads/portfolio-calendar
+            [[ "$(git ls-tree --name-only FETCH_HEAD)" == calendar.json ]] || exit 1
+            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]; then exit 0; fi
+            parent=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m '[CF-Pages-Skip] Refresh daily contribution counts')
+          git push origin "$commit:refs/heads/portfolio-calendar"
