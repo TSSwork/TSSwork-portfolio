@@ -181,6 +181,17 @@ export function teardownSiteMotion() {
   window.clearTimeout(refreshTimer);
 }
 
+// Let Astro swap pages first, then scroll once the destination layout is ready.
+let pendingSection = '';
+document.addEventListener('astro:before-preparation', (event) => {
+  const { sourceElement, to } = event as Event & { sourceElement?: Element; to: URL };
+  pendingSection = '';
+  if (preference.matches && sourceElement?.matches('#site-nav a') && to.pathname === '/' && to.hash) {
+    pendingSection = to.hash;
+    to.hash = '';
+  }
+});
+
 export function initSiteMotion() {
   // Home may already have registered triggers during this same astro:page-load.
   // Only revert the site context, never the global ScrollTrigger registry.
@@ -223,7 +234,12 @@ export function initSiteMotion() {
     }
 
     // If live FPS ever dips toward 30fps, hand scroll straight to the native GPU compositor thread.
-    const stopPerf = onPerfDegrade(destroyLenis);
+    let destination: HTMLElement | undefined;
+    const stopPerf = onPerfDegrade(() => {
+      const resume = lenis?.isScrolling && destination;
+      destroyLenis();
+      if (resume) resume.scrollIntoView({ behavior: 'smooth' });
+    });
 
     initScrollChoreography();
 
@@ -252,24 +268,41 @@ export function initSiteMotion() {
       const target = document.getElementById(link.hash.slice(1));
       if (!target) return;
       event.preventDefault();
-      if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+      if (link.hash !== location.hash) history.pushState(history.state, '', link.hash);
+      scrollToSection(target);
+    }
+
+    function scrollToSection(target: HTMLElement) {
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
       if (lenis) {
         lenis.resize();
+        destination = target;
         lenis.scrollTo(target, {
           duration: 0.85,
-          immediate: !event.detail,
+          onComplete: () => { destination = undefined; },
           easing: gsap.parseEase('power2.inOut'),
         });
       } else {
-        target.scrollIntoView({ behavior: event.detail ? 'smooth' : 'auto' });
+        target.scrollIntoView({ behavior: 'smooth' });
       }
     }
-    document.addEventListener('click', navigate);
+    let frame = 0;
+    if (pendingSection) {
+      const hash = pendingSection;
+      pendingSection = '';
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        history.replaceState(history.state, '', hash);
+        frame = requestAnimationFrame(() => scrollToSection(target));
+      }
+    }
+    // Handle local anchors before Astro's document-level route listener.
+    document.addEventListener('click', navigate, true);
     return () => {
+      cancelAnimationFrame(frame);
       stopPerf();
-      document.removeEventListener('click', navigate);
+      document.removeEventListener('click', navigate, true);
       destroyLenis();
     };
   });
