@@ -5,6 +5,7 @@ import RadioHills from '../components/RadioHills.astro';
 import Icon from '../components/Icon.astro';
 import MockupFrame from '../components/MockupFrame.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
+import AboutPrint from '../components/AboutPrint.astro';
 import { cv } from '../lib/cvs';
 import { HOME_FAQS, PERSON_ID, SITE_URL } from '../lib/seo';
 
@@ -243,26 +244,44 @@ const tracks = [
   },
 ];
 
-const timeline = [
+const workTimeline = [
   {
-    date: 'Jul 2023',
-    title: 'University of Colombo and Think Tank Internship',
-    body: 'Entered Physical Sciences at the University of Colombo while joining Think Tank Technologies as a Software Engineering Intern building Laravel APIs, migrations, and React/TypeScript views.',
+    date: 'Jul – Dec 2023',
+    role: 'Software Engineering Intern',
+    org: 'Think Tank Technologies',
+    body: 'Joined while starting university, building Laravel APIs, database migrations, and React/TypeScript views.',
+    step: 0.14,
   },
   {
-    date: 'Jan 2024',
-    title: 'Associate Software Engineer and Acting Technical Lead',
-    body: 'Promoted to full-time Associate Software Engineer (remote and weekend hybrid during semesters). Took over bare-SSH Linux servers, Caddy/Nginx TLS, Docker deployments, GitHub org admin, and intern mentoring.',
-  },
-  {
-    date: '2024 – 2025',
-    title: 'Five solo commercial builds, ZenPOS, and Greenhouse',
-    body: 'Delivered Location Stocker (417 commits), MoMo, Accelerate, Nirmali, and Exportly end-to-end alone; led Greenhouse through onsite worker training and two UX redesigns (600+ commits); built ZenPOS desktop; won Best Project leading SuwaLink.',
+    date: 'Jan 2024 – 2025',
+    role: 'Associate Software Engineer',
+    org: 'Think Tank Technologies',
+    body: 'Promoted full-time (remote & weekend hybrid). Ran bare-SSH Linux servers, led Greenhouse onsite training & UX redesigns, built ZenPOS desktop, and shipped five products solo.',
+    step: 0.5,
   },
   {
     date: '2026 – Present',
-    title: 'BSc (Hons) Electronics & IT, Applied AI, and Edge Hardware',
-    body: 'Selected by credit standing into the 4-year Honours specialization in Electronics & IT (Dept. of Physics). Built Casette AI (manual RAG, routing, custom MCPs), RF Observer PCB and telemetry apps, RodentCam with a German university partner, KATI, and Mila.',
+    role: 'Applied AI & Acting Tech Lead',
+    org: 'Think Tank Technologies',
+    body: 'Architected Casette AI’s manual pgvector RAG, free-first LLM routing, and custom MCPs while administering the GitHub org and mentoring interns.',
+    step: 0.86,
+  },
+];
+
+const educationTimeline = [
+  {
+    date: 'Jul 2023 – 2026',
+    role: 'BSc in Physical Sciences',
+    org: 'University of Colombo',
+    body: 'Faculty of Science coursework in physics, electronics, and computing — won Best Project leading architecture and delivery on SuwaLink.',
+    step: 0.32,
+  },
+  {
+    date: 'Jul 2026 – Present',
+    role: 'BSc (Hons) Electronics & IT',
+    org: 'Dept. of Physics, University of Colombo',
+    body: 'Selected by credit standing into the 4-year Honours stream: custom KiCad PCBs (RF Observer), STM32/ESP32 robotics (KATI, RackLift 5), and RodentCam.',
+    step: 0.72,
   },
 ];
 ---
@@ -405,6 +424,10 @@ const timeline = [
             </div>
           </div>
         ))}
+      </div>
+
+      <div class="disciplines__github">
+        <GitHubActivity />
       </div>
     </div>
   </section>
@@ -906,61 +929,88 @@ const timeline = [
     </div>
   </section>
 
-  <!-- About, GitHub Activity & Timeline -->
+  <!-- About & Horizontal Scroll-Filled Timeline -->
   <section class="journey" id="journey">
-    <div class="wrap journey__grid">
-      <div class="about-col">
-        <h2>About</h2>
-
-        <div class="about-bio">
-          <p class="about-bio__lead">
-            I’m Teshan — a full-stack engineer at Think Tank Technologies and an Electronics &amp; IT
-            Honours undergraduate at the University of Colombo.
-          </p>
-          <p>
-            Most weeks I split my time between shipping commercial software for real teams and building
-            hardware in the physics lab. What I enjoy most is staying close to the actual problem: sitting
-            with greenhouse crews during training to see where a screen slows them down, writing a native
-            desktop POS when a browser can’t talk to a receipt printer, or keeping an AI retrieval pipeline
-            running cleanly on a tight shared-VPS budget.
-          </p>
-          <p>
-            Having one foot in software and the other in electronics has shaped how I engineer. Whether
-            I’m hardening a Linux server over bare SSH, designing a PostgreSQL schema, or routing a 433 MHz
-            receiver board in KiCad, I care about one thing — does it hold up when real people rely on it?
-          </p>
+    <div class="wrap">
+      <div class="about-top">
+        <div class="about-top__copy">
+          <h2>About</h2>
+          <div class="about-bio">
+            <p class="about-bio__lead">
+              I’m Teshan — a full-stack engineer at Think Tank Technologies and an Electronics &amp; IT
+              Honours undergraduate at the University of Colombo.
+            </p>
+            <p>
+              Most weeks I split my time between shipping commercial software for real teams and building
+              hardware in the physics lab. What I enjoy most is staying close to the actual problem: sitting
+              with greenhouse crews during training to see where a screen slows them down, writing a native
+              desktop POS when a browser can’t talk to a receipt printer, or keeping an AI retrieval pipeline
+              running cleanly on a tight shared-VPS budget.
+            </p>
+            <p>
+              Having one foot in software and the other in electronics has shaped how I engineer. Whether
+              I’m hardening a Linux server over bare SSH, designing a PostgreSQL schema, or routing a 433 MHz
+              receiver board in KiCad, I care about one thing — does it hold up when real people rely on it?
+            </p>
+          </div>
         </div>
 
-        <GitHubActivity />
+        <AboutPrint />
       </div>
+    </div>
 
-      <div class="timeline-col">
-        <div class="timeline-col__head">
-          <p class="timeline-col__kicker">Timeline</p>
-          <h3>How I got here</h3>
+    <div class="htimeline-stage" id="journey-timeline">
+      <div class="wrap htimeline-stage__inner">
+        <div class="htimeline-bar">
+          <div class="htimeline-bar__legend">
+            <span class="htimeline-legend"><span class="htimeline-legend__dot htimeline-legend__dot--work"></span> Work experience</span>
+            <span class="htimeline-legend"><span class="htimeline-legend__dot htimeline-legend__dot--edu"></span> Education</span>
+          </div>
+          <span class="htimeline-bar__hint" aria-hidden="true">Scroll to trace 2023 → Present</span>
         </div>
 
-        <div class="timeline">
-          <svg class="timeline__svg" viewBox="0 0 12 400" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M6 0 V400" stroke="var(--hairline)" stroke-width="1.5" fill="none" />
-            <path
-              id="timeline-ink-path"
-              d="M6 0 V400"
-              stroke="var(--signal)"
-              stroke-width="2"
-              stroke-linecap="round"
-              fill="none"
-            />
-          </svg>
+        <div class="htimeline">
+          <!-- Top Track: Work Experience -->
+          <div class="htimeline__row htimeline__row--work" aria-label="Work experience">
+            {workTimeline.map((item) => (
+              <article class="htimeline-card htimeline-card--work" data-step={String(item.step)}>
+                <div class="htimeline-card__meta">
+                  <span class="htimeline-card__tag">Work</span>
+                  <span class="htimeline-card__date">{item.date}</span>
+                </div>
+                <h3>{item.role}</h3>
+                <p class="htimeline-card__org">{item.org}</p>
+                <p class="htimeline-card__body">{item.body}</p>
+              </article>
+            ))}
+          </div>
 
-          {timeline.map((step) => (
-            <div class="timeline__item">
-              <span class="timeline__dot" aria-hidden="true"></span>
-              <div class="timeline__date">{step.date}</div>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
+          <!-- Horizontal Scroll-Filled Spine -->
+          <div class="htimeline__spine" aria-hidden="true">
+            <div class="htimeline__rail">
+              <div class="htimeline__fill" id="timeline-fill"></div>
             </div>
-          ))}
+            <span class="htimeline__node htimeline__node--work" style="left: 16.66%" data-step="0.14"></span>
+            <span class="htimeline__node htimeline__node--edu" style="left: 25%" data-step="0.32"></span>
+            <span class="htimeline__node htimeline__node--work" style="left: 50%" data-step="0.5"></span>
+            <span class="htimeline__node htimeline__node--edu" style="left: 75%" data-step="0.72"></span>
+            <span class="htimeline__node htimeline__node--work" style="left: 83.33%" data-step="0.86"></span>
+          </div>
+
+          <!-- Bottom Track: Education -->
+          <div class="htimeline__row htimeline__row--edu" aria-label="Education">
+            {educationTimeline.map((item) => (
+              <article class="htimeline-card htimeline-card--edu" data-step={String(item.step)}>
+                <div class="htimeline-card__meta">
+                  <span class="htimeline-card__tag htimeline-card__tag--edu">Education</span>
+                  <span class="htimeline-card__date">{item.date}</span>
+                </div>
+                <h3>{item.role}</h3>
+                <p class="htimeline-card__org">{item.org}</p>
+                <p class="htimeline-card__body">{item.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </div>

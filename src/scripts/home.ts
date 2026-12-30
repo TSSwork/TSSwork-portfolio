@@ -12,8 +12,8 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 const motion = '(prefers-reduced-motion: no-preference)';
 const headings =
-  '.section-head h2, .journey h2, .faq-head h2, .disciplines h2, .showcase__title-link, .timeline-col__head h3, .gh-block__intro h3, .archive-strip h3';
-const captions = '.showcase__body, .pair-card > div:last-child, .timeline__item';
+  '.section-head h2, .journey h2, .faq-head h2, .disciplines h2, .showcase__title-link, .gh-block__intro h3, .archive-strip h3';
+const captions = '.showcase__body, .pair-card > div:last-child';
 const rows = '.ledger__row, .hw-note, .gh-card, .archive-strip';
 const captionParts = ':scope > :is(p, .link-more), :scope > h3:not(:has(a))';
 
@@ -193,27 +193,28 @@ function initHome() {
       )
       .from('.waveform', { drawSVG: '0%', duration: 0.72 }, 0.24);
 
-    gsap.from('#timeline-ink-path', {
-      drawSVG: '0%',
-      ease: 'none',
-      scrollTrigger: { trigger: '.timeline', start: 'top 67%', end: 'bottom 67%', scrub: 0.2 },
-    });
-    document.querySelectorAll('.timeline__item').forEach((item) => {
-      gsap.to(item.querySelector('.timeline__dot'), {
-        backgroundColor: 'var(--signal)',
-        scale: 1.3,
-        duration: 0.22,
-        scrollTrigger: { trigger: item, start: 'top 67%', toggleActions: 'play none none reverse' },
-      });
-    });
+    // Pause AboutPrint ambient SVG animation whenever it is offscreen.
+    const aboutPrint = document.querySelector<HTMLElement>('.about-print');
+    let aboutObserver: IntersectionObserver | undefined;
+    if (aboutPrint) {
+      aboutObserver = new IntersectionObserver(
+        ([entry]) => {
+          aboutPrint.classList.toggle('is-playing', entry.isIntersecting);
+        },
+        { threshold: 0.05 },
+      );
+      aboutObserver.observe(aboutPrint);
+    }
 
     const stopOnDegrade = onPerfDegrade(() => {
       heroScroll.scrollTrigger?.kill();
       heroScroll.kill();
+      aboutPrint?.classList.remove('is-playing');
     });
 
     const stopAnswers = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-item'), animateAnswer);
     return () => {
+      aboutObserver?.disconnect();
       stopSunrise?.();
       stopOnDegrade();
       stopCoast();
@@ -327,6 +328,44 @@ function initHome() {
         scrollTrigger: { trigger: row, start: 'clamp(top 92%)', toggleActions: 'play none none reset' },
       });
     });
+    // Horizontal scroll-filled Work + Education timeline: pins centered while filling 0 -> 100%, then releases cleanly.
+    const hStage = document.querySelector<HTMLElement>('.htimeline-stage');
+    const hFill = document.querySelector<HTMLElement>('#timeline-fill');
+    if (hStage && hFill) {
+      hStage.classList.add('is-scrubbed');
+      const stepped = Array.from(hStage.querySelectorAll<HTMLElement>('[data-step]'));
+      const syncSteps = (progress: number) => {
+        for (const el of stepped) {
+          const threshold = Number(el.dataset.step || '0');
+          el.classList.toggle('is-reached', progress >= threshold - 0.04);
+        }
+      };
+      syncSteps(0);
+
+      gsap.fromTo(
+        hFill,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hStage,
+            start: 'center center',
+            end: '+=760',
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => syncSteps(self.progress),
+          },
+        },
+      );
+
+      return () => {
+        hStage.classList.remove('is-scrubbed');
+      };
+    }
   });
 
   media.add(motion + ' and (min-width: 981px) and (min-height: 660px)', () => {
