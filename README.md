@@ -41,3 +41,15 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## GitHub activity
+
+The static homepage reads the public [TSSwork contribution calendar](https://github.com/users/TSSwork/contributions) during each build. It needs no token. The dates beside the graph show the exact range returned. The counts describe contributions as GitHub displays them publicly, including any anonymised counts GitHub shows. The site never requests private repositories.
+
+If GitHub is unreachable or the calendar format changes, the build logs a warning and uses the dated public snapshot in `src/lib/calendar.json`. Run the following command to refresh the checked-in fallback before committing it.
+
+```sh
+bun -e 'import { getCalendar } from "./src/lib/contributions"; const calendar = await getCalendar(); await Bun.write("src/lib/calendar.json", JSON.stringify(calendar)+"\n")'
+```
+
+Rebuild and deploy to refresh the published calendar. Visitors do not contact GitHub to load the graph.
