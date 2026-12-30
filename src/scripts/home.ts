@@ -109,7 +109,7 @@ function animateAnswer(item: HTMLDetailsElement) {
     slide = fade = undefined;
     scheduleRefresh();
   }
-  function toggle(event: MouseEvent) {
+  const toggle = (event: MouseEvent) => {
     event.preventDefault();
     const start = item.offsetHeight;
     expanded = !expanded;
@@ -130,7 +130,7 @@ function animateAnswer(item: HTMLDetailsElement) {
       fill: 'both',
     });
     slide.onfinish = finish;
-  }
+  };
   summary.addEventListener('click', toggle);
   return () => {
     summary.removeEventListener('click', toggle);
@@ -193,23 +193,32 @@ function initHome() {
       )
       .from('.waveform', { drawSVG: '0%', duration: 0.72 }, 0.24);
 
-    // Pause AboutPrint ambient SVG animation whenever it is offscreen.
-    const aboutPrint = document.querySelector<HTMLElement>('.about-print');
-    let aboutObserver: IntersectionObserver | undefined;
-    if (aboutPrint) {
-      aboutObserver = new IntersectionObserver(
-        ([entry]) => {
-          aboutPrint.classList.toggle('is-playing', entry.isIntersecting);
-        },
-        { threshold: 0.05 },
-      );
-      aboutObserver.observe(aboutPrint);
-    }
+    const print = document.querySelector<SVGSVGElement>('.about-print')!;
+    gsap.timeline({
+      defaults: { ease: 'none', duration: 1 },
+      scrollTrigger: { trigger: print, start: 'top bottom', end: 'bottom top', scrub: .4 },
+    })
+      .fromTo('.print-sun', { y: 28 }, { y: -22 }, 0)
+      .fromTo('.print-ridge', { x: -14 }, { x: 8 }, 0)
+      .fromTo('.print-shore', { x: 14 }, { x: -8 }, 0)
+      .fromTo('.print-birds', { x: 36, y: -7 }, { x: -45, y: 10 }, 0)
+      .to('.print-swell', { morphSVG: 'M-40 234Q28 252 92 236T220 250T355 232T490 249V370H-40Z' }, 0)
+      .fromTo('.print-surf', { x: -22 }, { x: 24 }, 0)
+      .fromTo('.print-beam', { rotation: -19, svgOrigin: '293 77' }, { rotation: 25 }, 0);
+    const water = gsap.timeline({ paused: true, repeat: -1, yoyo: true, defaults: { ease: 'sine.inOut' } })
+      .to('.print-boats', { y: -4, x: 8, rotation: 2, transformOrigin: '50% 50%', duration: 3.8 }, 0)
+      .to('.print-clouds', { x: 12, duration: 3.8 }, 0)
+      .to('.print-glints', { scaleX: .7, transformOrigin: '50% 50%', duration: 1.9, repeat: 1, yoyo: true }, 0)
+      .fromTo('.print-pulse', { scale: .65, opacity: .9 }, { scale: 2, opacity: 0, duration: 1.9, repeat: 1, transformOrigin: '50% 50%' }, 0);
+    const aboutObserver = new IntersectionObserver(([entry]) => {
+      water.paused(!entry.isIntersecting || isPerfDegraded());
+    });
+    aboutObserver.observe(print);
 
     const stopOnDegrade = onPerfDegrade(() => {
       heroScroll.scrollTrigger?.kill();
       heroScroll.kill();
-      aboutPrint?.classList.remove('is-playing');
+      water.pause();
     });
 
     const stopAnswers = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-item'), animateAnswer);
@@ -328,44 +337,41 @@ function initHome() {
         scrollTrigger: { trigger: row, start: 'clamp(top 92%)', toggleActions: 'play none none reset' },
       });
     });
-    // Horizontal scroll-filled Work + Education timeline: pins centered while filling 0 -> 100%, then releases cleanly.
-    const hStage = document.querySelector<HTMLElement>('.htimeline-stage');
-    const hFill = document.querySelector<HTMLElement>('#timeline-fill');
-    if (hStage && hFill) {
-      hStage.classList.add('is-scrubbed');
-      const stepped = Array.from(hStage.querySelectorAll<HTMLElement>('[data-step]'));
-      const syncSteps = (progress: number) => {
-        for (const el of stepped) {
-          const threshold = Number(el.dataset.step || '0');
-          el.classList.toggle('is-reached', progress >= threshold - 0.04);
-        }
-      };
-      syncSteps(0);
+  });
 
-      gsap.fromTo(
-        hFill,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: hStage,
-            start: 'center center',
-            end: '+=760',
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
-            scrub: 0.25,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => syncSteps(self.progress),
-          },
-        },
-      );
-
-      return () => {
-        hStage.classList.remove('is-scrubbed');
-      };
-    }
+  // The rail and milestones share the same progress, including after a resize.
+  media.add({ wide: '(min-width: 981px)', tall: '(min-height: 760px)', animate: motion }, (ctx) => {
+    const { wide, tall, animate } = ctx.conditions!;
+    if (!animate) return;
+    const stage = document.querySelector<HTMLElement>('.htimeline-stage')!;
+    const line = stage.querySelector<HTMLElement>('.htimeline')!;
+    const fill = stage.querySelector<HTMLElement>('#timeline-fill')!;
+    const markers = Array.from(stage.querySelectorAll<HTMLElement>(wide ? '[data-step]' : '.htimeline-card'));
+    const pin = wide && tall && stage.offsetHeight < innerHeight - 110;
+    stage.classList.add('is-scrubbed');
+    const measure = () => markers.map(el => wide ? Number(el.dataset.step) : (el.offsetTop + 24) / line.offsetHeight);
+    let thresholds = measure();
+    const draw = (progress: number) => {
+      fill.style.transform = wide ? `scaleX(${progress})` : `scaleY(${progress})`;
+      markers.forEach((el, i) => el.classList.toggle('is-reached', progress >= thresholds[i]));
+    };
+    const tracer = ScrollTrigger.create({
+      trigger: pin ? stage : line,
+      start: pin ? 'center 54%' : 'top 77%',
+      end: pin ? '+=680' : 'bottom 44%',
+      pin, anticipatePin: pin ? 1 : 0,
+      onUpdate: (self) => draw(self.progress),
+      onRefresh: (self) => {
+        thresholds = measure();
+        draw(self.progress);
+      },
+    });
+    draw(tracer.progress);
+    return () => {
+      stage.classList.remove('is-scrubbed');
+      fill.style.removeProperty('transform');
+      markers.forEach((el) => el.classList.remove('is-reached'));
+    };
   });
 
   media.add(motion + ' and (min-width: 981px) and (min-height: 660px)', () => {

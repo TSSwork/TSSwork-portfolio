@@ -198,7 +198,7 @@ html.perf-low .scene__perch {
     position: absolute;
     inset: auto 0 0;
     height: 2px;
-    background-color: var(--accent);
+    background-color: var(--signal);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 220ms var(--ease);

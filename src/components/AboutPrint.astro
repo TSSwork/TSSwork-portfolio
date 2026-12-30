@@ -1,157 +1,71 @@
 ---
-// Handcrafted Ukiyo-e coastal beacon & rolling wave print for the About section.
-// Uses site theme tokens so light (washi) and dark (sumi) palettes harmonize automatically.
+const stars = [[30,58],[52,27],[147,29],[185,52],[220,21],[246,39],[371,36],[399,87]];
 ---
-
 <figure class="about-art" aria-hidden="true">
   <svg class="about-print" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="about-sky" x1="0" y1="0" x2="420" y2="340" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--bg)" />
-        <stop offset="100%" stop-color="var(--sky)" />
+      <linearGradient id="beacon-sky" x2="0" y2="1">
+        <stop stop-color="var(--sky)" /><stop offset=".65" stop-color="var(--horizon)" />
       </linearGradient>
-      <clipPath id="about-frame">
-        <rect x="0" y="0" width="420" height="340" rx="14" />
-      </clipPath>
+      <linearGradient id="beacon-light">
+        <stop stop-color="#ffefbf" stop-opacity="0"/><stop offset="1" stop-color="#fff2c2" stop-opacity=".84"/>
+      </linearGradient>
+      <g id="palm" fill="#09293c">
+        <path d="M0 1Q4-53 30-81Q8-44 7 1Z"/>
+        <path d="M29-80Q7-93-10-65L5-73 3-67 13-75 12-71ZM29-80Q46-109 66-90L53-92 55-89 47-91 49-87ZM29-80Q9-113-4-101L8-99 6-96 14-97 13-93ZM29-80Q50-90 63-57L52-69 51-64 45-73 44-70ZM29-80Q18-81 12-50L21-63 21-58ZM29-80Q45-81 37-51L33-65 30-61Z"/>
+      </g>
+      <g id="outrigger">
+        <path d="M-16 0H17L10 4H-9Z" fill="#09293c"/>
+        <path d="M0-26V0M-12 6H12" stroke="#09293c"/>
+        <path d="M-1-25L-14-3H-1Z" fill="#fff0cb"/><path d="M2-19L11-3H2Z" fill="var(--signal)"/>
+      </g>
     </defs>
-
-    <g clip-path="url(#about-frame)">
-      <!-- Woodblock sky wash -->
-      <rect width="420" height="340" fill="url(#about-sky)" />
-
-      <!-- Subtle star / circuit-node constellation in upper sky -->
-      <g class="about-print__constellation" stroke="var(--accent)" stroke-width="0.9" opacity="0.38">
-        <path d="M44 54 L86 42 L116 68 L162 52" />
-        <path d="M86 42 L94 24" />
-        <circle cx="44" cy="54" r="2.2" fill="var(--accent)" stroke="none" />
-        <circle cx="86" cy="42" r="2.6" fill="var(--signal)" stroke="none" />
-        <circle cx="116" cy="68" r="2" fill="var(--accent)" stroke="none" />
-        <circle cx="162" cy="52" r="2.2" fill="var(--accent)" stroke="none" />
-        <circle cx="94" cy="24" r="1.8" fill="var(--accent)" stroke="none" />
-      </g>
-
-      <!-- Vermilion sun / moon disc -->
-      <circle class="about-print__sun" cx="152" cy="128" r="56" fill="var(--signal)" />
-      <circle cx="152" cy="128" r="64" stroke="var(--disc)" stroke-width="1" opacity="0.35" />
-
-      <!-- Drifting woodblock cloud bands -->
-      <g class="about-print__cloud-a" fill="var(--mist)" opacity="0.58">
-        <path d="M24 106 Q62 98 106 105 Q138 110 174 103 Q138 116 96 112 Q58 109 24 106Z" />
-        <path d="M186 88 Q226 81 274 88 Q242 94 210 92 Q196 91 186 88Z" />
-      </g>
-      <g class="about-print__cloud-b" fill="var(--disc)" opacity="0.48">
-        <path d="M72 148 Q122 141 182 149 Q214 153 246 146 Q204 159 156 155 Q110 151 72 148Z" />
-      </g>
-
-      <!-- Distant headland ridge -->
-      <path
-        d="M0 226 L56 206 L112 214 L172 192 L226 208 L294 184 L362 198 L420 182 V340 H0 Z"
-        fill="var(--horizon)"
-        opacity="0.72"
-      />
-
-      <!-- Midground rocky headland holding the coastal beacon -->
-      <path
-        d="M212 246 L252 218 L286 202 L322 194 L356 204 L392 198 L420 206 V340 H212 Z"
-        fill="#275675"
-      />
-      <path
-        d="M242 248 L282 218 L314 206 L346 216 L396 208 L420 218 V340 H242 Z"
-        fill="var(--dark-bg)"
-        opacity="0.88"
-      />
-
-      <!-- Coastal signal lighthouse (no bird — ties coastal Mount Lavinia + hardware/RF craft) -->
-      <g class="about-print__tower">
-        <!-- Pulsing signal rings from beacon lantern -->
-        <g class="about-print__pulse" stroke="var(--signal)" stroke-width="1.8" stroke-linecap="round">
-          <circle class="pulse-ring pulse-ring--1" cx="310" cy="112" r="18" />
-          <circle class="pulse-ring pulse-ring--2" cx="310" cy="112" r="32" />
-          <circle class="pulse-ring pulse-ring--3" cx="310" cy="112" r="48" />
-        </g>
-
-        <!-- Tower body -->
-        <path
-          d="M294 205 L301 124 H319 L326 205 Z"
-          fill="var(--disc)"
-          stroke="var(--navy)"
-          stroke-width="1.8"
-          stroke-linejoin="round"
-        />
-        <!-- Red woodblock band on lighthouse -->
-        <path d="M298.5 152 H321.5 L323 168 H297 Z" fill="var(--signal)" />
-        <!-- Gallery deck -->
-        <rect x="295" y="120" width="30" height="5" rx="2" fill="var(--navy)" />
-        <!-- Lantern room -->
-        <rect x="302" y="104" width="16" height="16" rx="2" fill="var(--signal)" stroke="var(--navy)" stroke-width="1.6" />
-        <circle class="about-print__lamp" cx="310" cy="112" r="4.2" fill="var(--disc)" />
-        <!-- Pagoda-inspired curved cap & antenna spire -->
-        <path d="M298 104 Q310 92 322 104 Z" fill="var(--navy)" />
-        <path d="M310 94 V80" stroke="var(--navy)" stroke-width="2" stroke-linecap="round" />
-        <circle cx="310" cy="78" r="2.4" fill="var(--signal)" />
-        <!-- Tower slit windows -->
-        <rect x="308" y="135" width="4" height="9" rx="1.5" fill="var(--navy)" />
-        <rect x="308" y="177" width="4" height="11" rx="1.5" fill="var(--navy)" />
-      </g>
-
-      <!-- Stylized coastal pines beside the rock -->
-      <g fill="var(--dark-bg)">
-        <path d="M360 206 L354 196 H358 L352 186 H357 L360 176 L363 186 H368 L362 196 H366 Z" />
-        <path d="M380 204 L375 196 H378 L374 188 H378 L380 180 L382 188 H386 L382 196 H385 Z" />
-      </g>
-
-      <!-- Layered Ukiyo-e sea swells (gentle horizontal rock) -->
-      <g class="about-print__sea-back">
-        <path
-          d="M-30 246 Q20 232 70 244 T170 242 T270 244 T370 240 T460 244 V340 H-30 Z"
-          fill="#275675"
-        />
-        <!-- Sun reflection ripples on water -->
-        <g fill="var(--signal)" opacity="0.72">
-          <rect x="122" y="252" width="58" height="3" rx="1.5" />
-          <rect x="132" y="261" width="40" height="2.6" rx="1.3" />
-          <rect x="140" y="269" width="24" height="2.2" rx="1.1" />
-        </g>
-      </g>
-
-      <g class="about-print__sea-mid">
-        <path
-          d="M-30 274 Q32 254 94 270 T218 268 T342 272 T460 266 V340 H-30 Z"
-          fill="#103852"
-        />
-        <path
-          d="M-24 274 Q32 254 94 270 T218 268 T342 272 T456 266"
-          stroke="var(--powder)"
-          stroke-width="2"
-          stroke-linecap="round"
-          opacity="0.6"
-        />
-      </g>
-
-      <g class="about-print__sea-front">
-        <path
-          d="M-30 302 Q42 280 112 298 T254 296 T396 300 T470 294 V344 H-30 Z"
-          fill="var(--dark-bg)"
-        />
-        <path
-          d="M-20 302 Q42 280 112 298 T254 296 T396 300 T460 294"
-          stroke="var(--blue)"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          opacity="0.72"
-        />
-        <!-- Cresting foam arcs -->
-        <path
-          d="M52 316 Q88 308 128 318 M218 314 Q264 306 312 316"
-          stroke="var(--disc)"
-          stroke-width="1.4"
-          stroke-linecap="round"
-          opacity="0.4"
-        />
-      </g>
-
-      <!-- Subtle woodblock inner border & hanko corner accent -->
-      <rect x="6" y="6" width="408" height="328" rx="10" stroke="var(--hairline-strong)" stroke-width="1" />
+    <rect width="420" height="340" fill="url(#beacon-sky)"/>
+    {stars.map(([cx,cy]) => <path d={`M${cx} ${cy-3}v6m-3-3h6`} stroke="var(--disc)" opacity=".67"/>)}
+    <g class="print-sun">
+      <circle cx="107" cy="129" r="62" fill="var(--signal)"/>
+      <path d="M55 141h108m-102 9h73m-79 10h96m-80 9h86" stroke="#ffbd85" stroke-width="2" opacity=".5"/>
     </g>
+    <g class="print-clouds" fill="var(--mist)">
+      <path d="M-35 105l66-4q13-14 26-7 19-26 42 4l50 6Z M-10 111h99l-67 3Z"/>
+      <path d="M155 72l52-4q12-14 24-6 23-27 47 3l49 6Z M192 76h74l-42 2Z" opacity=".74"/>
+    </g>
+    <g class="print-birds" fill="#09293c">
+      <path d="M147 95q8-1 14 3 3-5 14-7-10 4-13 11-5-5-15-7M180 111q7 0 10 3 4-5 10-5-7 3-9 8Z"/>
+    </g>
+    <g class="print-ridge">
+      <path d="M-25 154L16 168 50 159 89 179 148 151 169 159 220 142 283 189H-25" fill="#477e99"/>
+      <path d="M-25 159L45 181 91 172 132 184 190 162 228 171 268 151 319 196H-25Z" fill="#25516c"/>
+    </g>
+    <path d="M0 186H420V340H0Z" fill="#327899"/>
+    <path d="M0 186H244l-105 2H0Z" fill="#ffedc5"/>
+    <g class="print-glints">
+      {Array.from({length:16},(_,i)=><path d={`M${53+i*2+Math.sin(i*7)*15} ${191+i*4}l${103-i*4} -1 -18 2z`} fill={i%3 ? '#ffc597':'var(--signal)'}/>)}
+    </g>
+    <g class="print-shore">
+      <path d="M164 237L197 212 237 204 265 173 312 177 352 158 390 174 454 146V265Z" fill="#18435c"/>
+      <path d="M165 236L213 224 234 209 291 187 300 192 354 176 415 186 456 162V278Z" fill="#09293c"/>
+      <path d="M222 219l39-33 24-7-18 11-6 9-11 1ZM314 193l43-25 17-2-18 9Z" fill="#73a7ae"/>
+      <use href="#palm" transform="translate(368 179) scale(-.76 .76)"/>
+      <use href="#palm" transform="translate(382 184) scale(.54)"/>
+      <path class="print-beam" d="M293 77L20 14V94Z" fill="url(#beacon-light)"/>
+      <path d="M270 184L282 87H304L316 184Z" fill="#ffefce" stroke="#08263a" stroke-width="2"/>
+      <path d="M294 88H304L316 183H296Z" fill="#92bace"/>
+      <path d="M279 108H307L309 126H277ZM275 145H311L313 163H273Z" fill="var(--signal)"/>
+      <path d="M268 184H319M288 133v7m1-43v6m0 81v-12h5v12" stroke="#09293c" stroke-width="4"/>
+      <path d="M274 87h38v6h-38ZM280 70l13-12 13 12Z" fill="#09293c"/>
+      <path d="M293 59V48M282 87V70h22v17M276 87V80h34v7" stroke="#09293c" stroke-width="2"/>
+      <circle cx="293" cy="77" r="6" fill="#fff0ad"/>
+      <circle class="print-pulse" cx="293" cy="77" r="16" stroke="#ffe697"/>
+    </g>
+    <g class="print-boats"><use href="#outrigger" transform="translate(44 214) scale(.65)"/><use href="#outrigger" transform="translate(139 231)"/></g>
+    <path class="print-swell" d="M-40 249Q20 224 92 249T220 243T355 247T490 237V370H-40Z" fill="#195571" stroke="#9bcdcf" stroke-width="2"/>
+    <g class="print-surf">
+      <path d="M-50 266Q21 301 94 273T236 271T372 268T490 280V380H-50Z" fill="#103852" stroke="#ffefce" stroke-width="2"/>
+      {Array.from({length:8},(_,i)=><path d={`M-50 ${272+i*5}q71 35 144 7t142-2t136-3t118 12`} stroke="#7bbed2" opacity={.65-i*.06}/>)}
+      <path d="M-34 301Q56 270 134 309T285 311T470 300V380H-34Z" fill="#071f34" stroke="#a8d5de" stroke-width="2"/>
+      <path d="M-2 310q41-17 96 0m-48-9 50 5m84 19q38 10 83 0m32-6q75-34 144-9m-93-3 46-4" stroke="#659ebc" stroke-width="1.6"/>
+    </g>
+    <image href="/prints/washi.webp" width="420" height="340" opacity=".12" preserveAspectRatio="xMidYMid slice" style="mix-blend-mode:soft-light"/>
   </svg>
 </figure>

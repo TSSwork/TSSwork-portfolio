@@ -1,5 +1,4 @@
-/* The two inks reverse on control surfaces. Signal colors mark small details
-   only. Text links and focus rings use the deeper, high-contrast ink. */
+/* Signal fills use a dedicated foreground. Small text uses a contrast-adjusted ink. */
 :root {
   color-scheme: light;
   --blue: #b6dfed;
@@ -7,6 +6,10 @@
   --raven: #0b0907;
   --powder: #b3d6ef;
   --signal: #fd6e6e;
+  --signal-ink: #ac303a;
+  --signal-on: #061d2b;
+  --signal-soft: #ff9994;
+  --signal-hover: #ff8680;
   --bg: #eaf5f9;
   --surface: #f7fcfe;
   --raised: #d3eaf3;
@@ -49,6 +52,10 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
   --signal: #da1616;
+  --signal-ink: #ff8983;
+  --signal-on: #fff9f3;
+  --signal-soft: #ff8983;
+  --signal-hover: #bc1414;
   --bg: var(--raven);
   --surface: #141719;
   --raised: #1b2933;

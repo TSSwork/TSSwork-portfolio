@@ -101,8 +101,9 @@ const hasHero = Astro.url.pathname === '/';
   }
 
   .action-bar > .contact-cta {
-    background: var(--text);
-    color: var(--surface);
+    background: var(--signal);
+    color: var(--signal-on);
+    font-weight: 700;
   }
 
   #cv-trigger {
@@ -127,12 +128,11 @@ const hasHero = Astro.url.pathname === '/';
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .action-bar > .contact-cta:hover { background: var(--accent); }
+    .action-bar > .contact-cta:hover { background: var(--signal-hover); }
     @media (min-width: 981px) {
       #cv-trigger:hover { background: var(--raised); }
     }
     @media (max-width: 980px) {
-      .action-bar > .contact-cta:hover { background: var(--dark-text); }
       #cv-trigger:hover { background: var(--dark-raised); }
     }
   }
@@ -160,7 +160,6 @@ const hasHero = Astro.url.pathname === '/';
       padding-inline: clamp(10px, 4vw, 20px);
       border-radius: 99px;
     }
-    .action-bar > .contact-cta { background: var(--blue); color: var(--navy); }
     #cv-trigger {
       border: 0;
       color: var(--dark-text);

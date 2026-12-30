@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Coast from '../components/Coast.astro';
 import RadioHills from '../components/RadioHills.astro';
+import SkillMark from '../components/SkillMark.astro';
 import Icon from '../components/Icon.astro';
 import MockupFrame from '../components/MockupFrame.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
@@ -33,10 +34,14 @@ const homeJsonLd = [
   },
   {
     '@type': 'FAQPage',
-    mainEntity: HOME_FAQS.map(({ q, a }) => ({
+    mainEntity: HOME_FAQS.map(({ q, lead, bullets, links }) => ({
       '@type': 'Question',
       name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: [lead, ...(bullets ?? []).map(b => b.label + ' ' + b.text), ...(links ?? []).map(l => l.label)]
+          .filter(Boolean).join(' '),
+      },
     })),
   },
 ];
@@ -78,25 +83,12 @@ const tracks = [
   {
     id: 'fullstack',
     label: 'Full-Stack',
-    summary:
-      'Backend-strong full-stack engineer owning database schemas, REST and WebSocket APIs, React/TypeScript interfaces, and Linux production deploys across commercial SaaS products.',
+    summary: "I usually start with the database. I also build the screens people use to change those records and look after the servers that keep them available.",
     points: [
-      {
-        lead: 'Greenhouse farm SaaS',
-        detail: '600+ commits, 190+ migrations, and 91 Pest tests in Laravel, React/TypeScript, MySQL, and Redis.',
-      },
-      {
-        lead: 'Five solo commercial builds',
-        detail: 'Shipped Location Stocker (417 commits), MoMo (126), Accelerate (82), Nirmali (80), and Exportly (70) end-to-end alone.',
-      },
-      {
-        lead: 'ZenPOS desktop client',
-        detail: 'Delivered a C#/.NET 8 Avalonia POS app (62 commits) against the existing Laravel /api/v1 backend and fixed web CI/CD.',
-      },
-      {
-        lead: 'SuwaLink (Best Project)',
-        detail: 'Led architecture and 146 of 227 commits across Spring Boot, Liquibase, React, 120+ tests, and Docker/Caddy.',
-      },
+      { lead: 'Greenhouse', detail: "I kept earlier harvest entries so staff could trace a correction. The platform grew to over 190 migrations and 91 tests.", slug: 'greenhouse' },
+      { lead: 'Location Stocker', detail: "I built five commercial products on my own. On this one, scouts can upload 100 photos at once and send a PDF shortlist to a client.", slug: 'location-stocker' },
+      { lead: 'ZenPOS', detail: "I reused the web sales API in a desktop till that could print receipts directly.", slug: 'zenpos' },
+      { lead: 'SuwaLink', detail: "I drew the database and event diagrams before we split up the work. Our team won Best Project in the course.", slug: 'suwalink' },
     ],
     mastered: [
       'Laravel & PHP',
@@ -121,25 +113,12 @@ const tracks = [
   {
     id: 'fde',
     label: 'Forward-Deployed',
-    summary:
-      'Works directly with founders, sales teams, and frontline staff—uncovering workflow gaps during onsite training, pushing back with evidence, and shipping practical fixes.',
+    summary: "I join the first sales call, meet the people doing the work and stay involved through training and release.",
     points: [
-      {
-        lead: 'Onsite farm rollout',
-        detail: 'Trained Greenhouse workers directly, mediated gaps between management and staff, and redesigned the UX twice over 6 months.',
-      },
-      {
-        lead: 'Unblocked retail adoption',
-        detail: 'Built the native ZenPOS desktop app when browser print sandboxes stopped a customer from printing receipts.',
-      },
-      {
-        lead: 'Pre-sales & team ownership',
-        detail: 'Joined client discovery calls alongside sales, administered the company GitHub organization, and mentored Node.js interns.',
-      },
-      {
-        lead: 'Field research hardware',
-        detail: 'Co-built headless Raspberry Pi 4 provisioning and browser diagnostics for RodentCam with a German university partner.',
-      },
+      { lead: 'Greenhouse', detail: "The crew showed me why our first screens missed their routine. I brought them and the owner together and revised the interface twice.", slug: 'greenhouse' },
+      { lead: 'ZenPOS', detail: "I built the desktop client when receipt printing held up adoption. I also repaired the web deployment pipeline.", slug: 'zenpos' },
+      { lead: 'At Think Tank', detail: "I manage our GitHub organisation and mentor interns on Node.js backends and Git workflows.", slug: null },
+      { lead: 'RodentCam', detail: "With a German university partner, we built a way to check field cameras without attaching a monitor.", slug: 'rodentcam' },
     ],
     mastered: [
       'Client Discovery',
@@ -147,14 +126,14 @@ const tracks = [
       'Stakeholder Mediation',
       'Technical Pre-Sales',
       'Production Triage',
-      'Rapid Unblocking',
+      'Deployment support',
     ],
     skills: [
       'Workflow Redesign',
       'Hardware Workarounds',
       'GitHub Org Admin',
       'Intern Mentoring',
-      'Architecture Mediation',
+      'Architecture reviews',
       'Release Coordination',
       'Field Diagnostics',
     ],
@@ -162,30 +141,17 @@ const tracks = [
   {
     id: 'ai',
     label: 'Applied AI',
-    summary:
-      'Engineers retrieval pipelines, hybrid LLM routers, local embeddings, and custom MCP tools designed to stay accurate within tight token budgets and shared-VPS memory limits.',
+    summary: "On a shared server, every model competes with the web app for memory. I design around that constraint and the cost of each answer.",
     points: [
-      {
-        lead: 'Manual pgvector RAG',
-        detail: 'Built Casette AI (274 commits, 85 tests) from scratch over PostgreSQL pgvector with compact chunking tuned for free-tier models.',
-      },
-      {
-        lead: 'Cost-aware routing & RAM control',
-        detail: 'Shipped free-first / paid-fallback LLM routing plus an admin Ollama keep-alive toggle so embeddings never starve web workers.',
-      },
-      {
-        lead: 'Production channels & MCP',
-        detail: 'Added English, Sinhala, and Tamil support, Reverb WebSocket human handoff, a WordPress embed widget, and custom MCP servers.',
-      },
-      {
-        lead: 'On-device & applied ML',
-        detail: 'Extended university neural network and NLP coursework into TinyML keyword spotting on Seeed XIAO and Python/Streamlit analysis.',
-      },
+      { lead: 'Casette AI', detail: "I used pgvector to find passages within each client's documents and kept routine requests on free models.", slug: 'casette' },
+      { lead: 'Local embeddings', detail: "I added a control for how long Ollama holds memory between requests.", slug: 'casette' },
+      { lead: 'Human handoff', detail: "I connected a multilingual WordPress assistant to live agents over WebSockets and built MCP tools for customer systems.", slug: 'casette' },
+      { lead: 'TinyML', detail: "I compressed an audio classifier so a microcontroller could recognise two spoken commands.", slug: 'tinyml' },
     ],
     mastered: [
-      'Manual RAG Pipelines',
+      'RAG pipelines',
       'PostgreSQL pgvector',
-      'Hybrid LLM Routing',
+      'Model routing',
       'Token Cost Budgeting',
       'Ollama Local Embeddings',
       'Custom MCP Servers',
@@ -194,7 +160,7 @@ const tracks = [
       'Laravel Reverb Handoff',
       'Multilingual NLP (EN / SI / TA)',
       'Shared-VPS Memory Tuning',
-      'Prompt & Eval Tuning',
+      'Prompt evaluation',
       'Python',
       'TinyML (Edge Impulse)',
       'Streamlit',
@@ -203,28 +169,15 @@ const tracks = [
   {
     id: 'edge',
     label: 'Hardware & DevOps',
-    summary:
-      'Runs company production servers solo from bare SSH alongside University of Colombo Honours work covering custom KiCad PCBs, AVR/STM32 firmware, and 3D-printed robotics.',
+    summary: "At work I set up Linux servers starting with an SSH login. At university I design circuits and write the firmware that reads them.",
     points: [
-      {
-        lead: 'Solo production infrastructure',
-        detail: 'Hardened Linux VPS servers from bare SSH—Caddy/Nginx TLS, Docker, Podman, background queues, and GitHub Actions CI/CD.',
-      },
-      {
-        lead: 'RF Observer PCB & telemetry',
-        detail: 'Designed a custom ATmega328P 433 MHz receiver PCB in KiCad with bare-metal clock timing and native Rust and C# desktop apps.',
-      },
-      {
-        lead: 'Optics & robotics hardware',
-        detail: 'Engineered a topology-optimized 3D-printed Mini-Spectrometer (50 commits) and collaborated on KATI (STM32H743) and RackLift 5.',
-      },
-      {
-        lead: 'Repeatable container stacks',
-        detail: 'Packaged Mila (Go, PostgreSQL 17, Typesense 27, Playwright, Caddy) into a single reproducible Podman Compose deployment.',
-      },
+      { lead: 'Production servers', detail: "I configure TLS, automate releases and run background workers for the applications I ship.", slug: 'greenhouse' },
+      { lead: 'RF Observer', detail: "I built the receiver board and wrote firmware to time 433 MHz pulses, then plotted them on a desktop.", slug: 'rf-observer' },
+      { lead: 'Mini-spectrometer', detail: "I reduced the baseplate weight by 24.1% while keeping the optical axis in place.", slug: 'spectrometer' },
+      { lead: 'Mila', detail: "I packaged the price collector, database, search engine and proxy with Podman Compose.", slug: 'supermarkets' },
     ],
     mastered: [
-      'Bare-SSH Linux VPS',
+      'Linux server setup',
       'Docker & Podman',
       'Caddy & Nginx TLS',
       'GitHub Actions CI/CD',
@@ -249,39 +202,39 @@ const workTimeline = [
     date: 'Jul – Dec 2023',
     role: 'Software Engineering Intern',
     org: 'Think Tank Technologies',
-    body: 'Joined while starting university, building Laravel APIs, database migrations, and React/TypeScript views.',
-    step: 0.14,
+    body: 'I wrote Laravel APIs and database migrations, then built the React screens that used them.',
+    step: 0.1666,
   },
   {
-    date: 'Jan 2024 – 2025',
+    date: 'Jan 2024 – Present',
     role: 'Associate Software Engineer',
     org: 'Think Tank Technologies',
-    body: 'Promoted full-time (remote & weekend hybrid). Ran bare-SSH Linux servers, led Greenhouse onsite training & UX redesigns, built ZenPOS desktop, and shipped five products solo.',
+    body: 'I took over Linux deployments, trained the greenhouse crew and shipped five products as the sole developer.',
     step: 0.5,
   },
   {
     date: '2026 – Present',
-    role: 'Applied AI & Acting Tech Lead',
+    role: 'AI and technical leadership',
     org: 'Think Tank Technologies',
-    body: 'Architected Casette AI’s manual pgvector RAG, free-first LLM routing, and custom MCPs while administering the GitHub org and mentoring interns.',
-    step: 0.86,
+    body: 'I led retrieval and model routing for Casette AI. I also manage our GitHub organisation and mentor interns.',
+    step: 0.8333,
   },
 ];
 
 const educationTimeline = [
   {
-    date: 'Jul 2023 – 2026',
+    date: 'Jul 2023 – Mar 2026',
     role: 'BSc in Physical Sciences',
     org: 'University of Colombo',
-    body: 'Faculty of Science coursework in physics, electronics, and computing — won Best Project leading architecture and delivery on SuwaLink.',
-    step: 0.32,
+    body: 'I studied physics, electronics and computing. I led the SuwaLink team to a Best Project award.',
+    step: 0.25,
   },
   {
-    date: 'Jul 2026 – Present',
+    date: 'Apr 2026 – Present',
     role: 'BSc (Hons) Electronics & IT',
     org: 'Dept. of Physics, University of Colombo',
-    body: 'Selected by credit standing into the 4-year Honours stream: custom KiCad PCBs (RF Observer), STM32/ESP32 robotics (KATI, RackLift 5), and RodentCam.',
-    step: 0.72,
+    body: 'I entered the honours programme and worked on radio receivers, field cameras and robotics with classmates.',
+    step: 0.75,
   },
 ];
 ---
@@ -391,7 +344,8 @@ const educationTimeline = [
               <ul class="track-list">
                 {track.points.map((pt) => (
                   <li>
-                    <strong>{pt.lead}</strong> — {pt.detail}
+                    {pt.slug ? <a href={`/work/${pt.slug}/`}>{pt.lead} <Icon name="arrow" size={14} /></a> : <strong>{pt.lead}</strong>}
+                    {pt.detail}
                   </li>
                 ))}
               </ul>
@@ -401,11 +355,11 @@ const educationTimeline = [
               <div class="skill-tier">
                 <h3 class="skill-tier__label">
                   <span class="skill-tier__dot" aria-hidden="true"></span>
-                  Mastered
+                  Core skills
                 </h3>
                 <ul class="skill-tags skill-tags--mastered">
                   {track.mastered.map((item) => (
-                    <li>{item}</li>
+                    <li><SkillMark label={item} />{item}</li>
                   ))}
                 </ul>
               </div>
@@ -413,11 +367,11 @@ const educationTimeline = [
               <div class="skill-tier">
                 <h3 class="skill-tier__label">
                   <span class="skill-tier__dot skill-tier__dot--secondary" aria-hidden="true"></span>
-                  Skills &amp; technologies
+                  Also used
                 </h3>
                 <ul class="skill-tags skill-tags--supporting">
                   {track.skills.map((item) => (
-                    <li>{item}</li>
+                    <li><SkillMark label={item} />{item}</li>
                   ))}
                 </ul>
               </div>
@@ -937,20 +891,18 @@ const educationTimeline = [
           <h2>About</h2>
           <div class="about-bio">
             <p class="about-bio__lead">
-              I’m Teshan — a full-stack engineer at Think Tank Technologies and an Electronics &amp; IT
-              Honours undergraduate at the University of Colombo.
+              I'm Teshan, an associate software engineer at Think Tank Technologies. I'm also studying for an
+              honours degree in Electronics &amp; IT at the University of Colombo.
             </p>
             <p>
-              Most weeks I split my time between shipping commercial software for real teams and building
-              hardware in the physics lab. What I enjoy most is staying close to the actual problem: sitting
-              with greenhouse crews during training to see where a screen slows them down, writing a native
-              desktop POS when a browser can’t talk to a receipt printer, or keeping an AI retrieval pipeline
-              running cleanly on a tight shared-VPS budget.
+              A month into the greenhouse project, I went to teach the crew how to use the
+              software. They ended up teaching me how the farm worked. We spent the next five
+              months changing what the system recorded and how people entered it.
             </p>
             <p>
-              Having one foot in software and the other in electronics has shaped how I engineer. Whether
-              I’m hardening a Linux server over bare SSH, designing a PostgreSQL schema, or routing a 433 MHz
-              receiver board in KiCad, I care about one thing — does it hold up when real people rely on it?
+              Now I ask to see the work before I design the database. In the physics lab I do
+              something similar. For <a href="/work/rf-observer/">RF Observer</a>, I built a board
+              and two desktop apps so I could see exactly when a radio pulse arrived.
             </p>
           </div>
         </div>
@@ -966,7 +918,7 @@ const educationTimeline = [
             <span class="htimeline-legend"><span class="htimeline-legend__dot htimeline-legend__dot--work"></span> Work experience</span>
             <span class="htimeline-legend"><span class="htimeline-legend__dot htimeline-legend__dot--edu"></span> Education</span>
           </div>
-          <span class="htimeline-bar__hint" aria-hidden="true">Scroll to trace 2023 → Present</span>
+          <span class="htimeline-bar__hint" aria-hidden="true">2023 to present</span>
         </div>
 
         <div class="htimeline">
@@ -990,11 +942,11 @@ const educationTimeline = [
             <div class="htimeline__rail">
               <div class="htimeline__fill" id="timeline-fill"></div>
             </div>
-            <span class="htimeline__node htimeline__node--work" style="left: 16.66%" data-step="0.14"></span>
-            <span class="htimeline__node htimeline__node--edu" style="left: 25%" data-step="0.32"></span>
+            <span class="htimeline__node htimeline__node--work" style="left: 16.66%" data-step="0.1666"></span>
+            <span class="htimeline__node htimeline__node--edu" style="left: 25%" data-step="0.25"></span>
             <span class="htimeline__node htimeline__node--work" style="left: 50%" data-step="0.5"></span>
-            <span class="htimeline__node htimeline__node--edu" style="left: 75%" data-step="0.72"></span>
-            <span class="htimeline__node htimeline__node--work" style="left: 83.33%" data-step="0.86"></span>
+            <span class="htimeline__node htimeline__node--edu" style="left: 75%" data-step="0.75"></span>
+            <span class="htimeline__node htimeline__node--work" style="left: 83.33%" data-step="0.8333"></span>
           </div>
 
           <!-- Bottom Track: Education -->
@@ -1033,7 +985,7 @@ const educationTimeline = [
                 <ul class="faq-points">
                   {item.bullets.map((b) => (
                     <li>
-                      <strong>{b.label}</strong> — {b.text}
+                      <strong>{b.label}</strong> {b.text}
                     </li>
                   ))}
                 </ul>
