@@ -1,9 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { cv } from '../lib/cvs';
+
+const hasHero = Astro.url.pathname === '/';
 ---
 
-<div class="header-actions">
+<div class:list={['header-actions', hasHero && 'at-hero']}>
   <div class="action-bar">
     <a
       id="cv-trigger"
@@ -11,6 +13,8 @@ import { cv } from '../lib/cvs';
       download={cv.filename}
       data-track="cv_download"
       data-label={cv.label}
+      tabindex={hasHero ? -1 : undefined}
+      aria-hidden={hasHero ? 'true' : undefined}
     >
       <Icon name="download" size={17} /> Download CV
     </a>
@@ -21,18 +25,50 @@ import { cv } from '../lib/cvs';
 <script>
   document.addEventListener('astro:page-load', () => {
     const actions = document.querySelector<HTMLElement>('.header-actions');
+    const cvTrigger = document.querySelector<HTMLAnchorElement>('#cv-trigger');
     const contact = document.querySelector('#contact');
-    if (!actions || !contact) return;
+    const hero = document.querySelector('.hero');
+    if (!actions) return;
 
-    const footer = new IntersectionObserver(([entry]) => {
-      actions.classList.toggle('at-footer', entry.isIntersecting);
-    });
-    footer.observe(contact);
+    const setAtHero = (inHero: boolean) => {
+      actions.classList.toggle('at-hero', inHero);
+      if (!cvTrigger) return;
+      if (inHero) {
+        cvTrigger.setAttribute('tabindex', '-1');
+        cvTrigger.setAttribute('aria-hidden', 'true');
+      } else {
+        cvTrigger.removeAttribute('tabindex');
+        cvTrigger.removeAttribute('aria-hidden');
+      }
+    };
+
+    const observers: IntersectionObserver[] = [];
+
+    if (contact) {
+      const footerObserver = new IntersectionObserver(([entry]) => {
+        actions.classList.toggle('at-footer', entry.isIntersecting);
+      });
+      footerObserver.observe(contact);
+      observers.push(footerObserver);
+    }
+
+    if (hero) {
+      const heroObserver = new IntersectionObserver(
+        ([entry]) => {
+          setAtHero(entry.isIntersecting);
+        },
+        { rootMargin: '-80px 0px 0px 0px', threshold: 0 },
+      );
+      heroObserver.observe(hero);
+      observers.push(heroObserver);
+    } else {
+      setAtHero(false);
+    }
 
     document.addEventListener(
       'astro:before-swap',
       () => {
-        footer.disconnect();
+        observers.forEach((obs) => obs.disconnect());
       },
       { once: true },
     );
@@ -72,6 +108,18 @@ import { cv } from '../lib/cvs';
   #cv-trigger {
     background: var(--surface);
     color: var(--text);
+    transition:
+      background-color 160ms,
+      opacity 220ms var(--ease),
+      transform 220ms var(--ease),
+      visibility 220ms;
+  }
+
+  .at-hero #cv-trigger {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px) scale(0.97);
   }
 
   .action-bar > a:active {
@@ -118,6 +166,21 @@ import { cv } from '../lib/cvs';
       color: var(--dark-text);
       box-shadow: none;
       background: transparent;
+      max-width: 220px;
+      overflow: hidden;
+      transition:
+        background-color 160ms,
+        opacity 220ms var(--ease),
+        transform 220ms var(--ease),
+        max-width 240ms var(--ease),
+        padding 240ms var(--ease),
+        visibility 220ms;
+    }
+    .at-hero #cv-trigger {
+      max-width: 0;
+      padding-inline: 0;
+      gap: 0;
+      transform: translateY(4px) scale(0.95);
     }
     .action-bar :focus-visible { outline-color: var(--dark-accent); }
     .at-footer { pointer-events: none; }
