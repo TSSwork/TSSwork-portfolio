@@ -1796,19 +1796,20 @@ h3 {
 }
 
 /* ==========================================================================
-   FOOTER
+   FOOTER / CONTACT
    ========================================================================== */
 .site-footer {
   background: var(--dark-bg);
   color: var(--dark-text);
-  padding-block: 80px 40px;
+  padding-block: clamp(64px, 7vw, 96px) 36px;
 }
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 56px;
-  padding-bottom: 48px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+  padding-bottom: 52px;
   border-bottom: 1px solid var(--dark-hairline);
 }
 
@@ -1816,36 +1817,117 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 26px;
-  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.site-footer__kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--dark-muted);
 }
 
 .site-footer__lead h2 {
-  font-size: clamp(32px, 3.4vw, 44px);
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.32;
   color: var(--dark-text);
 }
 
 .site-footer__note {
-  margin-top: 12px;
-  max-width: 48ch;
-  font-size: 15px;
+  margin-top: 16px;
+  max-width: 44ch;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: var(--dark-secondary);
 }
 
-.contact-mail {
+.site-footer__meta {
   margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13.5px;
+  color: var(--dark-muted);
+}
+
+.site-footer__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dark-secondary);
+}
+
+.site-footer__loc svg {
+  color: var(--signal);
+  flex: none;
+}
+
+.site-footer__sep {
+  opacity: 0.45;
+}
+
+.site-footer__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-panel {
+  border-radius: var(--outer);
+  background: color-mix(in srgb, var(--dark-surface) 76%, var(--dark-bg));
+  border: 1px solid var(--dark-hairline);
+  overflow: hidden;
+  box-shadow: 0 18px 42px -24px rgb(0 0 0 / 55%);
+}
+
+.contact-panel__email {
+  padding: clamp(20px, 2.4vw, 26px);
+  border-bottom: 1px solid var(--dark-hairline);
+}
+
+.contact-panel__email-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--dark-raised) 72%, transparent);
+  border: 1px solid var(--dark-hairline);
+  color: var(--dark-secondary);
+  flex: none;
+  transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.contact-panel__email-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-panel__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
 }
 
 .contact-mail__link {
   display: inline-block;
-  font-size: 18px;
-  line-height: 1.4;
-  padding-bottom: 3px;
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 600;
+  line-height: 1.3;
   user-select: all;
   color: var(--dark-text);
-  border-bottom: 1px solid var(--dark-hairline-strong);
-  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+  overflow-wrap: anywhere;
+  transition: color 150ms var(--ease);
 }
 
 .contact-actions {
@@ -1857,31 +1939,33 @@ h3 {
 }
 
 .contact-actions .btn {
-  min-height: 44px;
-  height: 44px;
-  padding: 0 18px;
-  font-size: 14px;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 16px;
+  font-size: 13.5px;
   font-weight: 600;
   border-radius: var(--radius);
 }
 
 .gmail-action {
   color: var(--dark-bg);
-  background: var(--dark-accent);
+  background: var(--dark-text);
 }
 
 .site-footer :focus-visible { outline-color: var(--dark-accent); }
 
 .copy-btn {
-  background: var(--dark-surface);
+  background: transparent;
   color: var(--dark-text);
+  border: 1px solid var(--dark-hairline-strong);
+  box-shadow: none;
   font-weight: 500;
 }
 
 .copy-btn__content {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .copy-btn__content svg {
@@ -1894,45 +1978,54 @@ h3 {
 .copy-btn.is-copied svg { color: var(--dark-accent); }
 
 .copy-status {
-  margin-top: 8px;
-  min-height: 1.4em;
-  font-size: 13px;
-  color: var(--dark-muted);
+  margin-top: 6px;
+  min-height: 1.2em;
+  font-size: 12.5px;
+  color: var(--dark-accent);
 }
 
-.site-footer__cols {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 24px;
-  align-content: start;
+.copy-status:empty {
+  display: none;
 }
 
-.footer-col h3 {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--dark-muted);
-  margin-bottom: 14px;
-}
-
-.footer-col ul {
+.contact-panel__list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
-.footer-col a, .site-footer__util a {
-  display: inline-flex;
-  gap: 7px;
+.contact-panel__list li + li {
+  border-top: 1px solid var(--dark-hairline);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 38px minmax(88px, 108px) minmax(0, 1fr) 20px;
   align-items: center;
+  gap: 14px;
+  padding: 14px clamp(20px, 2.4vw, 26px);
+  color: var(--dark-text);
+  transition: background-color 150ms var(--ease);
 }
 
-.footer-col a {
-  min-height: 34px;
-  font-size: 15px;
-  color: var(--dark-secondary);
+.contact-row__name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--dark-text);
+}
+
+.contact-row__desc {
+  font-size: 14px;
+  color: var(--dark-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   transition: color 150ms var(--ease);
+}
+
+.contact-row__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--dark-muted);
+  transition: color 150ms var(--ease), transform 150ms var(--ease);
 }
 
 .site-footer__bottom {
@@ -1953,20 +2046,38 @@ h3 {
 }
 
 .site-footer__util a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
   color: var(--dark-secondary);
   transition: color 150ms var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .contact-mail__link:hover,
-  .footer-col a:hover,
   .site-footer__util a:hover {
-    color: var(--dark-text);
-    border-color: var(--dark-accent);
+    color: var(--dark-accent);
   }
-  .gmail-action:hover { background: var(--dark-text); }
+  .gmail-action:hover {
+    background: var(--dark-accent);
+  }
   .copy-btn:hover {
     background: var(--dark-raised);
+    border-color: var(--dark-accent);
+  }
+  .contact-row:hover {
+    background: color-mix(in srgb, var(--dark-raised) 54%, transparent);
+  }
+  .contact-row:hover .contact-badge {
+    border-color: var(--dark-hairline-strong);
+    color: var(--dark-accent);
+  }
+  .contact-row:hover .contact-row__desc {
+    color: var(--dark-secondary);
+  }
+  .contact-row:hover .contact-row__arrow {
+    color: var(--dark-accent);
+    transform: translate(2px, -2px);
   }
 }
 
@@ -2584,17 +2695,27 @@ h3 {
 
 @media (max-width: 720px) {
   .contact-actions .btn { padding-inline: 14px; }
-  .footer-col a, .copy-btn { min-height: 44px; }
-  .site-footer { padding-block: 40px 24px; }
-  .site-footer__grid { gap: 8px; padding-bottom: 24px; }
-  .site-footer__cols {
-    gap: 12px;
-    grid-template-columns: minmax(90px, .85fr) minmax(0, 1.65fr);
-    padding-top: 20px;
-    border-top: 1px solid var(--dark-hairline);
+  .copy-btn { min-height: 44px; }
+  .site-footer { padding-block: 48px 28px; }
+  .site-footer__grid { gap: 28px; padding-bottom: 32px; }
+  .contact-row {
+    grid-template-columns: 36px minmax(0, 1fr) 20px;
+    gap: 4px 12px;
   }
-  .footer-col a { font-size: 14px; line-height: 1.4; }
-  .footer-col h3 { margin-bottom: 4px; }
+  .contact-row .contact-badge {
+    grid-row: span 2;
+    width: 36px;
+    height: 36px;
+  }
+  .contact-row__desc {
+    grid-column: 2;
+    white-space: normal;
+    font-size: 13px;
+  }
+  .contact-row__arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
   .site-footer__bottom { gap: 6px; padding-top: 18px; }
   .site-footer__util a { min-height: 40px; }
   .pair-grid,

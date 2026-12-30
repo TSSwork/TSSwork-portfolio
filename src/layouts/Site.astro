@@ -194,102 +194,142 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u0
         <div class="site-footer__lead">
           <div class="site-footer__brand">
             <span class="brand-mark" aria-hidden="true"></span>
-            <span>Mount Lavinia, Sri Lanka</span>
+            <span class="site-footer__kicker">Contact</span>
           </div>
-          <h2>Get in touch</h2>
+          <h2>Build what matters.<br />Ship it clean.</h2>
           <p class="site-footer__note">
-            Available for remote roles internationally and hybrid work in Sri Lanka across
-            full-stack, forward-deployed, and applied AI teams.
+            Production SaaS to Edge, Cloud &amp; AI. Open to full-stack, forward-deployed, and
+            applied AI roles — email is the best way to reach me.
           </p>
 
-          <div class="contact-mail">
-            <a href={`mailto:${email}`} class="contact-mail__link" data-track="email_click">
-              {email}
-            </a>
-          </div>
-          <div class="contact-actions">
-            <a
-              class="btn gmail-action"
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="email_click"
-              data-label="gmail_compose"
-            >
-              <Icon name="gmail" size={18} /> Open Gmail <Icon name="out" />
-            </a>
-            <button
-              id="copy-email"
-              class="btn copy-btn"
-              type="button"
-              data-email={email}
-              aria-label="Copy email address"
-            >
-              <span class="copy-btn__content">
-                <Icon name="copy" />
-                <Icon name="check" />
-                <span class="copy-btn__label">Copy</span>
-              </span>
-            </button>
-          </div>
-          <p class="copy-status" role="status" aria-live="polite" id="copy-feedback"></p>
+          <p class="site-footer__meta">
+            <span class="site-footer__loc">
+              <Icon name="pin" size={15} /> Mount Lavinia, Sri Lanka
+            </span>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <span id="lk-time" class="site-footer__time">UTC+5:30</span>
+          </p>
         </div>
 
-        <div class="site-footer__cols">
-          <div class="footer-col">
-            <h3>Profiles</h3>
-            <ul>
-              <li>
-                <a
-                  href="https://github.com/TSSwork"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="outbound_click"
-                  data-label="github"
-                >
-                  <Icon name="github" size={19} /> GitHub
+        <div class="contact-panel">
+          <div class="contact-panel__email">
+            <div class="contact-panel__email-head">
+              <span class="contact-badge" aria-hidden="true">
+                <Icon name="mail" size={18} />
+              </span>
+              <div class="contact-panel__email-id">
+                <span class="contact-panel__eyebrow">Email</span>
+                <a href={`mailto:${email}`} class="contact-mail__link" data-track="email_click">
+                  {email}
                 </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/teshan-sachintha-tsswork"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="outbound_click"
-                  data-label="linkedin"
-                >
-                  <Icon name="linkedin" size={19} /> LinkedIn
-                </a>
-              </li>
-            </ul>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a
+                class="btn gmail-action"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="email_click"
+                data-label="gmail_compose"
+              >
+                <Icon name="gmail" size={17} /> Open Gmail <Icon name="out" size={14} />
+              </a>
+              <button
+                id="copy-email"
+                class="btn copy-btn"
+                type="button"
+                data-email={email}
+                aria-label="Copy email address"
+              >
+                <span class="copy-btn__content">
+                  <Icon name="copy" size={15} />
+                  <Icon name="check" size={15} />
+                  <span class="copy-btn__label">Copy address</span>
+                </span>
+              </button>
+            </div>
+            <p class="copy-status" role="status" aria-live="polite" id="copy-feedback"></p>
           </div>
 
-          <div class="footer-col">
-            <h3>CV</h3>
-            <ul>
-              <li>
-                <a
-                  href={cv.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="cv_download"
-                  data-label={cv.label}
-                >
-                  <Icon name="file" size={17} /> View CV (PDF)
-                </a>
-              </li>
-              <li>
-                <a
-                  href={cv.href}
-                  download={cv.filename}
-                  data-track="cv_download"
-                  data-label="footer-download"
-                >
-                  <Icon name="download" size={17} /> Download PDF
-                </a>
-              </li>
-            </ul>
-          </div>
+          <ul class="contact-panel__list">
+            <li>
+              <a
+                class="contact-row"
+                href="https://wa.me/94773701884"
+                target="_blank"
+                rel="noreferrer"
+                data-track="outbound_click"
+                data-label="whatsapp"
+              >
+                <span class="contact-badge" aria-hidden="true">
+                  <Icon name="whatsapp" size={17} />
+                </span>
+                <span class="contact-row__name">WhatsApp</span>
+                <span class="contact-row__desc">Quick questions and project chats</span>
+                <span class="contact-row__arrow" aria-hidden="true">
+                  <Icon name="out" size={15} />
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="contact-row"
+                href="https://www.linkedin.com/in/teshan-sachintha-tsswork"
+                target="_blank"
+                rel="noreferrer"
+                data-track="outbound_click"
+                data-label="linkedin"
+              >
+                <span class="contact-badge" aria-hidden="true">
+                  <Icon name="linkedin" size={17} />
+                </span>
+                <span class="contact-row__name">LinkedIn</span>
+                <span class="contact-row__desc">in/teshan-sachintha-tsswork</span>
+                <span class="contact-row__arrow" aria-hidden="true">
+                  <Icon name="out" size={15} />
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="contact-row"
+                href="https://github.com/TSSwork"
+                target="_blank"
+                rel="noreferrer"
+                data-track="outbound_click"
+                data-label="github"
+              >
+                <span class="contact-badge" aria-hidden="true">
+                  <Icon name="github" size={17} />
+                </span>
+                <span class="contact-row__name">GitHub</span>
+                <span class="contact-row__desc">@TSSwork</span>
+                <span class="contact-row__arrow" aria-hidden="true">
+                  <Icon name="out" size={15} />
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="contact-row"
+                href={cv.href}
+                download={cv.filename}
+                data-track="cv_download"
+                data-label="footer-download"
+              >
+                <span class="contact-badge" aria-hidden="true">
+                  <Icon name="file" size={17} />
+                </span>
+                <span class="contact-row__name">CV</span>
+                <span class="contact-row__desc">Experience, education and projects</span>
+                <span class="contact-row__arrow" aria-hidden="true">
+                  <Icon name="download" size={15} />
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -472,7 +512,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u0
           if (copyFeedback) copyFeedback.textContent = 'Email copied to clipboard';
           window.clearTimeout(copyTimer);
           copyTimer = window.setTimeout(() => {
-            if (label) label.textContent = 'Copy';
+            if (label) label.textContent = 'Copy address';
             copyBtn.classList.remove('is-copied');
             if (copyFeedback) copyFeedback.textContent = '';
           }, 2200);
@@ -485,11 +525,28 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u0
       watchProjectImages();
       document.addEventListener('astro:after-swap', watchProjectImages);
 
+      function updateLocalTime() {
+        const el = document.querySelector<HTMLElement>('#lk-time');
+        if (!el) return;
+        try {
+          const formatted = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Colombo',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+          }).format(new Date());
+          el.textContent = `${formatted} local time`;
+        } catch {
+          el.textContent = 'UTC+5:30';
+        }
+      }
+
       document.addEventListener('astro:page-load', () => {
         document.querySelectorAll<HTMLElement>('[data-vt-project]').forEach((el) => {
           el.style.removeProperty('view-transition-name');
           el.removeAttribute('data-vt-project');
         });
+        updateLocalTime();
         initSiteMotion();
       });
     </script>
