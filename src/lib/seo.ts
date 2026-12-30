@@ -88,7 +88,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Where can hiring teams download Teshan’s CV or get in touch?',
-    a: 'Teshan’s 2-page PDF CV (covering full-stack software engineering, applied AI, and forward-deployed delivery) is directly downloadable from the header or CV section, and he can be reached at teshanss200@gmail.com, github.com/TSSwork, or linkedin.com/in/teshan-sachintha-tsswork.',
+    a: 'Teshan’s 2-page PDF CV (covering full-stack software engineering, applied AI, and forward-deployed delivery) is directly downloadable from the hero or header, and he can be reached at teshanss200@gmail.com, github.com/TSSwork, or linkedin.com/in/teshan-sachintha-tsswork.',
   },
 ];
 

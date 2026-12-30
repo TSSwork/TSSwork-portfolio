@@ -1,0 +1,205 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  username?: string;
+  profileUrl?: string;
+  commits?: string;
+  pullRequests?: string;
+  contributions?: string;
+  windowLabel?: string;
+  statusLabel?: string;
+  updatedLabel?: string;
+  weeks?: number[][];
+}
+
+// Deterministic 52x7 activity preview matrix (levels 0..4) for the UI shell.
+// Replace `weeks` and the summary stats when wiring live GitHub GraphQL data.
+function buildPreviewWeeks(): number[][] {
+  const weeks: number[][] = [];
+  for (let w = 0; w < 52; w++) {
+    const col: number[] = [];
+    for (let d = 0; d < 7; d++) {
+      const seed = Math.sin((w + 1) * 12.9898 + (d + 1) * 78.233) * 43758.5453;
+      const r = seed - Math.floor(seed);
+      // Realistic rhythm: heavier weekday/weekend sprints around major releases
+      const burst = (w >= 4 && w <= 11) || (w >= 20 && w <= 29) || (w >= 36 && w <= 48) ? 0.18 : 0;
+      const weekendDip = d === 0 || d === 6 ? -0.06 : 0.05;
+      const score = r + burst + weekendDip;
+      if (score < 0.28) col.push(0);
+      else if (score < 0.56) col.push(1);
+      else if (score < 0.8) col.push(2);
+      else if (score < 0.94) col.push(3);
+      else col.push(4);
+    }
+    weeks.push(col);
+  }
+  return weeks;
+}
+
+const {
+  username = 'TSSwork',
+  profileUrl = 'https://github.com/TSSwork',
+  commits = '1,420+',
+  pullRequests = '64',
+  contributions = '2,180',
+  windowLabel = 'Last 52 weeks',
+  statusLabel = 'UI preview',
+  updatedLabel = 'Ready for GitHub GraphQL',
+  weeks = buildPreviewWeeks(),
+} = Astro.props;
+
+const months = [
+  { label: 'Jan', col: 1 },
+  { label: 'Feb', col: 5 },
+  { label: 'Mar', col: 9 },
+  { label: 'Apr', col: 14 },
+  { label: 'May', col: 18 },
+  { label: 'Jun', col: 22 },
+  { label: 'Jul', col: 27 },
+  { label: 'Aug', col: 31 },
+  { label: 'Sep', col: 36 },
+  { label: 'Oct', col: 40 },
+  { label: 'Nov', col: 44 },
+  { label: 'Dec', col: 49 },
+];
+
+const stats = [
+  { key: 'commits', label: 'Commits', value: commits },
+  { key: 'prs', label: 'Pull requests', value: pullRequests },
+  { key: 'total', label: 'Contributions', value: contributions },
+];
+---
+
+<div class="gh-block">
+  <div class="gh-block__intro">
+    <p class="gh-block__kicker">GitHub</p>
+    <h3>Days I Code</h3>
+    <p class="gh-block__lede">A contribution snapshot from my GitHub activity.</p>
+  </div>
+
+  <div class="gh-card">
+    <div class="gh-card__head">
+      <div class="gh-card__id">
+        <span class="gh-pill gh-pill--muted">{windowLabel}</span>
+        <a
+          class="gh-card__handle"
+          href={profileUrl}
+          target="_blank"
+          rel="noreferrer"
+          data-track="outbound_click"
+          data-label="about_github_handle"
+        >
+          github.com/{username}
+        </a>
+        <p class="gh-card__sub">Commits, pull requests, and daily build rhythm across web, AI, and hardware.</p>
+      </div>
+
+      <a
+        class="gh-profile-btn"
+        href={profileUrl}
+        target="_blank"
+        rel="noreferrer"
+        data-track="outbound_click"
+        data-label="about_github_profile"
+      >
+        <Icon name="github" size={16} />
+        <span>View profile</span>
+        <Icon name="out" size={14} />
+      </a>
+    </div>
+
+    <div class="gh-stats">
+      {stats.map((stat) => (
+        <div class="gh-stat">
+          <span class="gh-stat__icon" aria-hidden="true">
+            {stat.key === 'commits' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3.5" />
+                <path d="M3 12h5.5M15.5 12H21" />
+              </svg>
+            )}
+            {stat.key === 'prs' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="6" cy="18" r="2.5" />
+                <circle cx="18" cy="18" r="2.5" />
+                <path d="M6 8.5v7M18 15.5V10a4 4 0 0 0-4-4h-2" />
+                <path d="m14.5 3.5-2.5 2.5 2.5 2.5" />
+              </svg>
+            )}
+            {stat.key === 'total' && <Icon name="github" size={16} />}
+          </span>
+          <div class="gh-stat__meta">
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="gh-graph-box">
+      <div class="gh-graph-head">
+        <div>
+          <h4>Contribution graph</h4>
+          <p>Daily coding intensity across the last 52 weeks.</p>
+        </div>
+        <div class="gh-legend" aria-label="Contribution intensity legend">
+          <span>Less</span>
+          <span class="gh-cell" data-level="0" aria-hidden="true"></span>
+          <span class="gh-cell" data-level="1" aria-hidden="true"></span>
+          <span class="gh-cell" data-level="2" aria-hidden="true"></span>
+          <span class="gh-cell" data-level="3" aria-hidden="true"></span>
+          <span class="gh-cell" data-level="4" aria-hidden="true"></span>
+          <span>More</span>
+        </div>
+      </div>
+
+      <div class="gh-calendar-scroll">
+        <div class="gh-calendar" role="img" aria-label="52-week GitHub contribution activity heatmap">
+          <div class="gh-months" aria-hidden="true">
+            {months.map((m) => (
+              <span style={`grid-column: ${m.col} / span ${Math.min(4, 53 - m.col)}`}>{m.label}</span>
+            ))}
+          </div>
+
+          <div class="gh-calendar__body">
+            <div class="gh-days" aria-hidden="true">
+              <span></span>
+              <span>Mon</span>
+              <span></span>
+              <span>Wed</span>
+              <span></span>
+              <span>Fri</span>
+              <span></span>
+            </div>
+
+            <div class="gh-grid">
+              {weeks.map((week) => (
+                <div class="gh-week">
+                  {week.map((level) => (
+                    <span class="gh-cell" data-level={String(level)}></span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gh-card__foot">
+      <div class="gh-card__pills">
+        <span class="gh-pill gh-pill--muted">GitHub GraphQL</span>
+        <span class="gh-pill gh-pill--live">
+          <span class="gh-pill__dot" aria-hidden="true"></span>
+          {statusLabel}
+        </span>
+        <span class="gh-pill gh-pill--muted">{updatedLabel}</span>
+      </div>
+      <p class="gh-card__footnote">
+        Calendar layout is styled for public and anonymised private activity once live GitHub data is connected.
+      </p>
+    </div>
+  </div>
+</div>

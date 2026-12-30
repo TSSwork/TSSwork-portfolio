@@ -4,6 +4,7 @@ import Coast from '../components/Coast.astro';
 import RadioHills from '../components/RadioHills.astro';
 import Icon from '../components/Icon.astro';
 import MockupFrame from '../components/MockupFrame.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
 import { cv } from '../lib/cvs';
 import { HOME_FAQS, PERSON_ID, SITE_URL } from '../lib/seo';
 
@@ -905,11 +906,39 @@ const timeline = [
     </div>
   </section>
 
-  <!-- Background Timeline & Role CVs -->
+  <!-- About, GitHub Activity & Timeline -->
   <section class="journey" id="journey">
     <div class="wrap journey__grid">
-      <div>
-        <h2>Background</h2>
+      <div class="about-col">
+        <h2>About</h2>
+
+        <div class="about-bio">
+          <p class="about-bio__lead">
+            I’m Teshan — a full-stack engineer at Think Tank Technologies and an Electronics &amp; IT
+            Honours undergraduate at the University of Colombo.
+          </p>
+          <p>
+            Most weeks I split my time between shipping commercial software for real teams and building
+            hardware in the physics lab. What I enjoy most is staying close to the actual problem: sitting
+            with greenhouse crews during training to see where a screen slows them down, writing a native
+            desktop POS when a browser can’t talk to a receipt printer, or keeping an AI retrieval pipeline
+            running cleanly on a tight shared-VPS budget.
+          </p>
+          <p>
+            Having one foot in software and the other in electronics has shaped how I engineer. Whether
+            I’m hardening a Linux server over bare SSH, designing a PostgreSQL schema, or routing a 433 MHz
+            receiver board in KiCad, I care about one thing — does it hold up when real people rely on it?
+          </p>
+        </div>
+
+        <GitHubActivity />
+      </div>
+
+      <div class="timeline-col">
+        <div class="timeline-col__head">
+          <p class="timeline-col__kicker">Timeline</p>
+          <h3>How I got here</h3>
+        </div>
 
         <div class="timeline">
           <svg class="timeline__svg" viewBox="0 0 12 400" preserveAspectRatio="none" aria-hidden="true">
@@ -934,35 +963,6 @@ const timeline = [
           ))}
         </div>
       </div>
-
-      <aside class="cv-col" id="cv">
-        <h3>Curriculum vitae</h3>
-        <p>One focused 2-page PDF covering my current full-stack work alongside applied AI and forward-deployed delivery.</p>
-
-        <div class="cv-list">
-          <a
-            class="cv-row"
-            href={cv.href}
-            target="_blank"
-            rel="noreferrer"
-            data-track="cv_download"
-            data-label={cv.label}
-          >
-            <div>
-              <strong>{cv.title}</strong>
-              <span>{cv.subtitle}</span>
-            </div>
-            <span class="cv-row__pdf">PDF <Icon name="out" /></span>
-          </a>
-        </div>
-
-        <p class="edu-note">
-          <strong>University of Colombo</strong> — BSc (Hons) in Electronics &amp; Information
-          Technology, Department of Physics, Faculty of Science (Jul 2023 – Present). Selected from
-          the 3-year Physical Sciences stream into the 4-year Honours specialization by credit
-          standing.
-        </p>
-      </aside>
     </div>
   </section>
 
