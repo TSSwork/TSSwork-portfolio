@@ -5,9 +5,9 @@ role: Sole full-stack developer, Think Tank Technologies
 year: 2024–2025
 scope: 126 commits, 25 migrations and 30 controllers.
 stack:
-  Backend: ["Laravel"]
-  Database: ["MySQL"]
-  Frontend: ["React", "TypeScript"]
+  Manage carts and wishlists: ["Laravel"]
+  Link staff to branches: ["MySQL"]
+  Filter products by price: ["React", "TypeScript"]
 summary: I connected a React storefront to Laravel so shoppers can filter by price and save products. Branch staff manage listings and attendance separately.
 mockup: browser
 address: momo.lk · multi-store marketplace

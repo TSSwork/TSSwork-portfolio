@@ -5,8 +5,8 @@ role: Hospitality website developer
 year: '2025'
 scope: Property pages and a dedicated photo gallery.
 stack:
-  Frontend: ["Next.js", "TypeScript"]
-  Styling: ["Tailwind CSS"]
+  Build the photo gallery: ["Next.js", "TypeScript"]
+  Adapt layouts to the screen: ["Tailwind CSS"]
 summary: I gave the lakeside hotel's photo collection its own page in Next.js so visitors can explore the rooms and river deck without loading every photo on arrival.
 mockup: mat
 address: lake-life-kantha · ambalangoda

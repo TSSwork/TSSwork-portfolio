@@ -5,9 +5,9 @@ role: Backend developer
 year: '2025'
 scope: Separate user and device services.
 stack:
-  Services: ["Java", "Spring Boot"]
-  Database: ["MySQL"]
-  Environment: ["Docker Compose"]
+  Separate accounts and devices: ["Java", "Spring Boot"]
+  Store household records: ["MySQL"]
+  Run the database locally: ["Docker Compose"]
 summary: I used Spring Boot to explore how an energy tracker links household devices to the accounts that own them.
 mockup: mat
 address: home-energy-tracker · Spring Boot

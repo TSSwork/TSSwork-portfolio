@@ -5,8 +5,8 @@ role: University lab work, PH 3039
 year: '2026'
 scope: A pulse test and a sweep from 100 Hz to 100 kHz.
 stack:
-  Automation: ["Python", "SCPI"]
-  Equipment: ["Keysight instruments"]
+  Control the frequency sweep: ["Python", "SCPI"]
+  Capture the response: ["Keysight instruments"]
 summary: I used Python to measure how a Chebyshev filter responds to a pulse and to a frequency sweep from 100 Hz to 100 kHz.
 mockup: hardware
 address: ph3039 · chebyshev bode & daq sweep

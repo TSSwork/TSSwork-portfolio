@@ -5,10 +5,10 @@ role: Full-stack developer
 year: '2025'
 scope: Checks for exam overlaps, room capacity and gaps between exams.
 stack:
-  Backend: ["Express"]
-  Frontend: ["React"]
-  Storage: ["SQL"]
-  Environment: ["Docker Compose"]
+  Check for exam clashes: ["Express"]
+  Show schedule conflicts: ["React"]
+  Read exam and room records: ["SQL"]
+  Run the services together: ["Docker Compose"]
 summary: My Express backend checks for exam clashes, rooms that are too small and exams too close together. The React interface shows each conflict.
 mockup: browser
 address: uniadmin-pro · exam clash resolver

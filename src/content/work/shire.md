@@ -5,9 +5,9 @@ role: Primary engineer and backend architect, Think Tank Technologies
 year: '2025'
 scope: 129 commits. I moved the backend from Fastify to NestJS.
 stack:
-  Backend: ["NestJS", "TypeScript"]
-  Calls: ["WebRTC"]
-  Frontend: ["React"]
+  Separate real-time services: ["NestJS", "TypeScript"]
+  Connect nearby teammates: ["WebRTC"]
+  Display the shared office: ["React"]
 summary: Walking up to a colleague in our virtual office starts a conversation. I moved the backend to NestJS as we added calls and a shared whiteboard.
 mockup: browser
 address: shire · 2d multiplayer virtual office

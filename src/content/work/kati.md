@@ -5,10 +5,10 @@ role: Firmware and CAD contributor, University of Colombo team
 year: '2026'
 scope: I made 15 commits. The team checked the chassis under a 3g load.
 stack:
-  Controller: ["STM32H743"]
-  Firmware: ["Embedded C/C++"]
-  Vision: ["ESP32-CAM"]
-  Analysis: ["FEA"]
+  Drive the motors: ["STM32H743"]
+  Run the maze logic: ["Embedded C/C++"]
+  Capture camera input: ["ESP32-CAM"]
+  Check chassis stress: ["FEA"]
 summary: I contributed to the C and C++ firmware for our maze robot. An STM32H743 controls the motors while an ESP32-CAM handles vision.
 mockup: hardware
 address: KATI · Design 4 'Pocket' · Team Data_LABS

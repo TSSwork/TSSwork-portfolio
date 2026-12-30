@@ -5,9 +5,9 @@ role: Sole full-stack developer, Think Tank Technologies
 year: 2024–2025
 scope: 70 commits, 49 migrations and 42 controllers.
 stack:
-  Backend: ["Laravel"]
-  Frontend: ["React"]
-  Invoices: ["DomPDF"]
+  Handle enquiries before a sale: ["Laravel"]
+  Show products and certificates: ["React"]
+  Generate invoices: ["DomPDF"]
 summary: Buyers can ask about certificates or quantity discounts before placing an order. I kept those conversations independent of invoices in Laravel.
 mockup: browser
 address: exportly · b2b export marketplace

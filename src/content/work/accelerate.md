@@ -5,9 +5,9 @@ role: Sole full-stack developer, Think Tank Technologies
 year: '2025'
 scope: 82 commits. Live currency conversion for tuition fees.
 stack:
-  Backend: ["Laravel"]
-  Frontend: ["React"]
-  Sign-in: ["Google OAuth"]
+  Serve programme results: ["Laravel"]
+  Compare tuition fees: ["React"]
+  Sign in with Google: ["Google OAuth"]
 summary: Students can start with a subject or a country. I added live currency conversion so they can compare tuition fees across destinations.
 mockup: browser
 address: accelerate · university programme directory

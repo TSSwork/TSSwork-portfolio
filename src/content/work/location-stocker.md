@@ -5,10 +5,10 @@ role: Sole full-stack developer, Think Tank Technologies
 year: 2024–2025
 scope: 417 commits, 51 migrations and 39 controllers.
 stack:
-  Backend: ["Laravel"]
-  Database: ["MySQL"]
-  Frontend: ["React"]
-  Queues: ["Redis"]
+  Manage location records: ["Laravel"]
+  Store the photo catalogue: ["MySQL"]
+  Select photos for clients: ["React"]
+  Queue background work: ["Redis"]
 summary: Film scouts can upload 100 photos at once, filter locations by city and send clients a PDF shortlist. I built the React interface and Laravel backend.
 mockup: browser
 address: locationstocker.com · laravel + react + redis

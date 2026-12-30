@@ -5,9 +5,9 @@ role: Independent developer
 year: '2026'
 scope: 12 CPU cores and a rolling minute of measurements.
 stack:
-  Language: ["Rust"]
-  Display: ["Ratatui"]
-  Measurements: ["sysinfo"]
+  Build the terminal app: ["Rust"]
+  Plot a minute of history: ["Ratatui"]
+  Read process statistics: ["sysinfo"]
 summary: A minute of CPU history stays visible beside a sortable process list in this Rust terminal monitor. I used Ratatui to draw the charts.
 mockup: terminal
 address: monitor_rattatui · fedora linux

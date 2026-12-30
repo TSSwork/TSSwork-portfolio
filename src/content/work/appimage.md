@@ -5,8 +5,8 @@ role: Independent developer
 year: '2025'
 scope: Installation, updates and removal without root access.
 stack:
-  Scripting: ["Bash"]
-  Platform: ["Fedora", "Linux"]
+  Register desktop entries: ["Bash"]
+  Install without root: ["Fedora", "Linux"]
 summary: My Bash tool registers AppImages in the Linux desktop launcher and tracks which files to remove on uninstall. It runs without root access.
 mockup: terminal
 address: appimage-manager · bash · fedora/linux

@@ -5,10 +5,10 @@ role: Independent developer
 year: '2026'
 scope: Four containers for collection, storage, search and web access.
 stack:
-  Collection: ["Playwright"]
-  Backend: ["Go", "PostgreSQL"]
-  Search: ["Typesense"]
-  Deployment: ["Podman", "Caddy"]
+  Collect shelf prices: ["Playwright"]
+  Compare prices by unit: ["Go", "PostgreSQL"]
+  Find products across shops: ["Typesense"]
+  Run and route the services: ["Podman", "Caddy"]
 summary: I used Playwright to collect prices from Sri Lankan supermarkets. My Go service converts pack sizes so shoppers can compare prices per kilogram or litre.
 mockup: browser
 address: mila.lk · go + typesense + podman

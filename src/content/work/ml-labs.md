@@ -5,8 +5,8 @@ role: PH 3022 coursework, University of Colombo
 year: 2025–2026
 scope: Supervised learning, language processing and recurrent networks.
 stack:
-  Notebooks: ["Python", "Jupyter"]
-  Course topics: ["NLP", "RNNs"]
+  Inspect model inputs: ["Python", "Jupyter"]
+  Study sequences of words: ["NLP", "RNNs"]
 summary: I used Jupyter notebooks to inspect how Python models represent their inputs, including how recurrent networks handle sequences.
 mockup: mat
 address: ml-labs · neural networks & nlp

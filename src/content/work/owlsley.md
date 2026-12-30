@@ -5,8 +5,8 @@ role: Web and mobile developer
 year: 2025–2026
 scope: An administration panel and a mobile app with a shared backend.
 stack:
-  Mobile: ["React Native", "Expo"]
-  Administration: ["Laravel", "Inertia"]
+  Build phone forms: ["React Native", "Expo"]
+  Manage records on the web: ["Laravel", "Inertia"]
 summary: I connected a React Native app and an Inertia administration panel to the same Laravel backend. Each has its own forms and navigation.
 mockup: mat
 address: owlsley · web + mobile

@@ -5,9 +5,9 @@ role: Systems programming, CodeCrafters exercise
 year: '2025'
 scope: A local HTTP/1.1 server built on a TCP listener.
 stack:
-  Server: ["Rust"]
-  Transport: ["TCP"]
-  Protocol: ["HTTP/1.1"]
+  Write the listener: ["Rust"]
+  Accept local connections: ["TCP"]
+  Format the response: ["HTTP/1.1"]
 summary: I wrote a TCP listener in Rust to see what a browser receives. It sends a minimal HTTP/1.1 response and keeps listening after connection errors.
 mockup: terminal
 address: rust-http-server · std::net::TcpListener

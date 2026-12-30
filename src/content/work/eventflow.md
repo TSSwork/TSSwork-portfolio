@@ -5,9 +5,9 @@ role: Backend developer
 year: '2025'
 scope: One gateway and an authentication service connected through Kafka.
 stack:
-  Services: ["NestJS"]
-  Messaging: ["KafkaJS"]
-  Environment: ["Docker"]
+  Build the gateway and auth service: ["NestJS"]
+  Send events between services: ["KafkaJS"]
+  Run the broker locally: ["Docker"]
 summary: I ran a Kafka broker in Docker to trace messages between a NestJS gateway and an authentication service.
 mockup: mat
 address: eventflow · kafka microservices

@@ -5,8 +5,8 @@ role: Mobile developer
 year: '2025'
 scope: A signed Android APK.
 stack:
-  Mobile: ["React Native", "Expo"]
-  Android: ["Kotlin"]
+  Record and review spending: ["React Native", "Expo"]
+  Configure the Android build: ["Kotlin"]
 summary: I built a React Native expense tracker and used Expo to package it for Android. Users can record a payment and review their spending in the same app.
 mockup: mat
 address: cashpal · offline sms expense parser

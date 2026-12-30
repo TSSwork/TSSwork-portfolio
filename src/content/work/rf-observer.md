@@ -5,9 +5,9 @@ role: Independent hardware and software developer
 year: 2025–2026
 scope: A custom receiver board, embedded firmware and two desktop apps.
 stack:
-  Firmware: ["Embedded C", "ATmega328P"]
-  Board design: ["KiCad"]
-  Desktop apps: ["Rust", "egui", "C#", "Avalonia"]
+  Time incoming pulses: ["Embedded C", "ATmega328P"]
+  Lay out the receiver board: ["KiCad"]
+  Plot the serial readings: ["Rust", "egui", "C#", "Avalonia"]
 summary: I designed a 433 MHz receiver in KiCad and built desktop apps in Rust and C# to plot the pulses as they arrived.
 mockup: hardware
 address: RF Observer · /dev/ttyUSB0 · 433 MHz

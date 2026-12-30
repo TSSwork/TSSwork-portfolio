@@ -5,10 +5,10 @@ role: Primary engineer and acting tech lead, Think Tank Technologies
 year: 2024–2025
 scope: Over 600 commits, 190 database migrations and 91 Pest tests.
 stack:
-  Backend: ["Laravel"]
-  Database: ["MySQL"]
-  Frontend: ["React", "TypeScript"]
-  Queues: ["Redis"]
+  Record harvest corrections: ["Laravel"]
+  Keep earlier quantities: ["MySQL"]
+  Build screens for the crew: ["React", "TypeScript"]
+  Queue background jobs: ["Redis"]
 summary: I went to train the greenhouse crew a month after we started. Their questions changed the next five months of work, including how we recorded harvest corrections.
 mockup: browser
 address: greenhouse-saas · laravel + react + redis

@@ -5,10 +5,10 @@ role: AI architect and full-stack lead, Think Tank Technologies
 year: 2025–2026
 scope: 274 commits and 85 automated tests.
 stack:
-  Backend: ["Laravel", "Reverb"]
-  Interface: ["React", "TypeScript"]
-  Retrieval: ["PostgreSQL", "pgvector"]
-  Embeddings: ["Ollama"]
+  Hand off live chats: ["Laravel", "Reverb"]
+  Build the agent console: ["React", "TypeScript"]
+  Find relevant passages: ["PostgreSQL", "pgvector"]
+  Embed documents locally: ["Ollama"]
 summary: I used pgvector to select passages for a support assistant that answers in English, Sinhala and Tamil. Local embeddings kept costs down on a shared server.
 mockup: browser
 address: chatbot.momo.lk · trilingual rag + mcp

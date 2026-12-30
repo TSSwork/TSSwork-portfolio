@@ -5,9 +5,9 @@ role: Statistical modelling project, University of Colombo
 year: 2025–2026
 scope: 72 commits across two statistical studies.
 stack:
-  Analysis: ["Python"]
-  Charts: ["Streamlit"]
-  Reports: ["Typst"]
+  Compare regional data: ["Python"]
+  Explore rainfall and prices: ["Streamlit"]
+  Generate written reports: ["Typst"]
 summary: I used Streamlit to explore regional dengue reports and compare rainfall with wholesale vegetable prices. Typst generates a report for each study.
 mockup: browser
 address: statistical-storyboards · python + streamlit

@@ -5,10 +5,10 @@ role: CAD and fabrication team member, University of Colombo
 year: '2026'
 scope: 15 CAD revisions and 89 printable parts for SLIoT.
 stack:
-  Design: ["Parametric CAD"]
-  Print setup: ["OrcaSlicer"]
-  Material: ["PETG"]
-  Viewer: ["WebGL"]
+  Check fork clearance: ["Parametric CAD"]
+  Prepare print jobs: ["OrcaSlicer"]
+  Print the parts: ["PETG"]
+  Review 15 revisions: ["WebGL"]
 summary: We checked a shelf-climbing robot's 240 mm fork reach in CAD. I helped design the assembly and prepared PETG parts for printing.
 mockup: hardware
 address: RackLift 5 · Stage 15 WebGL CAD Timeline

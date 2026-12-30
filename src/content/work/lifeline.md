@@ -5,9 +5,9 @@ role: Full-stack developer
 year: '2025'
 scope: Incident reports in English, Sinhala and Tamil.
 stack:
-  Frontend: ["Next.js", "TypeScript"]
-  Storage: ["SQL"]
-  Data fetching: ["TanStack Query"]
+  Show verification status: ["Next.js", "TypeScript"]
+  Store incident reports: ["SQL"]
+  Refresh the community feed: ["TanStack Query"]
 summary: My Next.js prototype shows which incident reports in a live community feed still need verification.
 mockup: browser
 address: lifeline · emergency sos intake

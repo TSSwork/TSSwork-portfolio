@@ -5,9 +5,9 @@ role: Sole full-stack developer, Think Tank Technologies
 year: 2024–2025
 scope: 80 commits. PDF invoices remain available for archived records.
 stack:
-  Backend: ["Laravel"]
-  Frontend: ["React"]
-  Process manager: ["PM2"]
+  Recover archived billing data: ["Laravel"]
+  Edit customers and invoices: ["React"]
+  Manage app processes: ["PM2"]
 summary: I changed the Laravel invoice generator so staff can reprint a bill after they archive the customer's record.
 mockup: browser
 address: nirmali-invoicy · billing & pdf engine

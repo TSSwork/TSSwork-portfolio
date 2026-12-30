@@ -5,9 +5,9 @@ role: Systems and provisioning co-lead, SENTINEL-RAT
 year: 2025–2026
 scope: Setup and diagnostics for a field camera with a German university partner.
 stack:
-  Hardware: ["Raspberry Pi 4"]
-  System: ["Linux"]
-  Software: ["Go"]
+  Run the field camera: ["Raspberry Pi 4"]
+  Boot without a monitor: ["Linux"]
+  Build setup utilities: ["Go"]
 summary: We built a browser console with a German university partner so researchers can test a Raspberry Pi field camera without attaching a keyboard or monitor.
 mockup: browser
 address: rodentcam.local · raspberry pi 4 diagnostics

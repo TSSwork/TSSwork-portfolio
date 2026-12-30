@@ -1,0 +1,29 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+// Compact line drawings for the tools and kinds of work in the portfolio.
+const marks: [RegExp, string, string][] = [
+  [/laravel|php/i, '#ed5547', 'M3 5l5-2 4 2v6l5-3 4 2v6L11 22 3 17Z M3 5l5 3 4-3M8 8v7l4-4m-4 4 4 2 9-7m-9 7v5'],
+  [/react/i, '#14b8df', 'M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0 M1 12a11 4 0 1 0 22 0 11 4 0 1 0-22 0 M6.5 2.5a11 4 60 1 0 11 19 11 4 60 1 0-11-19 M17.5 2.5a11 4 120 1 0-11 19 11 4 120 1 0 11-19'],
+  [/sql|schema|prisma|database|storage|records/i, '#388fce', 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
+  [/redis|queue|kafka|stack|rag|retriev|chunk/i, '#ed624e', 'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5'],
+  [/github|git |ci\/cd|liquibase|routing|version|release/i, '#ee7952', 'M5 7a2 2 0 1 0 0-4 2 2 0 1 0 0 4v10m0 4a2 2 0 1 0 0-4 2 2 0 1 0 0 4M18 7a2 2 0 1 0 0-4 2 2 0 1 0 0 4c0 8-13 3-13 10'],
+  [/python|analysis|streamlit|eval|diagnos|test|pest|oscillo|sysinfo/i, '#d59a31', 'M2 13h5l3-9 4 16 3-9 2 2h3'],
+  [/docker|podman|container/i, '#228ee2', 'M2 12h16l3-2q0 10-11 10-7 0-8-8ZM5 12V8h12v4M9 12V4h4v8M9 4h4'],
+  [/^go$/i, '#18a5d1', 'M1 8h8M3 12h4m-6 4h7m13-7a6 6 0 1 0 0 6v-3h-5'],
+  [/node|nest|express/i, '#61ac5c', 'M12 2l9 5v10l-9 5-9-5V7ZM8 16V8l8 8V8'],
+  [/inertia/i, '#997cdf', 'M3 5l7 7-7 7h6l7-7-7-7Zm11 0 7 7-7 7'],
+  [/tailwind/i, '#1aaace', 'M2 11q4-7 10-3t10-3M2 18q4-7 10-3t10-3'],
+  [/java|spring/i, '#62aa59', 'M20 3C18 7 4 2 4 14a7 7 0 0 0 9 6c8-2 9-11 7-17ZM3 21q4-6 13-10'],
+  [/cli\b|linux|bash|terminal|rust|ssh|pm2/i, '#dc9c52', 'M2 4h20v16H2ZM6 9l3 3-3 3m6 0h5'],
+  [/client|training|mentoring|sales|mediation|handoff|language|nlp|human|teams/i, '#d57498', 'M3 4h14v11H9l-5 4v-4H3ZM17 9h4v11l-4-3h-4M7 8h6m-6 3h3'],
+  [/esp|kicad|arduino|stm|raspberry|embedded|hardware|tinyml|xiao|as5600|ssd1306/i, '#35ac92', 'M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3'],
+  [/cad|3d|orca|petg|fea|webgl/i, '#328dce', 'M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10'],
+  [/rest|websocket|mcp|server|api|ollama|llm|model|memory|network|webrtc|http|tcp/i, '#498bda', 'M3 4h18v6H3ZM3 14h18v6H3ZM7 7h2m-2 10h2m5-10h3m-3 10h3'],
+  [/cost|budget|token|cloud|azure|caddy|nginx|tls|triage|oauth/i, '#21a190', 'M12 2l8 4v6q-1 7-8 10-7-3-8-10V6Zm-4 9 3 3 5-5'],
+  [/.*/, '#9674d8', 'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18'],
+];
+const [, ink, path] = marks.find(([pattern]) => pattern.test(label))!;
+---
+<svg class="skill-mark" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+  stroke={ink} stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d={path}/></svg>

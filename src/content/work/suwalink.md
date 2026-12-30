@@ -5,10 +5,10 @@ role: Team lead, architect and developer, University of Colombo
 year: '2025'
 scope: Best Project in our course. I wrote 146 of 227 commits. The team built over 120 automated tests.
 stack:
-  Backend: ["Java", "Spring Boot"]
-  Database: ["MySQL", "Liquibase"]
-  Frontend: ["React", "TypeScript"]
-  Deployment: ["Docker", "Caddy"]
+  Process prescription requests: ["Java", "Spring Boot"]
+  Version the pharmacy schema: ["MySQL", "Liquibase"]
+  Compare pharmacy replies: ["React", "TypeScript"]
+  Serve the app over HTTPS: ["Docker", "Caddy"]
 summary: A professor had to call pharmacies one by one to find a medicine. We built SuwaLink so patients can send one request to nearby pharmacies, compare prices and reserve a pickup.
 mockup: browser
 address: suwalink.lk · spring boot + react + caddy

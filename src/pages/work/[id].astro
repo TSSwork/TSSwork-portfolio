@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import SkillMark from '../../components/SkillMark.astro';
 import Icon from '../../components/Icon.astro';
 import MockupFrame from '../../components/MockupFrame.astro';
 import type { Slide } from '../../components/MockupFrame.astro';
@@ -163,7 +164,7 @@ const articleJsonLd: Record<string, unknown>[] = [
       <dl class="tech-groups" aria-label="Technology by purpose">
         {Object.entries(stack).map(([purpose, tools]) => (
           <div class="spec-cell">
-            <dt>{purpose}</dt>
+            <dt><SkillMark label={tools[0]} />{purpose}</dt>
             <dd class="tag-links">
               {tools.map((tool, index) => (
                 <><a href={`/archive/?q=${encodeURIComponent(tool)}`}>{tool}</a>{index < tools.length - 1 && ', '}</>

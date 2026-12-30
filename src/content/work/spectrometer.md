@@ -5,10 +5,10 @@ role: Hardware and software lead, University of Colombo
 year: '2026'
 scope: 50 commits and 11 printable parts. The baseplate weighs 24.1% less.
 stack:
-  Design: ["Parametric CAD"]
-  Controller: ["Arduino"]
-  Angle sensor: ["AS5600"]
-  Interface: ["Python"]
+  Align the optical parts: ["Parametric CAD"]
+  Read the photocells: ["Arduino"]
+  Measure rotation: ["AS5600"]
+  Plot the spectrum: ["Python"]
 summary: I designed 11 parts that fit together without glue and wrote Arduino firmware to read the instrument's angle sensor and photocells.
 mockup: hardware
 address: Mini-Spectrometer · FreeCAD + Arduino + Python

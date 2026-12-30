@@ -5,9 +5,9 @@ role: Programme data and web development
 year: '2025'
 scope: A course collector and a searchable programme directory.
 stack:
-  Collection: ["Python", "Scrapy"]
-  Backend: ["Laravel"]
-  Frontend: ["React"]
+  Collect programme details: ["Python", "Scrapy"]
+  Serve directory searches: ["Laravel"]
+  Display course results: ["React"]
 summary: I used Scrapy to collect university programme details. A Laravel API lets the React directory search those records.
 mockup: mat
 address: unisage · scrapy + laravel directory

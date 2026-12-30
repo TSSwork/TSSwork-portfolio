@@ -5,9 +5,9 @@ role: Embedded machine learning lab, University of Colombo
 year: '2026'
 scope: Two spoken commands on a microcontroller.
 stack:
-  Training: ["Edge Impulse", "Python"]
-  Firmware: ["C++"]
-  Board: ["Seeed XIAO"]
+  Train the audio classifier: ["Edge Impulse", "Python"]
+  Run keyword detection: ["C++"]
+  Test commands on the device: ["Seeed XIAO"]
 summary: I trained a network in Edge Impulse to recognise "on" and "off", then reduced its size so it could run on a Seeed Studio XIAO.
 mockup: mat
 address: tinyml · seeed studio xiao
