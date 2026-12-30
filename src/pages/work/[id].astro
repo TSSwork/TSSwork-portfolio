@@ -237,9 +237,29 @@ const articleJsonLd: Record<string, unknown>[] = [
     )}
 
     <nav class="case-nav" aria-label="Project navigation">
-      <a href={`/work/${prev.id}/`}>← {prev.data.title}</a>
-      <a href="/archive/">All 33 projects</a>
-      <a href={`/work/${next.id}/`}>{next.data.title} →</a>
+      <a class="case-nav__btn case-nav__btn--prev" href={`/work/${prev.id}/`}>
+        <span class="case-nav__icon" aria-hidden="true">
+          <Icon name="arrow" size={17} />
+        </span>
+        <span class="case-nav__text">
+          <span class="case-nav__kicker">Previous</span>
+          <span class="case-nav__title">{prev.data.title}</span>
+        </span>
+      </a>
+
+      <a class="btn btn--primary case-nav__all" href="/archive/">
+        All 33 projects
+      </a>
+
+      <a class="case-nav__btn case-nav__btn--next" href={`/work/${next.id}/`}>
+        <span class="case-nav__text">
+          <span class="case-nav__kicker">Next</span>
+          <span class="case-nav__title">{next.data.title}</span>
+        </span>
+        <span class="case-nav__icon" aria-hidden="true">
+          <Icon name="arrow" size={17} />
+        </span>
+      </a>
     </nav>
   </article>
 </Site>
