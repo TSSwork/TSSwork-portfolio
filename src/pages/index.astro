@@ -77,57 +77,168 @@ const tracks = [
     id: 'fullstack',
     label: 'Full-Stack',
     summary:
-      'Backend-strong full-stack engineer owning schemas, REST and WebSocket APIs, React/TypeScript interfaces, and bare-SSH Linux deployments across commercial startup products.',
+      'Backend-strong full-stack engineer owning database schemas, REST and WebSocket APIs, React/TypeScript interfaces, and Linux production deploys across commercial SaaS products.',
     points: [
-      'Greenhouse farm SaaS: 600+ commits, 190+ migrations, and 91 Pest tests in Laravel, React/TS, MySQL, and Redis.',
-      'Sole full-stack developer on five shipped products: Location Stocker (417), MoMo (126), Accelerate (82), Nirmali (80), and Exportly (70).',
-      'Built ZenPOS C#/.NET 8 Avalonia desktop client (62 commits) against the existing Laravel /api/v1 backend and repaired web CI/CD.',
-      'SuwaLink Best Project winner: 146 of 227 commits, 120+ tests, Excalidraw architecture, Spring Boot, React, and Docker/Caddy.',
+      {
+        lead: 'Greenhouse farm SaaS',
+        detail: '600+ commits, 190+ migrations, and 91 Pest tests in Laravel, React/TypeScript, MySQL, and Redis.',
+      },
+      {
+        lead: 'Five solo commercial builds',
+        detail: 'Shipped Location Stocker (417 commits), MoMo (126), Accelerate (82), Nirmali (80), and Exportly (70) end-to-end alone.',
+      },
+      {
+        lead: 'ZenPOS desktop client',
+        detail: 'Delivered a C#/.NET 8 Avalonia POS app (62 commits) against the existing Laravel /api/v1 backend and fixed web CI/CD.',
+      },
+      {
+        lead: 'SuwaLink (Best Project)',
+        detail: 'Led architecture and 146 of 227 commits across Spring Boot, Liquibase, React, 120+ tests, and Docker/Caddy.',
+      },
     ],
-    tools:
-      'PHP (Laravel, Reverb, Pest), React, TypeScript, Java (Spring Boot, Liquibase), C# (.NET 8/10, Avalonia), Node.js (NestJS), Go, Rust, PostgreSQL, MySQL, Redis.',
+    mastered: [
+      'Laravel & PHP',
+      'React & TypeScript',
+      'PostgreSQL & MySQL',
+      'Redis & Queues',
+      'REST & WebSockets',
+      'Schema & System Design',
+    ],
+    skills: [
+      'Java (Spring Boot)',
+      'Liquibase',
+      'C# (.NET 8/10, Avalonia)',
+      'Node.js & NestJS',
+      'Go',
+      'Rust',
+      'Pest & JUnit',
+      'Inertia.js',
+      'Tailwind CSS',
+    ],
   },
   {
     id: 'fde',
     label: 'Forward-Deployed',
     summary:
-      'Works directly with founders, sales teams, and frontline staff—uncovering workflow gaps during training, pushing back with technical evidence, and shipping practical workarounds.',
+      'Works directly with founders, sales teams, and frontline staff—uncovering workflow gaps during onsite training, pushing back with evidence, and shipping practical fixes.',
     points: [
-      'Led onsite farm-worker training on Greenhouse; mediated owner–staff gaps and redesigned the UX twice across a 6-month rollout.',
-      'Unblocked stalled retail adoption by shipping ZenPOS desktop when browser print sandboxes could not drive receipt printers directly.',
-      'Supported technical pre-sales and client discovery across products while mentoring Node.js interns and administering the GitHub org.',
-      'Co-built headless Raspberry Pi 4 field provisioning and browser diagnostics for RodentCam with a German university research partner.',
+      {
+        lead: 'Onsite farm rollout',
+        detail: 'Trained Greenhouse workers directly, mediated gaps between management and staff, and redesigned the UX twice over 6 months.',
+      },
+      {
+        lead: 'Unblocked retail adoption',
+        detail: 'Built the native ZenPOS desktop app when browser print sandboxes stopped a customer from printing receipts.',
+      },
+      {
+        lead: 'Pre-sales & team ownership',
+        detail: 'Joined client discovery calls alongside sales, administered the company GitHub organization, and mentored Node.js interns.',
+      },
+      {
+        lead: 'Field research hardware',
+        detail: 'Co-built headless Raspberry Pi 4 provisioning and browser diagnostics for RodentCam with a German university partner.',
+      },
     ],
-    tools:
-      'Client discovery, onsite user training, stakeholder mediation, technical pre-sales, hardware workarounds, production triage, GitHub organization administration, intern mentoring.',
+    mastered: [
+      'Client Discovery',
+      'Onsite User Training',
+      'Stakeholder Mediation',
+      'Technical Pre-Sales',
+      'Production Triage',
+      'Rapid Unblocking',
+    ],
+    skills: [
+      'Workflow Redesign',
+      'Hardware Workarounds',
+      'GitHub Org Admin',
+      'Intern Mentoring',
+      'Architecture Mediation',
+      'Release Coordination',
+      'Field Diagnostics',
+    ],
   },
   {
     id: 'ai',
     label: 'Applied AI',
     summary:
-      'Engineers retrieval pipelines, hybrid LLM routers, local embeddings, and custom MCP integrations built to stay reliable within tight token budgets and shared-VPS RAM limits.',
+      'Engineers retrieval pipelines, hybrid LLM routers, local embeddings, and custom MCP tools designed to stay accurate within tight token budgets and shared-VPS memory limits.',
     points: [
-      'Architected Casette AI (274 commits, 85 tests): manual RAG over PostgreSQL pgvector with compact token budgeting tuned for free-tier models.',
-      'Built hybrid free-first / paid-fallback model routing and an admin Ollama keep-alive RAM toggle so embeddings never starve web workers.',
-      'Shipped English, Sinhala, and Tamil support, Reverb WebSocket live human handoff, WordPress embed widget, and custom MCP integrations.',
-      'Extended university ML coursework (neural networks, NLP, RNNs, Python) to TinyML on-device audio keyword spotting on Seeed XIAO.',
+      {
+        lead: 'Manual pgvector RAG',
+        detail: 'Built Casette AI (274 commits, 85 tests) from scratch over PostgreSQL pgvector with compact chunking tuned for free-tier models.',
+      },
+      {
+        lead: 'Cost-aware routing & RAM control',
+        detail: 'Shipped free-first / paid-fallback LLM routing plus an admin Ollama keep-alive toggle so embeddings never starve web workers.',
+      },
+      {
+        lead: 'Production channels & MCP',
+        detail: 'Added English, Sinhala, and Tamil support, Reverb WebSocket human handoff, a WordPress embed widget, and custom MCP servers.',
+      },
+      {
+        lead: 'On-device & applied ML',
+        detail: 'Extended university neural network and NLP coursework into TinyML keyword spotting on Seeed XIAO and Python/Streamlit analysis.',
+      },
     ],
-    tools:
-      'Manual RAG, PostgreSQL pgvector, Ollama local embeddings, hybrid LLM routing, custom MCP servers, Laravel Reverb, TinyML (Edge Impulse), Python, Streamlit.',
+    mastered: [
+      'Manual RAG Pipelines',
+      'PostgreSQL pgvector',
+      'Hybrid LLM Routing',
+      'Token Cost Budgeting',
+      'Ollama Local Embeddings',
+      'Custom MCP Servers',
+    ],
+    skills: [
+      'Laravel Reverb Handoff',
+      'Multilingual NLP (EN / SI / TA)',
+      'Shared-VPS Memory Tuning',
+      'Prompt & Eval Tuning',
+      'Python',
+      'TinyML (Edge Impulse)',
+      'Streamlit',
+    ],
   },
   {
     id: 'edge',
     label: 'Hardware & DevOps',
     summary:
-      'Handles company production infrastructure solo from bare SSH alongside University of Colombo Honours work spanning custom KiCad PCBs, AVR/STM32 firmware, and 3D-printed robotics.',
+      'Runs company production servers solo from bare SSH alongside University of Colombo Honours work covering custom KiCad PCBs, AVR/STM32 firmware, and 3D-printed robotics.',
     points: [
-      'Configured production servers across company projects from bare SSH: Linux hardening, Caddy/Nginx TLS, Docker, Podman, queues, and GitHub Actions CI/CD.',
-      'Designed custom ATmega328P 433 MHz RF/IMU PCB in KiCad with bare-metal clock/I/O timing and native Rust (egui) and C# (.NET 10) desktop telemetry apps.',
-      'Engineered a topology-optimized 3D-printed Mini-Spectrometer (50 commits) and collaborated on KATI (STM32H743) and RackLift 5 climbing forklift robotics.',
-      'Packaged Mila (Go, PostgreSQL 17, Typesense 27, Playwright, Caddy) into a repeatable multi-container Podman Compose stack.',
+      {
+        lead: 'Solo production infrastructure',
+        detail: 'Hardened Linux VPS servers from bare SSH—Caddy/Nginx TLS, Docker, Podman, background queues, and GitHub Actions CI/CD.',
+      },
+      {
+        lead: 'RF Observer PCB & telemetry',
+        detail: 'Designed a custom ATmega328P 433 MHz receiver PCB in KiCad with bare-metal clock timing and native Rust and C# desktop apps.',
+      },
+      {
+        lead: 'Optics & robotics hardware',
+        detail: 'Engineered a topology-optimized 3D-printed Mini-Spectrometer (50 commits) and collaborated on KATI (STM32H743) and RackLift 5.',
+      },
+      {
+        lead: 'Repeatable container stacks',
+        detail: 'Packaged Mila (Go, PostgreSQL 17, Typesense 27, Playwright, Caddy) into a single reproducible Podman Compose deployment.',
+      },
     ],
-    tools:
-      'Bare-SSH Linux VPS, Docker, Podman, Caddy, Nginx, SSL/TLS, GitHub Actions, Cloudflare, Azure, Embedded C (AVR, STM32, ESP32), Raspberry Pi 4, KiCad PCB, FreeCAD / Fusion 360.',
+    mastered: [
+      'Bare-SSH Linux VPS',
+      'Docker & Podman',
+      'Caddy & Nginx TLS',
+      'GitHub Actions CI/CD',
+      'KiCad PCB Design',
+      'Embedded C (AVR)',
+    ],
+    skills: [
+      'Cloudflare Pages',
+      'Azure',
+      'STM32 & ESP32',
+      'Raspberry Pi 4',
+      'FreeCAD & Fusion 360',
+      '3D Printing (OrcaSlicer)',
+      'Oscilloscope Automation',
+      'Redis Queues',
+    ],
   },
 ];
 
@@ -256,33 +367,39 @@ const timeline = [
             data-track-panel={track.id}
           >
             <div class="track-panel__main">
-              <p>{track.summary}</p>
+              <p class="track-panel__summary">{track.summary}</p>
               <ul class="track-list">
                 {track.points.map((pt) => (
-                  <li>{pt}</li>
+                  <li>
+                    <strong>{pt.lead}</strong> — {pt.detail}
+                  </li>
                 ))}
               </ul>
             </div>
 
-            <div class="track-panel__side">
-              <div class="side-group">
-                <h3><Icon name="tools" size={17} /> Toolkit</h3>
-                <p class="side-tools">{track.tools}</p>
+            <div class="track-panel__skills">
+              <div class="skill-tier">
+                <h3 class="skill-tier__label">
+                  <span class="skill-tier__dot" aria-hidden="true"></span>
+                  Mastered
+                </h3>
+                <ul class="skill-tags skill-tags--mastered">
+                  {track.mastered.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
               </div>
-              <div class="side-cv">
-                <a
-                  class="btn btn--primary cv-action"
-                  href={cv.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track="cv_download"
-                  data-label={track.id}
-                >
-                  <Icon name="file" size={20} />
-                  View CV
-                  <Icon name="out" size={18} />
-                </a>
-                <span>PDF · 2 pages</span>
+
+              <div class="skill-tier">
+                <h3 class="skill-tier__label">
+                  <span class="skill-tier__dot skill-tier__dot--secondary" aria-hidden="true"></span>
+                  Skills &amp; technologies
+                </h3>
+                <ul class="skill-tags skill-tags--supporting">
+                  {track.skills.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
