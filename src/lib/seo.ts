@@ -63,7 +63,7 @@ export const WEBSITE_NODE = {
   url: `${SITE_URL}/`,
   name: 'Teshan Sachintha — Engineering Portfolio',
   description:
-    'Selected work, case studies, and role-tailored CVs of M.W. Teshan Sachintha Sampath across full-stack SaaS, applied AI, DevOps, and embedded hardware.',
+    'Selected work, case studies, and CV of M.W. Teshan Sachintha Sampath across full-stack SaaS, applied AI, DevOps, and embedded hardware.',
   inLanguage: 'en',
   author: { '@id': PERSON_ID },
   publisher: { '@id': PERSON_ID },
@@ -88,7 +88,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Where can hiring teams download Teshan’s CV or get in touch?',
-    a: 'Three role-tailored 2-page PDF CVs (Full-Stack, Forward-Deployed, and Applied AI) are directly downloadable on this site, and Teshan can be reached at teshanss200@gmail.com, github.com/TSSwork, or linkedin.com/in/teshan-sachintha-tsswork.',
+    a: 'Teshan’s 2-page PDF CV (covering full-stack software engineering, applied AI, and forward-deployed delivery) is directly downloadable from the header or CV section, and he can be reached at teshanss200@gmail.com, github.com/TSSwork, or linkedin.com/in/teshan-sachintha-tsswork.',
   },
 ];
 

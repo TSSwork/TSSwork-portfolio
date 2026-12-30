@@ -1,76 +1,41 @@
 ---
 import Icon from './Icon.astro';
-import { cvs } from '../lib/cvs';
+import { cv } from '../lib/cvs';
 ---
 
 <div class="header-actions">
   <div class="action-bar">
-    <button type="button" id="cv-trigger" aria-haspopup="dialog" aria-controls="cv-picker" aria-expanded="false">
-      <Icon name="download" size={17} /> Download CV <Icon name="chevron" size={15} />
-    </button>
-    <a href="#contact"><Icon name="mail" size={17} /> Get in touch</a>
+    <a
+      id="cv-trigger"
+      href={cv.href}
+      download={cv.filename}
+      data-track="cv_download"
+      data-label={cv.label}
+    >
+      <Icon name="download" size={17} /> Download CV
+    </a>
+    <a class="contact-cta" href="#contact"><Icon name="mail" size={17} /> Get in touch</a>
   </div>
-
-  <dialog id="cv-picker" aria-labelledby="cv-title" data-lenis-prevent>
-    <div class="picker-inner">
-      <div class="picker-head">
-        <h2 id="cv-title">Download CV</h2>
-        <button type="button" aria-label="Close CV options"><Icon name="close" size={20} /></button>
-      </div>
-      {cvs.map(({ role, href, label }) => (
-        <a href={href} download data-track="cv_download" data-label={label}>
-          <Icon name="file" size={20} />
-          <span>{role}</span>
-          <Icon name="download" size={18} />
-        </a>
-      ))}
-    </div>
-  </dialog>
 </div>
 
 <script>
   document.addEventListener('astro:page-load', () => {
-    const trigger = document.querySelector<HTMLButtonElement>('#cv-trigger')!;
-    const picker = document.querySelector<HTMLDialogElement>('#cv-picker')!;
-    const actions = trigger.closest<HTMLElement>('.header-actions')!;
-    const mobile = matchMedia('(max-width: 980px)');
-    const events = new AbortController();
-    const { signal } = events;
+    const actions = document.querySelector<HTMLElement>('.header-actions');
+    const contact = document.querySelector('#contact');
+    if (!actions || !contact) return;
 
     const footer = new IntersectionObserver(([entry]) => {
       actions.classList.toggle('at-footer', entry.isIntersecting);
     });
-    footer.observe(document.querySelector('#contact')!);
+    footer.observe(contact);
 
-    trigger.addEventListener('click', () => {
-      if (picker.open) return picker.close();
-      trigger.setAttribute('aria-expanded', 'true');
-      if (mobile.matches) picker.showModal();
-      else picker.show();
-    });
-    picker.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
-    picker.addEventListener('click', (event) => {
-      const target = event.target as Element;
-      if (target === picker || target.closest('button, a')) picker.close();
-    });
-
-    // The desktop dropdown is non-modal. The mobile dialog handles focus and Escape natively.
-    function dismiss(event: Event) {
-      if (!picker.open || mobile.matches) return;
-      const target = event.target as Node;
-      if (!trigger.contains(target) && !picker.contains(target)) picker.close();
-    }
-    document.addEventListener('pointerdown', dismiss, { signal });
-    document.addEventListener('focusin', dismiss, { signal });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && picker.open && !mobile.matches) picker.close();
-    }, { signal });
-    mobile.addEventListener('change', () => picker.close(), { signal });
-    document.addEventListener('astro:before-swap', () => {
-      events.abort();
-      footer.disconnect();
-      picker.close();
-    }, { once: true });
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        footer.disconnect();
+      },
+      { once: true },
+    );
   });
 </script>
 
@@ -87,7 +52,7 @@ import { cvs } from '../lib/cvs';
     white-space: nowrap;
   }
 
-  .action-bar > * {
+  .action-bar > a {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -99,86 +64,27 @@ import { cvs } from '../lib/cvs';
     transition: background-color 160ms, transform 160ms var(--ease);
   }
 
-  .action-bar > a {
+  .action-bar > .contact-cta {
     background: var(--text);
     color: var(--surface);
   }
 
   #cv-trigger {
     background: var(--surface);
-  }
-
-  #cv-trigger[aria-expanded='true'] {
-    background: var(--raised);
-  }
-
-  #cv-trigger :global(svg:last-child) {
-    transition: transform 180ms var(--ease);
-  }
-
-  #cv-trigger[aria-expanded='true'] :global(svg:last-child) {
-    transform: rotate(180deg);
-  }
-
-  #cv-picker {
-    position: absolute;
-    inset: calc(100% + 18px) 0 auto auto;
-    width: 328px;
-    max-width: 100vw;
-    max-height: calc(100dvh - 86px);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--outer);
-    background: var(--glass);
-    backdrop-filter: blur(22px) saturate(125%);
     color: var(--text);
-    box-shadow: var(--lift);
-    overscroll-behavior: contain;
   }
 
-  .picker-inner { padding: var(--inset); }
-  .picker-head, .picker-inner a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 12px;
+  .action-bar > a:active {
+    transform: scale(.97);
   }
-  .picker-head {
-    justify-content: space-between;
-    padding-right: 0;
-  }
-  .picker-head h2 {
-    font: 700 14px/1.4 var(--sans);
-    letter-spacing: 0;
-  }
-  .picker-head button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    color: var(--text-secondary);
-    border-radius: 50%;
-  }
-  .picker-inner a {
-    min-height: 52px;
-    padding-block: 10px;
-    border-radius: var(--radius);
-  }
-  .picker-inner a span { flex: 1; }
-  .picker-inner a :global(svg:first-child) { color: var(--accent); }
-  .picker-inner a:focus-visible { outline-offset: -2px; }
-  .action-bar > *:active { transform: scale(.97); }
-  .picker-inner a:active { background: var(--raised); }
 
   @media (hover: hover) and (pointer: fine) {
-    .action-bar > a:hover { background: var(--accent); }
-    .picker-inner a:hover, .picker-head button:hover { background: var(--raised); }
+    .action-bar > .contact-cta:hover { background: var(--accent); }
     @media (min-width: 981px) {
       #cv-trigger:hover { background: var(--raised); }
     }
     @media (max-width: 980px) {
-      .action-bar > a:hover { background: var(--dark-text); }
+      .action-bar > .contact-cta:hover { background: var(--dark-text); }
       #cv-trigger:hover { background: var(--dark-raised); }
     }
   }
@@ -200,53 +106,31 @@ import { cvs } from '../lib/cvs';
       border-radius: 99px;
       box-shadow: 0 5px 20px rgb(15 25 31 / 24%);
     }
-    .action-bar > * {
+    .action-bar > a {
       flex: auto;
       height: 46px;
       padding-inline: clamp(10px, 4vw, 20px);
       border-radius: 99px;
     }
-    .action-bar > a { background: var(--blue); color: var(--navy); }
-    #cv-trigger, #cv-trigger[aria-expanded='true'] {
+    .action-bar > .contact-cta { background: var(--blue); color: var(--navy); }
+    #cv-trigger {
       border: 0;
       color: var(--dark-text);
       box-shadow: none;
       background: transparent;
     }
-    #cv-trigger :global(svg:last-child) { display: none; }
     .action-bar :focus-visible { outline-color: var(--dark-accent); }
-    .at-footer:not(:has([open])) { pointer-events: none; }
-    .at-footer:not(:has([open])) .action-bar {
+    .at-footer { pointer-events: none; }
+    .at-footer .action-bar {
       visibility: hidden;
       opacity: 0;
       transform: translateY(12px);
     }
-    :global(html:has(#cv-picker[open])) { overflow: hidden; }
-    #cv-picker {
-      position: fixed;
-      inset: auto 0 0;
-      width: min(100%, 520px);
-      max-height: 90dvh;
-      margin: auto;
-      border-radius: 24px 24px 0 0;
-    }
-    #cv-picker::backdrop { background: rgb(2 21 34 / 54%); backdrop-filter: blur(5px); }
-    .picker-inner { padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
-    .picker-head { margin-bottom: 10px; }
-    .picker-head h2 { font: 400 22px/1.4 var(--title); }
-    .picker-inner a { min-height: 62px; font-size: 15px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    #cv-picker[open] { animation: enter 180ms var(--ease); }
     @media (max-width: 980px) {
       .action-bar { transition: opacity 180ms, transform 220ms var(--ease), visibility 180ms; }
-      #cv-picker[open] { animation: rise 320ms var(--ease); }
-      #cv-picker[open]::backdrop { animation: dim 200ms; }
     }
   }
-
-  @keyframes enter { from { opacity: 0; transform: translateY(-5px); } }
-  @keyframes rise { from { transform: translateY(100%); } }
-  @keyframes dim { from { opacity: 0; } }
 </style>

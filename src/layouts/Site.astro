@@ -10,7 +10,7 @@ import InkPointer from '../components/InkPointer.astro';
 import ImageViewer from '../components/ImageViewer.astro';
 import Icon from '../components/Icon.astro';
 import HeaderActions from '../components/HeaderActions.astro';
-import { cvs } from '../lib/cvs';
+import { cv } from '../lib/cvs';
 import { buildJsonLd } from '../lib/seo';
 
 export interface Props {
@@ -265,15 +265,29 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u0
           </div>
 
           <div class="footer-col">
-            <h3>CVs</h3>
+            <h3>CV</h3>
             <ul>
-              {cvs.map(({ role, href, label }) => (
-                <li>
-                  <a href={href} target="_blank" rel="noreferrer" data-track="cv_download" data-label={label}>
-                    <Icon name="file" size={17} /> {role}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a
+                  href={cv.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-track="cv_download"
+                  data-label={cv.label}
+                >
+                  <Icon name="file" size={17} /> View CV (PDF)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={cv.href}
+                  download={cv.filename}
+                  data-track="cv_download"
+                  data-label="footer-download"
+                >
+                  <Icon name="download" size={17} /> Download PDF
+                </a>
+              </li>
             </ul>
           </div>
         </div>
