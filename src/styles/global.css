@@ -2137,8 +2137,12 @@ h3 {
 }
 
 .filter-btn, .filter-tabs .tab-sweep > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   height: 40px;
-  padding: 0 12px;
+  padding: 0 11px 0 13px;
   border-radius: var(--radius);
   font-size: 14px;
   font-weight: 500;
@@ -2147,16 +2151,34 @@ h3 {
 }
 
 .filter-btn span, .filter-tabs .tab-sweep > span > span {
-  margin-left: 2px;
-  font-size: 11px;
-  vertical-align: super;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
 }
 
 .filter-btn.is-active {
   background: var(--text);
   color: var(--surface);
   box-shadow: var(--control-shadow);
+}
+
+.filter-btn.is-active span,
+.filter-tabs .tab-sweep > span > span {
+  background: color-mix(in srgb, var(--surface) 18%, transparent);
+  color: var(--surface);
+  border-color: color-mix(in srgb, var(--surface) 28%, transparent);
 }
 
 .search-field {
