@@ -1,88 +1,830 @@
 ---
 import { cv } from '../lib/cvs';
+
+const stars = [
+  [76, 52, 1.8], [118, 126, 1.4], [244, 62, 2.0], [298, 108, 1.5],
+  [378, 48, 1.9], [442, 86, 1.4], [496, 44, 1.7], [634, 58, 2.1],
+  [688, 102, 1.5], [848, 52, 1.9], [902, 88, 1.4], [1044, 56, 2.0],
+  [1098, 108, 1.6], [1144, 64, 1.5],
+];
+
+// Three woodblock chrysanthemum fireworks placed cleanly in open night sky zones
+const fireworks = [
+  {
+    id: 'fw-1',
+    cx: 552,
+    cy: 118,
+    launchY: 306,
+    reflY: 412,
+    rays: 16,
+    outerR: 62,
+    innerR: 28,
+    primary: '#fd6e6e',
+    secondary: '#ffe6a6',
+    spark: '#fff7e6',
+  },
+  {
+    id: 'fw-2',
+    cx: 964,
+    cy: 102,
+    launchY: 254,
+    reflY: 408,
+    rays: 14,
+    outerR: 54,
+    innerR: 24,
+    primary: '#b6dfed',
+    secondary: '#fff6e4',
+    spark: '#ffd48a',
+  },
+  {
+    id: 'fw-3',
+    cx: 326,
+    cy: 114,
+    launchY: 262,
+    reflY: 410,
+    rays: 12,
+    outerR: 48,
+    innerR: 21,
+    primary: '#ffd48a',
+    secondary: '#ff8a84',
+    spark: '#fff7e6',
+  },
+];
+
+const wave1Count = 32;
+const wave2Count = 28;
 ---
 <dialog id="new-year" aria-labelledby="new-year-title" aria-describedby="new-year-wish" data-lenis-prevent>
-  <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
-  <svg class="year" viewBox="0 0 222 80" role="img" aria-label="2027">
-    <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65"/>
-      <ellipse cx="82" cy="37" rx="18" ry="29" transform="rotate(8 82 37)"/>
-      <path transform="translate(104)" d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65"/>
-      <path class="digit" stroke="var(--signal-ink)" d="M170 10 Q188 9 207 10 Q191 35 177 65"/>
-    </g>
-  </svg>
-  <div class="message">
-  <h2 id="new-year-title">Happy New Year!</h2>
-  <p id="new-year-wish">May 2027 be <em>your</em> year, with big wins and goals reached. If I can help you get there, I'd love to work with you.</p>
-  <footer><a href="https://www.linkedin.com/in/teshan-sachintha-tsswork" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={cv.href} download={cv.filename}>Download CV ↓</a></footer>
+  <div class="confetti-stage" aria-hidden="true">
+    {Array.from({ length: wave1Count }, (_, idx) => (
+      <i class="confetti-piece confetti-w1" data-idx={idx}></i>
+    ))}
+    {Array.from({ length: wave2Count }, (_, idx) => (
+      <i class="confetti-piece confetti-w2" data-idx={idx}></i>
+    ))}
   </div>
-  <div class="confetti" aria-hidden="true">{Array.from({length:32}, () => <i></i>)}</div>
+
+  <div class="greeting-shell">
+    <figure class="skyline-card" aria-label="Colombo and Sri Lanka night skyline with fireworks">
+      <img
+        class="skyline-plate"
+        src="/prints/colombo-night-2027.webp"
+        alt="Woodblock night silhouette of Colombo Lotus Tower, World Trade Center twin towers, Independence Memorial Hall, Sigiriya Lion Rock, and coastal palms over the Indian Ocean"
+        width="1200"
+        height="520"
+        decoding="async"
+      />
+      <svg class="skyline-fx" viewBox="0 0 1200 520" fill="none" aria-hidden="true">
+        {/* Subtle twinkling stars */}
+        <g class="fx-stars">
+          {stars.map(([x, y, r]) => (
+            <g class="fx-star" transform={`translate(${x} ${y})`}>
+              <circle r={r} fill="#fff7e6" />
+              <path d={`M0 ${-r * 2.2}V${r * 2.2}M${-r * 2.2} 0H${r * 2.2}`} stroke="#b6dfed" stroke-width="0.9" stroke-linecap="round" opacity=".65" />
+            </g>
+          ))}
+        </g>
+
+        {/* Colombo Lotus Tower spire beacon & Galle Face lighthouse lantern pulse */}
+        <g class="fx-beacons">
+          <circle class="beacon-ring" cx="766" cy="54" r="14" stroke="#fd6e6e" stroke-width="1.6" opacity=".55" />
+          <circle class="beacon-core" cx="766" cy="54" r="3.4" fill="#ff9994" />
+          <circle class="lighthouse-glow" cx="174" cy="284" r="12" fill="#ffe9ad" opacity=".32" />
+        </g>
+
+        {/* Shimmering water reflection glints synchronized with each firework */}
+        <g class="fx-reflections">
+          {fireworks.map((fw) => (
+            <g transform={`translate(${fw.cx} ${fw.reflY})`}>
+              <g class={`fw-refl ${fw.id}-refl`}>
+                <rect x="-46" y="-4" width="92" height="3" rx="1.5" fill={fw.primary} opacity=".75" />
+                <rect x="-30" y="5" width="60" height="2.6" rx="1.3" fill={fw.secondary} opacity=".68" />
+                <rect x="-18" y="14" width="36" height="2.2" rx="1.1" fill={fw.primary} opacity=".5" />
+              </g>
+            </g>
+          ))}
+        </g>
+
+        {/* Rising trails + woodblock chrysanthemum bursts */}
+        <g class="fx-fireworks">
+          {fireworks.map((fw) => (
+            <g class={`fw-group ${fw.id}`}>
+              <line
+                class="fw-trail"
+                x1={fw.cx}
+                y1={fw.launchY}
+                x2={fw.cx}
+                y2={fw.cy + 10}
+                stroke={fw.secondary}
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="5 7"
+              />
+              <g transform={`translate(${fw.cx} ${fw.cy})`}>
+                <g class="fw-burst">
+                  <circle class="fw-flash" r="11" fill={fw.spark} opacity=".85" />
+                  {Array.from({ length: fw.rays }, (_, i) => {
+                    const angle = (Math.PI * 2 * i) / fw.rays;
+                    const x1 = +(Math.cos(angle) * 9).toFixed(1);
+                    const y1 = +(Math.sin(angle) * 9).toFixed(1);
+                    const x2 = +(Math.cos(angle) * fw.outerR).toFixed(1);
+                    const y2 = +(Math.sin(angle) * fw.outerR).toFixed(1);
+                    const mx = +(Math.cos(angle + Math.PI / fw.rays) * fw.innerR).toFixed(1);
+                    const my = +(Math.sin(angle + Math.PI / fw.rays) * fw.innerR).toFixed(1);
+                    const sx = +(Math.cos(angle) * (fw.outerR + 9)).toFixed(1);
+                    const sy = +(Math.sin(angle) * (fw.outerR + 9)).toFixed(1);
+                    return (
+                      <>
+                        <line
+                          x1={x1}
+                          y1={y1}
+                          x2={x2}
+                          y2={y2}
+                          stroke={i % 2 === 0 ? fw.primary : fw.secondary}
+                          stroke-width={i % 2 === 0 ? '2.4' : '1.7'}
+                          stroke-linecap="round"
+                        />
+                        <circle cx={sx} cy={sy} r={i % 2 === 0 ? '2.2' : '1.5'} fill={fw.spark} />
+                        <circle cx={mx} cy={my} r="1.8" fill={fw.secondary} opacity=".9" />
+                      </>
+                    );
+                  })}
+                </g>
+              </g>
+            </g>
+          ))}
+        </g>
+      </svg>
+      <figcaption class="skyline-caption">Colombo · Sri Lanka</figcaption>
+    </figure>
+
+    <div class="dialog-card">
+      <form class="close-form" method="dialog">
+        <button class="close-btn" autofocus aria-label="Close New Year greeting">
+          <span>Close</span>
+          <span class="close-x" aria-hidden="true">×</span>
+        </button>
+      </form>
+
+      <div class="dialog-body">
+        <div class="year-wrap">
+          <svg class="year" viewBox="0 0 222 80" role="img" aria-label="2027">
+            <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65" />
+              <ellipse cx="82" cy="37" rx="18" ry="29" transform="rotate(8 82 37)" />
+              <path transform="translate(104)" d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65" />
+              <path class="digit" stroke="var(--signal-ink)" d="M170 10 Q188 9 207 10 Q191 35 177 65" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="message">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>From Mount Lavinia to everywhere</p>
+          <h2 id="new-year-title">Happy New Year!</h2>
+          <p id="new-year-wish">
+            May 2027 be <em>your</em> year, with big wins and goals reached. If I can help you get there, I'd love to work with you.
+          </p>
+          <footer>
+            <a class="cta-primary" href="https://www.linkedin.com/in/teshan-sachintha-tsswork" target="_blank" rel="noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a class="cta-secondary" href={cv.href} download={cv.filename}>
+              Download CV <span aria-hidden="true">↓</span>
+            </a>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
 </dialog>
+
 <style>
-  dialog { margin:auto; width:min(62rem,calc(100% - 2rem)); max-height:88dvh; overflow:auto; border:0; border-radius:var(--outer); padding:3.6rem clamp(1.3rem,5vw,3rem) 2.1rem; background:var(--surface); color:var(--text); text-align:left; box-shadow:var(--lift); }
-  dialog[open] {display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:clamp(1.5rem,4vw,4rem)}
-  dialog::backdrop {background:rgb(5 18 26 / .48); backdrop-filter:blur(9px)}
-  @media (prefers-reduced-motion:no-preference) {
-    dialog[open]::backdrop {animation:veil .5s ease-out both}
-    dialog[open] {animation:arrive .45s .5s ease-out both}
-    @keyframes veil {from {backdrop-filter:blur(0); background:transparent}}
-    @keyframes arrive {from {opacity:0; transform:translateY(8px)}}
+  dialog {
+    --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+    --overlap: clamp(3.4rem, 6.2vw, 4.8rem);
+    margin: auto;
+    padding: clamp(1rem, 3vh, 2rem) 1rem;
+    width: 100%;
+    max-width: 100vw;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    box-shadow: none;
   }
-  form {position:absolute; top:12px; right:14px}
-  button {font:inherit; color:inherit; background:transparent; border:0; padding:.4rem; cursor:pointer}
-  .year {display:block; width:100%; margin:auto; color:var(--accent)}
-  h2 {font:clamp(2.15rem,4vw,3.6rem)/1.1 var(--title); margin:0}
-  p {margin:1rem auto 1.4rem; line-height:1.65}
-  footer {display:flex; gap:1.4rem; justify-content:flex-start; font-size:.86rem}
-  a {color:var(--text-secondary); text-decoration:underline; text-underline-offset:.22em}
-  .confetti {position:absolute; inset:0; pointer-events:none; overflow:hidden}
-  i {position:absolute; left:25%; top:50%; width:4px; height:8px; background:var(--accent); opacity:0}
-  i:nth-child(3n) {background:var(--signal)}
-  @media(max-width:680px) {
-    dialog[open] {grid-template-columns:1fr; gap:.65rem; text-align:center; padding:3rem 1.2rem 1.5rem}
-    .year {width:min(86%,19rem)}
-    footer {justify-content:center}
-    i {left:50%; top:25%}
+
+  dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  dialog::backdrop {
+    background: rgb(5 18 26 / 0.56);
+    backdrop-filter: blur(10px);
+  }
+
+  .confetti-stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 7px;
+    height: 13px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .confetti-piece:nth-child(4n + 1) {
+    background: var(--signal);
+  }
+
+  .confetti-piece:nth-child(4n + 2) {
+    background: #ffd48a;
+    width: 6px;
+    height: 11px;
+  }
+
+  .confetti-piece:nth-child(4n + 3) {
+    background: #b6dfed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  .greeting-shell {
+    position: relative;
+    width: min(58rem, calc(100vw - 2rem));
+    margin: auto;
+    z-index: 2;
+  }
+
+  /* Orange overlapping skyline artwork card */
+  .skyline-card {
+    position: relative;
+    z-index: 2;
+    width: min(35rem, 64%);
+    aspect-ratio: 1200 / 520;
+    margin: 0 auto calc(var(--overlap) * -1);
+    border-radius: var(--outer);
+    overflow: hidden;
+    background: #071d2e;
+    border: 1px solid rgb(182 223 237 / 0.28);
+    box-shadow:
+      0 12px 30px -10px rgb(3 14 24 / 0.52),
+      0 3px 10px -2px rgb(3 14 24 / 0.34);
+    transform-origin: center bottom;
+  }
+
+  .skyline-plate,
+  .skyline-fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .skyline-plate {
+    object-fit: cover;
+  }
+
+  .skyline-fx {
+    pointer-events: none;
+  }
+
+  .skyline-caption {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.55rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgb(4 18 29 / 0.62);
+    border: 1px solid rgb(182 223 237 / 0.22);
+    color: #e8f6fc;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Blue main dialog card underneath */
+  .dialog-card {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--outer);
+    padding: calc(var(--overlap) + 2rem) clamp(1.5rem, 4.5vw, 3.2rem) clamp(1.8rem, 3.5vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--lift);
+    text-align: left;
+    transform-origin: center center;
+  }
+
+  .close-form {
+    position: absolute;
+    top: 1rem;
+    right: 1.15rem;
+    margin: 0;
+    z-index: 3;
+  }
+
+  .close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.36rem 0.72rem;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out-strong), color 160ms var(--ease-out-strong), border-color 160ms var(--ease-out-strong), transform 140ms var(--ease-out-strong);
+  }
+
+  .close-x {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .close-btn:active {
+    transform: scale(0.97);
+  }
+
+  .close-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .dialog-body {
+    display: grid;
+    grid-template-columns: 0.92fr 1.18fr;
+    align-items: center;
+    gap: clamp(1.4rem, 4vw, 3.6rem);
+  }
+
+  .year-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .year {
+    display: block;
+    width: min(100%, 21.5rem);
+    margin: auto;
+    color: var(--accent);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--signal-ink);
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font: clamp(2rem, 3.8vw, 3.35rem) / 1.08 var(--title);
+    margin: 0;
+    color: var(--text);
+  }
+
+  #new-year-wish {
+    margin: 0.9rem 0 1.45rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 44ch;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.56rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 150ms var(--ease-out-strong), background-color 180ms var(--ease-out-strong), border-color 180ms var(--ease-out-strong), color 180ms var(--ease-out-strong);
+  }
+
+  .cta-primary {
+    background: var(--signal);
+    color: var(--signal-on);
+    border: 1px solid transparent;
+  }
+
+  .cta-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .cta-primary:active,
+  .cta-secondary:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .close-btn:hover {
+      background: var(--raised);
+      border-color: var(--hairline);
+      color: var(--text);
+    }
+
+    .cta-primary:hover {
+      background: var(--signal-hover);
+    }
+
+    .cta-secondary:hover {
+      background: var(--raised);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  /* Entrance motion honoring Emil Kowalski principles (start from scale(0.96), strong ease-out) */
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open]::backdrop {
+      animation: ny-veil 360ms var(--ease-out-strong) both;
+    }
+
+    dialog[open] .dialog-card {
+      animation: ny-card-in 420ms 160ms var(--ease-out-strong) both;
+    }
+
+    dialog[open] .skyline-card {
+      animation: ny-sky-in 460ms 230ms var(--ease-out-strong) both;
+    }
+
+    @keyframes ny-veil {
+      from {
+        backdrop-filter: blur(0);
+        background: transparent;
+      }
+    }
+
+    @keyframes ny-card-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+    }
+
+    @keyframes ny-sky-in {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open] .dialog-card,
+    dialog[open] .skyline-card {
+      animation: ny-fade 200ms ease both;
+    }
+
+    @keyframes ny-fade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    .fw-trail {
+      opacity: 0;
+    }
+
+    .fw-burst {
+      opacity: 0.92;
+    }
+
+    .fw-refl {
+      opacity: 0.55;
+    }
+  }
+
+  @media (max-width: 720px) {
+    dialog {
+      --overlap: clamp(2rem, 7.5vw, 3rem);
+      padding: 0.85rem 0.75rem;
+    }
+
+    .greeting-shell {
+      width: min(32rem, calc(100vw - 1.5rem));
+    }
+
+    .skyline-card {
+      width: 86%;
+    }
+
+    .skyline-caption {
+      font-size: 0.62rem;
+      left: 0.55rem;
+      bottom: 0.42rem;
+      padding: 0.16rem 0.46rem;
+    }
+
+    .dialog-card {
+      padding: calc(var(--overlap) + 2.55rem) 1.25rem 1.6rem;
+      text-align: center;
+    }
+
+    /* Sits cleanly beneath the overlapping skyline card's bottom-right edge with full clearance */
+    .close-form {
+      top: calc(var(--overlap) + 0.42rem);
+      right: 0.7rem;
+    }
+
+    .dialog-body {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .year {
+      width: min(82%, 17.5rem);
+    }
+
+    .eyebrow {
+      justify-content: center;
+    }
+
+    #new-year-wish {
+      margin: 0.75rem auto 1.25rem;
+    }
+
+    footer {
+      justify-content: center;
+    }
   }
 </style>
+
 <script>
   async function greet() {
     const today = new Date();
     if (today.getFullYear() !== 2027 || today.getMonth() !== 0 || today.getDate() !== 1) return;
     const dialog = document.querySelector<HTMLDialogElement>('#new-year');
     if (!dialog || dialog.open) return;
+
     if (document.readyState !== 'complete') {
-      await new Promise<void>(resolve => window.addEventListener('load', () => resolve(), {once:true}));
+      await new Promise<void>((resolve) => window.addEventListener('load', () => resolve(), { once: true }));
     }
     await document.fonts.ready;
-    if (document.hidden) await new Promise<void>(resolve => document.addEventListener('visibilitychange', () => resolve(), {once:true}));
+    if (document.hidden) {
+      await new Promise<void>((resolve) => document.addEventListener('visibilitychange', () => resolve(), { once: true }));
+    }
     if (!dialog.isConnected || dialog.open) return;
+
     const key = 'teshan-new-year-2027-seen';
     try {
       if (localStorage.getItem(key)) return;
       localStorage.setItem(key, '1');
-    } catch { return; }
+    } catch {
+      return;
+    }
+
     const digit = dialog.querySelector('.digit')!;
     const seven = digit.getAttribute('d')!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) digit.setAttribute('d', 'M202 9 Q180 12 172 38 Q163 67 184 66 C212 65 210 29 187 32 Q175 33 171 44');
+    if (!reduced) {
+      digit.setAttribute('d', 'M202 9 Q180 12 172 38 Q163 67 184 66 C212 65 210 29 187 32 Q175 33 171 44');
+    }
     dialog.showModal();
     if (reduced) return;
+
     void Promise.all([import('gsap'), import('gsap/MorphSVGPlugin')]).then(([{ gsap }, { MorphSVGPlugin }]) => {
       if (!dialog.open || !dialog.isConnected) return;
       gsap.registerPlugin(MorphSVGPlugin);
-      const timeline = gsap.timeline();
-      timeline.to(digit, {morphSVG:seven, delay:1.2, duration:.9, ease:'power2.inOut'})
-        .add('burst');
-      dialog.querySelectorAll('i').forEach((piece, i) => {
-        const angle = Math.PI * 2 * i / 32;
-        const x = Math.cos(angle) * (82 + i % 5 * 16);
-        const y = Math.sin(angle) * 48 - 28;
-        timeline.fromTo(piece,{opacity:1,x:0,y:0},{x,y,rotation:i*31,duration:.4,ease:'power2.out',immediateRender:false},'burst')
-          .to(piece,{y:y+80,rotation:i*43,opacity:0,duration:.75,ease:'power1.in'},'burst+=0.4');
+
+      const mainTl = gsap.timeline();
+      const ambientTweens: gsap.core.Animation[] = [];
+
+      // 1. 2026 -> 2027 morph (starts 1.2s after load/open, completes in 0.9s)
+      mainTl.to(digit, { morphSVG: seven, delay: 1.2, duration: 0.9, ease: 'power2.inOut' }).addLabel('burst1');
+
+      // 2. Confetti around the dialog perimeter (behind shell, erupting outward around the frame) — TWO waves!
+      const isNarrow = window.innerWidth <= 720;
+      const w1Origins = isNarrow
+        ? [
+            { left: '16%', top: '20%', dirX: -1, dirY: -1.1 },
+            { left: '84%', top: '20%', dirX: 1, dirY: -1.1 },
+            { left: '40%', top: '16%', dirX: -0.35, dirY: -1.25 },
+            { left: '60%', top: '16%', dirX: 0.35, dirY: -1.25 },
+          ]
+        : [
+            { left: '20%', top: '34%', dirX: -1, dirY: -0.95 },
+            { left: '80%', top: '34%', dirX: 1, dirY: -0.95 },
+            { left: '18%', top: '64%', dirX: -1.05, dirY: -0.55 },
+            { left: '82%', top: '64%', dirX: 1.05, dirY: -0.55 },
+          ];
+
+      const w2Origins = isNarrow
+        ? [
+            { left: '22%', top: '18%', dirX: -0.85, dirY: -1.25 },
+            { left: '78%', top: '18%', dirX: 0.85, dirY: -1.25 },
+            { left: '12%', top: '76%', dirX: -0.7, dirY: 0.55 },
+            { left: '88%', top: '76%', dirX: 0.7, dirY: 0.55 },
+          ]
+        : [
+            { left: '28%', top: '22%', dirX: -0.85, dirY: -1.2 },
+            { left: '72%', top: '22%', dirX: 0.85, dirY: -1.2 },
+            { left: '19%', top: '48%', dirX: -1.15, dirY: -0.8 },
+            { left: '81%', top: '48%', dirX: 1.15, dirY: -0.8 },
+          ];
+
+      const scheduleConfettiWave = (
+        selector: string,
+        origins: { left: string; top: string; dirX: number; dirY: number }[],
+        label: string,
+      ) => {
+        const pieces = dialog.querySelectorAll<HTMLElement>(selector);
+        pieces.forEach((piece, i) => {
+          const origin = origins[i % origins.length];
+          piece.style.left = origin.left;
+          piece.style.top = origin.top;
+
+          const lane = Math.floor(i / origins.length);
+          const spread = (lane - 3.5) * 0.2;
+          const speed = (isNarrow ? 68 : 112) + (i % 5) * 26;
+          const vx = (origin.dirX * (0.75 + (i % 4) * 0.16) + spread * 0.35) * speed;
+          const vy = (origin.dirY * (0.72 + (i % 5) * 0.14)) * speed;
+          const driftX = vx * 1.4 + origin.dirX * (isNarrow ? 16 : 36);
+          const fallY = vy + (isNarrow ? 110 : 175) + (i % 4) * 28;
+          const spin = (i % 2 === 0 ? 1 : -1) * (140 + (i % 5) * 45);
+          const jitter = (i % 4) * 0.035;
+
+          mainTl
+            .fromTo(
+              piece,
+              { opacity: 1, x: 0, y: 0, scale: 0.72, rotation: 0 },
+              {
+                x: vx,
+                y: vy,
+                scale: 1,
+                rotation: spin * 0.55,
+                duration: 0.48,
+                ease: 'power3.out',
+                immediateRender: false,
+              },
+              `${label}+=${jitter}`,
+            )
+            .to(
+              piece,
+              {
+                x: driftX,
+                y: fallY,
+                rotation: spin,
+                opacity: 0,
+                duration: 0.95,
+                ease: 'power1.in',
+              },
+              `${label}+=${0.46 + jitter}`,
+            );
+        });
+      };
+
+      scheduleConfettiWave('.confetti-w1', w1Origins, 'burst1');
+      mainTl.addLabel('burst2', 'burst1+=0.85');
+      scheduleConfettiWave('.confetti-w2', w2Origins, 'burst2');
+
+      // 3. Ambient Colombo night skyline animations (stars, Lotus Tower beacon, lighthouse, staggered woodblock fireworks)
+      const stars = dialog.querySelectorAll('.fx-star');
+      ambientTweens.push(
+        gsap.to(stars, {
+          opacity: 0.28,
+          duration: 1.5,
+          stagger: { each: 0.18, from: 'random', repeat: -1, yoyo: true },
+          ease: 'sine.inOut',
+        }),
+      );
+
+      // Lotus Tower spire beacon pulse (locked to SVG coordinates)
+      const beaconRing = dialog.querySelector('.beacon-ring');
+      if (beaconRing) {
+        gsap.set(beaconRing, { svgOrigin: '766 54' });
+        ambientTweens.push(
+          gsap.fromTo(
+            beaconRing,
+            { scale: 0.35, opacity: 0.85 },
+            { scale: 1.55, opacity: 0, duration: 2.1, repeat: -1, ease: 'power2.out' },
+          ),
+        );
+      }
+
+      // Galle Face lighthouse gentle breathing glow (locked to lantern center)
+      const lhGlow = dialog.querySelector('.lighthouse-glow');
+      if (lhGlow) {
+        gsap.set(lhGlow, { svgOrigin: '174 284' });
+        ambientTweens.push(
+          gsap.to(lhGlow, {
+            opacity: 0.62,
+            scale: 1.28,
+            duration: 1.8,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          }),
+        );
+      }
+
+      // Staggered woodblock fireworks over Colombo skyline + synchronized water shimmer
+      const fwIds = ['fw-1', 'fw-2', 'fw-3'];
+      const fwStarts = [0.95, 1.55, 2.15];
+
+      fwIds.forEach((id, idx) => {
+        const trail = dialog.querySelector(`.${id} .fw-trail`);
+        const burst = dialog.querySelector(`.${id} .fw-burst`);
+        const flash = dialog.querySelector(`.${id} .fw-flash`);
+        const refl = dialog.querySelector(`.${id}-refl`);
+        if (!trail || !burst || !refl) return;
+
+        gsap.set(trail, { opacity: 0, transformOrigin: '50% 100%', scaleY: 0.15 });
+        gsap.set(burst, { opacity: 0, scale: 0.25, transformOrigin: '0px 0px' });
+        gsap.set(refl, { opacity: 0, scaleX: 0.65, transformOrigin: '0px 0px' });
+
+        const fwTl = gsap.timeline({
+          delay: fwStarts[idx],
+          repeat: -1,
+          repeatDelay: 2.2,
+        });
+
+        fwTl
+          // Launch shell streak upward from behind skyline
+          .fromTo(
+            trail,
+            { opacity: 0, scaleY: 0.12, y: 26 },
+            { opacity: 0.85, scaleY: 1, y: 0, duration: 0.42, ease: 'power2.out' },
+            0,
+          )
+          .to(trail, { opacity: 0, duration: 0.22, ease: 'power1.in' }, 0.36)
+          // Bloom chrysanthemum burst + water shimmer
+          .fromTo(
+            burst,
+            { opacity: 0, scale: 0.28, y: 0, rotation: -6 },
+            { opacity: 1, scale: 1.04, y: -3, rotation: 3, duration: 0.56, ease: 'power3.out' },
+            0.38,
+          )
+          .fromTo(
+            flash,
+            { opacity: 0.95, scale: 0.45, transformOrigin: 'center center' },
+            { opacity: 0, scale: 1.7, duration: 0.45, ease: 'power2.out' },
+            0.38,
+          )
+          .fromTo(
+            refl,
+            { opacity: 0, scaleX: 0.65 },
+            { opacity: 0.72, scaleX: 1.12, duration: 0.48, ease: 'power2.out' },
+            0.4,
+          )
+          // Gentle gravity drift & fade
+          .to(burst, { opacity: 0, scale: 1.14, y: 15, duration: 0.95, ease: 'power1.in' }, 0.94)
+          .to(refl, { opacity: 0, scaleX: 0.85, duration: 0.85, ease: 'power1.in' }, 0.96);
+
+        ambientTweens.push(fwTl);
       });
-      dialog.addEventListener('close', () => timeline.kill(), {once:true});
+
+      dialog.addEventListener(
+        'close',
+        () => {
+          mainTl.kill();
+          ambientTweens.forEach((t) => t.kill());
+        },
+        { once: true },
+      );
     }).catch(() => digit.setAttribute('d', seven));
   }
+
   document.addEventListener('astro:page-load', greet);
 </script>
