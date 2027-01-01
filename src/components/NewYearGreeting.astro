@@ -1,0 +1,65 @@
+---
+import { cv } from '../lib/cvs';
+---
+<dialog id="new-year" aria-labelledby="new-year-title" aria-describedby="new-year-wish" data-lenis-prevent>
+  <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+  <svg class="year" viewBox="0 0 222 80" role="img" aria-label="2027">
+    <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65"/>
+      <ellipse cx="82" cy="37" rx="18" ry="29" transform="rotate(8 82 37)"/>
+      <path transform="translate(104)" d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65"/>
+      <path class="digit" stroke="var(--signal-ink)" d="M170 10 Q188 9 207 10 Q191 35 177 65"/>
+    </g>
+  </svg>
+  <h2 id="new-year-title">Happy New Year!</h2>
+  <p id="new-year-wish">May 2027 be <em>your</em> year, with big wins and goals reached. If I can help you get there, I'd love to work with you.</p>
+  <footer><a href="https://www.linkedin.com/in/teshan-sachintha-tsswork" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={cv.href} download={cv.filename}>Download CV ↓</a></footer>
+  <div class="confetti" aria-hidden="true">{Array.from({length:32}, () => <i></i>)}</div>
+</dialog>
+<style>
+  dialog { margin:auto; width:min(28rem,calc(100% - 2rem)); max-height:88dvh; overflow:auto; border:0; border-radius:var(--outer); padding:3.6rem clamp(1.3rem,5vw,3rem) 2.1rem; background:var(--surface); color:var(--text); text-align:center; box-shadow:var(--lift); }
+  dialog::backdrop {background:rgb(5 18 26 / .73)}
+  form {position:absolute; top:12px; right:14px}
+  button {font:inherit; color:inherit; background:transparent; border:0; padding:.4rem; cursor:pointer}
+  .year {display:block; width:68%; margin:0 auto .5rem; color:var(--accent)}
+  h2 {font:2rem var(--title); margin:0}
+  p {margin:1rem auto 1.4rem; line-height:1.65}
+  footer {display:flex; gap:1.4rem; justify-content:center; font-size:.86rem}
+  a {color:var(--text-secondary); text-decoration:underline; text-underline-offset:.22em}
+  .confetti {position:absolute; inset:0; pointer-events:none; overflow:hidden}
+  i {position:absolute; left:50%; top:22%; width:4px; height:8px; background:var(--accent); opacity:0}
+  i:nth-child(3n) {background:var(--signal)}
+</style>
+<script>
+  function greet() {
+    const today = new Date();
+    if (today.getFullYear() !== 2027 || today.getMonth() !== 0 || today.getDate() !== 1) return;
+    const dialog = document.querySelector<HTMLDialogElement>('#new-year');
+    if (!dialog || dialog.open) return;
+    const key = 'teshan-new-year-2027-seen';
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, '1');
+    } catch { return; }
+    dialog.showModal();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    void Promise.all([import('gsap'), import('gsap/MorphSVGPlugin')]).then(([{ gsap }, { MorphSVGPlugin }]) => {
+      if (!dialog.open || !dialog.isConnected) return;
+      gsap.registerPlugin(MorphSVGPlugin);
+      const digit = dialog.querySelector('.digit')!;
+      const seven = digit.getAttribute('d')!;
+      digit.setAttribute('d', 'M202 9 Q180 12 172 38 Q163 67 184 66 C212 65 210 29 187 32 Q175 33 171 44');
+      const timeline = gsap.timeline();
+      timeline.to(digit, {morphSVG:seven, delay:.38, duration:.85, ease:'power2.inOut'});
+      dialog.querySelectorAll('i').forEach((piece, i) => {
+        const angle = Math.PI * 2 * i / 32;
+        const x = Math.cos(angle) * (82 + i % 5 * 16);
+        const y = Math.sin(angle) * 48 - 28;
+        timeline.fromTo(piece,{opacity:1,x:0,y:0},{x,y,rotation:i*31,duration:.4,ease:'power2.out'},1)
+          .to(piece,{y:y+80,rotation:i*43,opacity:0,duration:.75,ease:'power1.in'},1.4);
+      });
+      dialog.addEventListener('close', () => timeline.kill(), {once:true});
+    }).catch(() => {});
+  }
+  document.addEventListener('astro:page-load', greet);
+</script>

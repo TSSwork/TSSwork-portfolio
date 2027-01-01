@@ -6,6 +6,7 @@ import 'lenis/dist/lenis.css';
 import '../styles/theme.css';
 import '../styles/global.css';
 import '../styles/motion.css';
+import NewYearGreeting from '../components/NewYearGreeting.astro';
 import InkPointer from '../components/InkPointer.astro';
 import ImageViewer from '../components/ImageViewer.astro';
 import Icon from '../components/Icon.astro';
@@ -185,6 +186,7 @@ const structuredData = JSON.stringify(buildJsonLd(jsonLd)).replaceAll('<', '\\u0
       <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
+    <NewYearGreeting />
     <main id="main">
       <slot />
     </main>
