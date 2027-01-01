@@ -1,5 +1,6 @@
 ---
 import { cv } from '../lib/cvs';
+import { NEW_YEAR_DIGITS } from '../lib/newYearDigits';
 
 const stars = [
   [76, 52, 1.8], [118, 126, 1.4], [244, 62, 2.0], [298, 108, 1.5],
@@ -168,12 +169,12 @@ const wave2Count = 28;
 
       <div class="dialog-body">
         <div class="year-wrap">
-          <svg class="year" viewBox="0 0 222 80" role="img" aria-label="2027">
-            <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65" />
-              <ellipse cx="82" cy="37" rx="18" ry="29" transform="rotate(8 82 37)" />
-              <path transform="translate(104)" d="M8 24 Q12 5 30 9 Q52 14 40 33 Q36 40 9 65 L45 65" />
-              <path class="digit" stroke="var(--signal-ink)" d="M170 10 Q188 9 207 10 Q191 35 177 65" />
+          <svg class="year" viewBox="0 0 300 108" role="img" aria-label="2027">
+            <g fill="currentColor">
+              <path d={NEW_YEAR_DIGITS.two1} />
+              <path d={NEW_YEAR_DIGITS.zero} />
+              <path d={NEW_YEAR_DIGITS.two2} />
+              <path class="digit" fill="var(--signal-ink)" d={NEW_YEAR_DIGITS.seven} />
             </g>
           </svg>
         </div>
@@ -182,7 +183,7 @@ const wave2Count = 28;
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>From Mount Lavinia to everywhere</p>
           <h2 id="new-year-title">Happy New Year!</h2>
           <p id="new-year-wish">
-            May 2027 be <em>your</em> year, with big wins and goals reached. If I can help you get there, I'd love to work with you.
+            May 2027 be <span class="wish-mark">your year<span class="wish-strip" aria-hidden="true"></span></span>, with <span class="wish-mark">big wins<span class="wish-strip" aria-hidden="true"></span></span> and <span class="wish-mark">goals reached<span class="wish-strip" aria-hidden="true"></span></span>. If I can help you get there, I'd love to work with you.
           </p>
           <footer>
             <a class="cta-primary" href="https://www.linkedin.com/in/teshan-sachintha-tsswork" target="_blank" rel="noreferrer">
@@ -414,9 +415,33 @@ const wave2Count = 28;
 
   #new-year-wish {
     margin: 0.9rem 0 1.45rem;
-    line-height: 1.65;
+    line-height: 1.72;
     color: var(--text-secondary);
     max-width: 44ch;
+  }
+
+  .wish-mark {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .wish-strip {
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: #fb6a4a;
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  :global(:root[data-theme='dark']) .wish-strip {
+    background: #e62626;
   }
 
   footer {
@@ -592,6 +617,8 @@ const wave2Count = 28;
 </style>
 
 <script>
+  import { NEW_YEAR_DIGITS } from '../lib/newYearDigits';
+
   async function greet() {
     const today = new Date();
     if (today.getFullYear() !== 2027 || today.getMonth() !== 0 || today.getDate() !== 1) return;
@@ -616,10 +643,14 @@ const wave2Count = 28;
     }
 
     const digit = dialog.querySelector('.digit')!;
-    const seven = digit.getAttribute('d')!;
+    const seven = NEW_YEAR_DIGITS.seven;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const strips = dialog.querySelectorAll<HTMLElement>('.wish-strip');
     if (!reduced) {
-      digit.setAttribute('d', 'M202 9 Q180 12 172 38 Q163 67 184 66 C212 65 210 29 187 32 Q175 33 171 44');
+      digit.setAttribute('d', NEW_YEAR_DIGITS.six);
+      strips.forEach((s) => {
+        s.style.transform = 'scaleX(0)';
+      });
     }
     dialog.showModal();
     if (reduced) return;
@@ -631,8 +662,31 @@ const wave2Count = 28;
       const mainTl = gsap.timeline();
       const ambientTweens: gsap.core.Animation[] = [];
 
-      // 1. 2026 -> 2027 morph (starts 1.2s after load/open, completes in 0.9s)
-      mainTl.to(digit, { morphSVG: seven, delay: 1.2, duration: 0.9, ease: 'power2.inOut' }).addLabel('burst1');
+      // 1. 2026 -> 2027 Gokure brush calligraphy morph (starts 1.2s after load/open, completes in 0.9s)
+      mainTl
+        .to(digit, {
+          morphSVG: { shape: seven, shapeIndex: 'auto' },
+          delay: 1.2,
+          duration: 0.9,
+          ease: 'power2.inOut',
+        })
+        .addLabel('burst1');
+
+      // 1b. Animated underline strips sweeping under "your year", "big wins", "goals reached"
+      if (strips.length) {
+        mainTl.fromTo(
+          strips,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.48,
+            stagger: 0.22,
+            ease: 'power3.out',
+            immediateRender: false,
+          },
+          'burst1+=0.1',
+        );
+      }
 
       // 2. Confetti around the dialog perimeter (behind shell, erupting outward around the frame) — TWO waves!
       const isNarrow = window.innerWidth <= 720;
