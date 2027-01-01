@@ -172,7 +172,6 @@ const wave2Count = 28;
         </div>
 
         <div class="message">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>From Mount Lavinia to everywhere</p>
           <h2 id="new-year-title">Happy New Year!</h2>
           <p id="new-year-wish">
             May 2027 be <span class="wish-mark">your year<span class="wish-strip" aria-hidden="true"></span></span>, with <span class="wish-mark">big wins<span class="wish-strip" aria-hidden="true"></span></span> and <span class="wish-mark">goals reached<span class="wish-strip" aria-hidden="true"></span></span>. If I can help you get there, I'd love to work with you.
@@ -201,9 +200,9 @@ const wave2Count = 28;
 <style>
   dialog {
     --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-    --overlap: clamp(3.4rem, 6.2vw, 4.8rem);
+    --overlap: clamp(2.8rem, 5vw, 3.8rem);
     margin: auto;
-    padding: clamp(1rem, 3vh, 2rem) 1rem;
+    padding: clamp(0.85rem, 2.5vh, 1.5rem) 1rem;
     width: 100%;
     max-width: 100vw;
     max-height: 100dvh;
@@ -272,7 +271,7 @@ const wave2Count = 28;
 
   .greeting-shell {
     position: relative;
-    width: min(58rem, calc(100vw - 2rem));
+    width: min(48rem, calc(100vw - 2rem));
     margin: auto;
     z-index: 2;
   }
@@ -281,7 +280,7 @@ const wave2Count = 28;
   .skyline-card {
     position: relative;
     z-index: 2;
-    width: min(35rem, 64%);
+    width: min(29.5rem, 64%);
     aspect-ratio: 1200 / 520;
     margin: 0 auto calc(var(--overlap) * -1);
     border-radius: var(--outer);
@@ -316,7 +315,7 @@ const wave2Count = 28;
     position: relative;
     z-index: 1;
     border-radius: var(--outer);
-    padding: calc(var(--overlap) + 2rem) clamp(1.5rem, 4.5vw, 3.2rem) clamp(1.8rem, 3.5vw, 2.5rem);
+    padding: calc(var(--overlap) + 1.35rem) clamp(1.35rem, 3.5vw, 2.3rem) clamp(1.35rem, 2.5vw, 1.85rem);
     background: var(--surface);
     border: 1px solid var(--hairline-strong);
     box-shadow: var(--lift);
@@ -327,7 +326,7 @@ const wave2Count = 28;
   .explore-form {
     display: flex;
     justify-content: center;
-    margin: clamp(1rem, 2.4vh, 1.5rem) 0 0;
+    margin: clamp(0.85rem, 1.8vh, 1.15rem) 0 0;
   }
 
   .explore-btn {
@@ -377,9 +376,9 @@ const wave2Count = 28;
 
   .dialog-body {
     display: grid;
-    grid-template-columns: 0.92fr 1.18fr;
+    grid-template-columns: 0.86fr 1.24fr;
     align-items: center;
-    gap: clamp(1.4rem, 4vw, 3.6rem);
+    gap: clamp(1.1rem, 3vw, 2.3rem);
   }
 
   .year-wrap {
@@ -390,42 +389,22 @@ const wave2Count = 28;
 
   .year {
     display: block;
-    width: min(100%, 21.5rem);
+    width: min(100%, 19rem);
     margin: auto;
     color: var(--accent);
   }
 
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin: 0 0 0.55rem;
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .eyebrow-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--signal-ink);
-    flex-shrink: 0;
-  }
-
   h2 {
-    font: clamp(2rem, 3.8vw, 3.35rem) / 1.08 var(--title);
+    font: clamp(2rem, 3.8vw, 3.35rem) / 1.06 var(--title);
     margin: 0;
     color: var(--text);
   }
 
   #new-year-wish {
-    margin: 0.9rem 0 1.45rem;
-    line-height: 1.72;
+    margin: 0.65rem 0 1.15rem;
+    line-height: 1.68;
     color: var(--text-secondary);
-    max-width: 44ch;
+    max-width: 42ch;
   }
 
   .wish-mark {
@@ -593,38 +572,34 @@ const wave2Count = 28;
 
   @media (max-width: 720px) {
     dialog {
-      --overlap: clamp(2rem, 7.5vw, 3rem);
-      padding: 0.85rem 0.75rem;
+      --overlap: clamp(1.8rem, 6.5vw, 2.5rem);
+      padding: 0.75rem 0.75rem;
     }
 
     .greeting-shell {
-      width: min(32rem, calc(100vw - 1.5rem));
+      width: min(29rem, calc(100vw - 1.5rem));
     }
 
     .skyline-card {
-      width: 86%;
+      width: 84%;
     }
 
     .dialog-card {
-      padding: calc(var(--overlap) + 1.55rem) 1.25rem 1.6rem;
+      padding: calc(var(--overlap) + 1.15rem) 1.15rem 1.3rem;
       text-align: center;
     }
 
     .dialog-body {
       grid-template-columns: 1fr;
-      gap: 0.9rem;
+      gap: 0.65rem;
     }
 
     .year {
-      width: min(82%, 17.5rem);
-    }
-
-    .eyebrow {
-      justify-content: center;
+      width: min(76%, 16rem);
     }
 
     #new-year-wish {
-      margin: 0.75rem auto 1.25rem;
+      margin: 0.55rem auto 1rem;
     }
 
     footer {
