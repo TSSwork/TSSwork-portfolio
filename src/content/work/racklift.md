@@ -13,6 +13,10 @@ summary: We checked a shelf-climbing robot's 240 mm fork reach in CAD. I helped 
 mockup: hardware
 address: RackLift 5 · Stage 15 WebGL CAD Timeline
 cover: /media/rack.webp
+video:
+  src: /media/racklift-demo.mp4
+  poster: /media/racklift-demo-poster.webp
+  caption: 3D motion demo of RackLift 5 showing the single-lock rail engagement, 90-degree corner rail transfer, and shelf-climbing forklift design.
 flow:
 - 15 iterative CAD stages
 - Collision verification (+240 mm)
