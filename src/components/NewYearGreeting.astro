@@ -11,55 +11,77 @@ import { cv } from '../lib/cvs';
       <path class="digit" stroke="var(--signal-ink)" d="M170 10 Q188 9 207 10 Q191 35 177 65"/>
     </g>
   </svg>
+  <div class="message">
   <h2 id="new-year-title">Happy New Year!</h2>
   <p id="new-year-wish">May 2027 be <em>your</em> year, with big wins and goals reached. If I can help you get there, I'd love to work with you.</p>
   <footer><a href="https://www.linkedin.com/in/teshan-sachintha-tsswork" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={cv.href} download={cv.filename}>Download CV ↓</a></footer>
+  </div>
   <div class="confetti" aria-hidden="true">{Array.from({length:32}, () => <i></i>)}</div>
 </dialog>
 <style>
-  dialog { margin:auto; width:min(28rem,calc(100% - 2rem)); max-height:88dvh; overflow:auto; border:0; border-radius:var(--outer); padding:3.6rem clamp(1.3rem,5vw,3rem) 2.1rem; background:var(--surface); color:var(--text); text-align:center; box-shadow:var(--lift); }
-  dialog::backdrop {background:rgb(5 18 26 / .73)}
+  dialog { margin:auto; width:min(62rem,calc(100% - 2rem)); max-height:88dvh; overflow:auto; border:0; border-radius:var(--outer); padding:3.6rem clamp(1.3rem,5vw,3rem) 2.1rem; background:var(--surface); color:var(--text); text-align:left; box-shadow:var(--lift); }
+  dialog[open] {display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:clamp(1.5rem,4vw,4rem)}
+  dialog::backdrop {background:rgb(5 18 26 / .48); backdrop-filter:blur(9px)}
+  @media (prefers-reduced-motion:no-preference) {
+    dialog[open]::backdrop {animation:veil .5s ease-out both}
+    dialog[open] {animation:arrive .45s .5s ease-out both}
+    @keyframes veil {from {backdrop-filter:blur(0); background:transparent}}
+    @keyframes arrive {from {opacity:0; transform:translateY(8px)}}
+  }
   form {position:absolute; top:12px; right:14px}
   button {font:inherit; color:inherit; background:transparent; border:0; padding:.4rem; cursor:pointer}
-  .year {display:block; width:68%; margin:0 auto .5rem; color:var(--accent)}
-  h2 {font:2rem var(--title); margin:0}
+  .year {display:block; width:100%; margin:auto; color:var(--accent)}
+  h2 {font:clamp(2.15rem,4vw,3.6rem)/1.1 var(--title); margin:0}
   p {margin:1rem auto 1.4rem; line-height:1.65}
-  footer {display:flex; gap:1.4rem; justify-content:center; font-size:.86rem}
+  footer {display:flex; gap:1.4rem; justify-content:flex-start; font-size:.86rem}
   a {color:var(--text-secondary); text-decoration:underline; text-underline-offset:.22em}
   .confetti {position:absolute; inset:0; pointer-events:none; overflow:hidden}
-  i {position:absolute; left:50%; top:22%; width:4px; height:8px; background:var(--accent); opacity:0}
+  i {position:absolute; left:25%; top:50%; width:4px; height:8px; background:var(--accent); opacity:0}
   i:nth-child(3n) {background:var(--signal)}
+  @media(max-width:680px) {
+    dialog[open] {grid-template-columns:1fr; gap:.65rem; text-align:center; padding:3rem 1.2rem 1.5rem}
+    .year {width:min(86%,19rem)}
+    footer {justify-content:center}
+    i {left:50%; top:25%}
+  }
 </style>
 <script>
-  function greet() {
+  async function greet() {
     const today = new Date();
     if (today.getFullYear() !== 2027 || today.getMonth() !== 0 || today.getDate() !== 1) return;
     const dialog = document.querySelector<HTMLDialogElement>('#new-year');
     if (!dialog || dialog.open) return;
+    if (document.readyState !== 'complete') {
+      await new Promise<void>(resolve => window.addEventListener('load', () => resolve(), {once:true}));
+    }
+    await document.fonts.ready;
+    if (document.hidden) await new Promise<void>(resolve => document.addEventListener('visibilitychange', () => resolve(), {once:true}));
+    if (!dialog.isConnected || dialog.open) return;
     const key = 'teshan-new-year-2027-seen';
     try {
       if (localStorage.getItem(key)) return;
       localStorage.setItem(key, '1');
     } catch { return; }
+    const digit = dialog.querySelector('.digit')!;
+    const seven = digit.getAttribute('d')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) digit.setAttribute('d', 'M202 9 Q180 12 172 38 Q163 67 184 66 C212 65 210 29 187 32 Q175 33 171 44');
     dialog.showModal();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (reduced) return;
     void Promise.all([import('gsap'), import('gsap/MorphSVGPlugin')]).then(([{ gsap }, { MorphSVGPlugin }]) => {
       if (!dialog.open || !dialog.isConnected) return;
       gsap.registerPlugin(MorphSVGPlugin);
-      const digit = dialog.querySelector('.digit')!;
-      const seven = digit.getAttribute('d')!;
-      digit.setAttribute('d', 'M202 9 Q180 12 172 38 Q163 67 184 66 C212 65 210 29 187 32 Q175 33 171 44');
       const timeline = gsap.timeline();
-      timeline.to(digit, {morphSVG:seven, delay:.38, duration:.85, ease:'power2.inOut'});
+      timeline.to(digit, {morphSVG:seven, delay:3, duration:2.2, ease:'power2.inOut'});
       dialog.querySelectorAll('i').forEach((piece, i) => {
         const angle = Math.PI * 2 * i / 32;
         const x = Math.cos(angle) * (82 + i % 5 * 16);
         const y = Math.sin(angle) * 48 - 28;
-        timeline.fromTo(piece,{opacity:1,x:0,y:0},{x,y,rotation:i*31,duration:.4,ease:'power2.out'},1)
-          .to(piece,{y:y+80,rotation:i*43,opacity:0,duration:.75,ease:'power1.in'},1.4);
+        timeline.fromTo(piece,{opacity:1,x:0,y:0},{x,y,rotation:i*31,duration:.4,ease:'power2.out'},5.2)
+          .to(piece,{y:y+80,rotation:i*43,opacity:0,duration:.75,ease:'power1.in'},5.6);
       });
       dialog.addEventListener('close', () => timeline.kill(), {once:true});
-    }).catch(() => {});
+    }).catch(() => digit.setAttribute('d', seven));
   }
   document.addEventListener('astro:page-load', greet);
 </script>
