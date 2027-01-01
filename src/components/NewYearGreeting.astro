@@ -236,29 +236,39 @@ const wave2Count = 28;
 
   .confetti-piece {
     position: absolute;
-    width: 7px;
-    height: 13px;
-    border-radius: 2px;
-    background: var(--accent);
+    width: 9px;
+    height: 16px;
+    border-radius: 2.5px;
+    background: var(--signal);
     opacity: 0;
+    box-shadow: 0 2px 6px rgb(4 18 29 / 0.25);
     will-change: transform, opacity;
   }
 
-  .confetti-piece:nth-child(4n + 1) {
-    background: var(--signal);
-  }
-
-  .confetti-piece:nth-child(4n + 2) {
+  .confetti-piece:nth-child(5n + 1) {
     background: #ffd48a;
-    width: 6px;
-    height: 11px;
+    width: 8px;
+    height: 14px;
   }
 
-  .confetti-piece:nth-child(4n + 3) {
-    background: #b6dfed;
+  .confetti-piece:nth-child(5n + 2) {
+    background: #8fc8ef;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .confetti-piece:nth-child(5n + 3) {
+    background: #ff8680;
+    width: 7px;
+    height: 15px;
+  }
+
+  .confetti-piece:nth-child(5n + 4) {
+    background: #fff7e6;
     width: 8px;
     height: 8px;
-    border-radius: 2px;
+    border-radius: 50%;
   }
 
   .greeting-shell {
@@ -688,71 +698,80 @@ const wave2Count = 28;
         );
       }
 
-      // 2. Confetti around the dialog perimeter (behind shell, erupting outward around the frame) — TWO waves!
-      const isNarrow = window.innerWidth <= 720;
-      const w1Origins = isNarrow
+      // 2. Confetti bursting visibly OUTSIDE the dialog perimeter — one pop every 1.5s while open!
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isNarrow = vw <= 720;
+      const cardRect = dialog.querySelector('.dialog-card')!.getBoundingClientRect();
+      const skyRect = dialog.querySelector('.skyline-card')!.getBoundingClientRect();
+
+      const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+      const leftEdge = clamp(cardRect.left - 14, 18, vw * 0.25);
+      const rightEdge = clamp(cardRect.right + 14, vw * 0.75, vw - 18);
+      const topY = clamp(skyRect.top + 28, 36, vh * 0.3);
+      const midY = clamp(cardRect.top + cardRect.height * 0.42, vh * 0.32, vh * 0.68);
+      const botY = clamp(cardRect.bottom + 14, vh * 0.72, vh - 24);
+
+      const waveAOrigins = isNarrow
         ? [
-            { left: '16%', top: '20%', dirX: -1, dirY: -1.1 },
-            { left: '84%', top: '20%', dirX: 1, dirY: -1.1 },
-            { left: '40%', top: '16%', dirX: -0.35, dirY: -1.25 },
-            { left: '60%', top: '16%', dirX: 0.35, dirY: -1.25 },
+            { x: vw * 0.16, y: clamp(skyRect.top - 6, 28, vh * 0.24), dirX: -0.55, dirY: -1.1 },
+            { x: vw * 0.84, y: clamp(skyRect.top - 6, 28, vh * 0.24), dirX: 0.55, dirY: -1.1 },
           ]
         : [
-            { left: '20%', top: '34%', dirX: -1, dirY: -0.95 },
-            { left: '80%', top: '34%', dirX: 1, dirY: -0.95 },
-            { left: '18%', top: '64%', dirX: -1.05, dirY: -0.55 },
-            { left: '82%', top: '64%', dirX: 1.05, dirY: -0.55 },
+            { x: leftEdge, y: midY, dirX: -1.05, dirY: -1.05 },
+            { x: rightEdge, y: midY, dirX: 1.05, dirY: -1.05 },
           ];
 
-      const w2Origins = isNarrow
+      const waveBOrigins = isNarrow
         ? [
-            { left: '22%', top: '18%', dirX: -0.85, dirY: -1.25 },
-            { left: '78%', top: '18%', dirX: 0.85, dirY: -1.25 },
-            { left: '12%', top: '76%', dirX: -0.7, dirY: 0.55 },
-            { left: '88%', top: '76%', dirX: 0.7, dirY: 0.55 },
+            { x: vw * 0.22, y: botY, dirX: -0.45, dirY: 0.7 },
+            { x: vw * 0.78, y: botY, dirX: 0.45, dirY: 0.7 },
+            { x: vw * 0.5, y: clamp(skyRect.top - 10, 24, vh * 0.2), dirX: 0, dirY: -1.15 },
           ]
         : [
-            { left: '28%', top: '22%', dirX: -0.85, dirY: -1.2 },
-            { left: '72%', top: '22%', dirX: 0.85, dirY: -1.2 },
-            { left: '19%', top: '48%', dirX: -1.15, dirY: -0.8 },
-            { left: '81%', top: '48%', dirX: 1.15, dirY: -0.8 },
+            { x: clamp(skyRect.left - 24, 32, vw * 0.32), y: topY, dirX: -0.85, dirY: -1.15 },
+            { x: clamp(skyRect.right + 24, vw * 0.68, vw - 32), y: topY, dirX: 0.85, dirY: -1.15 },
           ];
 
-      const scheduleConfettiWave = (
+      const confettiTl = gsap.timeline({
+        delay: 2.1, // First pop fires right as 2026 -> 2027 lands!
+        repeat: -1,
+      });
+
+      const addPopWave = (
         selector: string,
-        origins: { left: string; top: string; dirX: number; dirY: number }[],
-        label: string,
+        origins: { x: number; y: number; dirX: number; dirY: number }[],
+        startAt: number,
       ) => {
         const pieces = dialog.querySelectorAll<HTMLElement>(selector);
         pieces.forEach((piece, i) => {
           const origin = origins[i % origins.length];
-          piece.style.left = origin.left;
-          piece.style.top = origin.top;
+          piece.style.left = `${Math.round(origin.x)}px`;
+          piece.style.top = `${Math.round(origin.y)}px`;
 
-          const lane = Math.floor(i / origins.length);
-          const spread = (lane - 3.5) * 0.2;
-          const speed = (isNarrow ? 68 : 112) + (i % 5) * 26;
-          const vx = (origin.dirX * (0.75 + (i % 4) * 0.16) + spread * 0.35) * speed;
-          const vy = (origin.dirY * (0.72 + (i % 5) * 0.14)) * speed;
-          const driftX = vx * 1.4 + origin.dirX * (isNarrow ? 16 : 36);
-          const fallY = vy + (isNarrow ? 110 : 175) + (i % 4) * 28;
-          const spin = (i % 2 === 0 ? 1 : -1) * (140 + (i % 5) * 45);
-          const jitter = (i % 4) * 0.035;
+          const fan = ((i % 9) - 4) * 0.22;
+          const power = (isNarrow ? 64 : 118) + (i % 5) * 28;
+          const vx = (origin.dirX * (0.72 + (i % 4) * 0.14) + fan * 0.55) * power;
+          const vy = (origin.dirY * (0.7 + (i % 5) * 0.15) - Math.abs(fan) * 0.25) * power;
+          const driftX = vx * 1.45 + origin.dirX * (isNarrow ? 14 : 38);
+          const fallY = vy + (isNarrow ? 96 : 195) + (i % 4) * 32;
+          const spin = (i % 2 === 0 ? 1 : -1) * (160 + (i % 5) * 55);
+          const jitter = (i % 4) * 0.03;
 
-          mainTl
+          confettiTl
             .fromTo(
               piece,
-              { opacity: 1, x: 0, y: 0, scale: 0.72, rotation: 0 },
+              { opacity: 1, x: 0, y: 0, scale: 0.78, rotation: 0 },
               {
                 x: vx,
                 y: vy,
-                scale: 1,
+                scale: 1.05,
                 rotation: spin * 0.55,
                 duration: 0.48,
                 ease: 'power3.out',
                 immediateRender: false,
               },
-              `${label}+=${jitter}`,
+              startAt + jitter,
             )
             .to(
               piece,
@@ -761,17 +780,20 @@ const wave2Count = 28;
                 y: fallY,
                 rotation: spin,
                 opacity: 0,
-                duration: 0.95,
+                duration: 0.88,
                 ease: 'power1.in',
               },
-              `${label}+=${0.46 + jitter}`,
+              startAt + 0.46 + jitter,
             );
         });
       };
 
-      scheduleConfettiWave('.confetti-w1', w1Origins, 'burst1');
-      mainTl.addLabel('burst2', 'burst1+=0.85');
-      scheduleConfettiWave('.confetti-w2', w2Origins, 'burst2');
+      // Alternating visible perimeter pops every 1.5s (0.0s, 1.5s, 3.0s, 4.5s...)
+      addPopWave('.confetti-w1', waveAOrigins, 0);
+      addPopWave('.confetti-w2', waveBOrigins, 1.5);
+      // Pad loop end to exactly 3.0s so every pop occurs on a steady 1.5s beat
+      confettiTl.to({}, { duration: 0.01 }, 3.0);
+      ambientTweens.push(confettiTl);
 
       // 3. Ambient Colombo night skyline animations (stars, Lotus Tower beacon, lighthouse, staggered woodblock fireworks)
       const stars = dialog.querySelectorAll('.fx-star');
